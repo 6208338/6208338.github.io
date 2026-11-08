@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/ethical-hacking/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethical Hacking — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="An authorized, lawful introduction to offensive security: inspecting ingress and egress traffic, enumerating listening ports and live connections, probing and scanning with netcat and Nmap, and locking down the host — on macOS, Linux and Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ikonstas70.github.io/ethical-hacking/">
+<meta property="og:title" content="Ethical Hacking — a lawful introduction">
+<meta property="og:description" content="See what listens, watch what connects, close what you do not need — then test only what you are authorized to test.">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","headline":"Ethical Hacking","description":"A lawful, authorized introduction to offensive security fundamentals.","author":{"@type":"Person","name":"Ioannis Alexander Konstas","url":"https://ikonstas70.github.io/about"},"datePublished":"2026-11-08"}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .5);margin:0 18px 6px 0;">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/">Articles</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/bitcoin/">Bitcoin</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/ethical-hacking/" style="color:var(--accent)">Ethical Hacking</a>
+      <a href="/index-az">Index</a>
+      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
+      <a href="/readings">Readings</a>
+      <a href="/search">Search</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/articles/sentinel-platform">SENTINEL</a>
+      <a href="/stack">Stack</a>
+      <a href="/networking/">TCP/IP</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">Ethical Hacking</span>
+    <h1>Ethical Hacking</h1>
+    <p class="meta">Video series &middot; begun 8 November 2026 &middot; Ioannis Alexander Konstas</p>
+    <p>A lawful, hands-on introduction to offensive security — the discipline of finding weaknesses before an attacker does, <em>with authorization and inside a defined scope</em>. The series starts at the perimeter: how to see a network's traffic and exposure, and how to close it. Everything is demonstrated on systems I own or control.</p>
+
+    <div class="callout warn" style="border:1px solid hsl(43 45% 56% / .5);border-radius:10px;padding:14px 18px;margin:18px 0;background:hsl(0 0% 5%)">
+      <strong>Authorization is the line.</strong> Scanning or probing systems you do not own and are not authorized to test can be unlawful (e.g. the U.S. Computer Fraud and Abuse Act). Practice on your own lab. See NIST <a href="https://csrc.nist.gov/pubs/sp/800/115/final" style="color:var(--accent)">SP 800-115</a>.
+    </div>
+
+    <h2>Part 1 — Firewall Operations &amp; Network Traffic</h2>
+    <p class="meta" style="margin-top:-6px">Narrated hands-on lab &middot; 4 min 21 s &middot; captions available (CC)</p>
+    <video controls playsinline preload="metadata" poster="/articles/gh-firewall-operations-traffic-media/firewall-traffic-intro-poster.jpg" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000;margin:14px 0 12px">
+      <source src="/articles/gh-firewall-operations-traffic-media/firewall-traffic-intro.mp4" type="video/mp4">
+      <track kind="captions" src="/articles/gh-firewall-operations-traffic-media/firewall-traffic-intro.vtt" srclang="en" label="English">
+    </video>
+    <p>Ingress and egress, the four principles a firewall enforces, and a hands-on lab that lists listening ports and live connections on macOS, Linux and Windows, probes a port with netcat, scans a subnet with Nmap, and locks the host down — closing with the authorization that makes it lawful.</p>
+    <details style="border:1px solid hsl(43 45% 56% / .28);border-radius:10px;padding:12px 18px;margin:12px 0 22px;background:hsl(0 0% 5%)">
+      <summary style="cursor:pointer;color:var(--accent);letter-spacing:.06em">In this video &middot; 12 scenes</summary>
+      <ol style="margin:12px 0 4px"><li>Ingress and egress</li><li>What a firewall enforces</li><li>Ports and sockets</li><li>Lab · what is listening (macOS / Linux)</li><li>Lab · what is listening (Windows)</li><li>Lab · live connections</li><li>Lab · probe a port (netcat)</li><li>Lab · scan at scale (Nmap)</li><li>Lab · close the doors</li><li>Authorization and scope</li><li>Command reference</li><li>Where the series goes next</li></ol>
+    </details>
+    <p>Full write-up with every command and a References section: <a href="/articles/gh-firewall-operations-traffic" style="color:var(--accent)">Firewall Operations &amp; Network Traffic &rarr;</a></p>
+
+    <h2>Command reference at a glance</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Goal</th><th>macOS / Linux</th><th>Windows</th></tr></thead>
+      <tbody>
+        <tr><td>List listening ports</td><td><code>ss -tuln</code> &middot; <code>sudo lsof -i -P -n | grep LISTEN</code></td><td><code>netstat -ano | findstr LISTENING</code></td></tr>
+        <tr><td>Program behind a port</td><td><code>sudo lsof -i :PORT</code></td><td><code>netstat -ab</code> (Admin)</td></tr>
+        <tr><td>Native object output</td><td><code>ss -tp</code></td><td><code>Get-NetTCPConnection -State Listen</code></td></tr>
+        <tr><td>Live connections</td><td><code>lsof -nP -iTCP -sTCP:ESTABLISHED</code></td><td><code>netstat -ano | findstr ESTABLISHED</code></td></tr>
+        <tr><td>Probe one port</td><td><code>nc -zv HOST PORT</code></td><td><code>Test-NetConnection HOST -Port PORT</code></td></tr>
+        <tr><td>Scan a subnet*</td><td colspan="2"><code>nmap -sV -p 1-1000 192.168.1.0/24</code></td></tr>
+        <tr><td>Lock down inbound</td><td><code>socketfilterfw --setblockall on</code> &middot; <code>ufw default deny incoming</code></td><td><code>netsh advfirewall set allprofiles state on</code></td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:.85rem;color:var(--fg-dim)">*Authorized targets only.</p>
+
+    <h2>Coming in the series</h2>
+    <p>Building on the perimeter: reconnaissance and enumeration, service and vulnerability assessment, web-application testing, and reporting — each lawful, scoped, and demonstrated in a self-owned lab, drawing on the curriculum blue book.</p>
+
+    <p style="margin-top:22px"><a href="/" style="color:var(--accent)">&#8592; All articles</a></p>
+    <p style="font-size:.85rem;color:var(--fg-dim)">Narration is synthesized speech (Kokoro neural voice). Example addresses use the private (RFC 1918) and documentation (RFC 5737) ranges. Text and videos &copy; 2026 Ioannis Alexander Konstas.</p>
+  </main>
+
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+</body>
+</html>

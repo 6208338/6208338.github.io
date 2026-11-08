@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/articles/gh-firewall-operations-traffic">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firewall Operations &amp; Network Traffic — Konstas Engineering Notes</title>
+<meta name="description" content="An introduction to ethical hacking: ingress and egress, listening ports and live connections, and the exact commands to inspect and control traffic on macOS, Linux and Windows — with a narrated hands-on lab.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/articles/gh-firewall-operations-traffic">
+<meta property="og:title" content="Firewall Operations & Network Traffic">
+<meta property="og:description" content="An introduction to ethical hacking: inspect ingress and egress traffic, listening ports and live connections across macOS, Linux and Windows.">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Firewall Operations & Network Traffic","description":"An introduction to ethical hacking: ingress and egress, listening ports and live connections, and the commands to inspect and control traffic on macOS, Linux and Windows.","author":{"@type":"Person","name":"Ioannis Alexander Konstas","url":"https://ikonstas70.github.io/about"},"datePublished":"2026-11-08"}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis (John) Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .55);margin:6px 22px 6px 0;">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/" class="active">Articles</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/bitcoin/">Bitcoin</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/ethical-hacking/">Ethical Hacking</a>
+      <a href="/index-az">Index</a>
+      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
+      <a href="/readings">Readings</a>
+      <a href="/search">Search</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/articles/sentinel-platform">SENTINEL</a>
+      <a href="/stack">Stack</a>
+      <a href="/networking/">TCP/IP</a>
+    </nav>
+  </header>
+  <main>
+    <span class="tag">Ethical Hacking</span>
+    <h1>Firewall Operations &amp; Network Traffic</h1>
+    <p class="meta">Articles &middot; 8 November 2026 &middot; Ioannis (John) Konstas</p>
+    <p class="header-sub">An introduction to ethical hacking. Before you can test a network, you have to see it — what it accepts, what it reaches out to, and which doors stand open. This is the perimeter, and the exact commands to inspect and close it on macOS, Linux and Windows.</p>
+    <p class="header-meta">Series Part 1 &nbsp;&middot;&nbsp; Network Security &nbsp;&middot;&nbsp; macOS / Linux / Windows &nbsp;&middot;&nbsp; Ioannis (John) Alexander Konstas</p>
+    <div class="header-tags">
+      <span class="htag">Ingress / Egress</span>
+      <span class="htag">Listening Ports</span>
+      <span class="htag">netstat</span>
+      <span class="htag">ss</span>
+      <span class="htag">lsof</span>
+      <span class="htag">Get-NetTCPConnection</span>
+      <span class="htag">netcat</span>
+      <span class="htag">Nmap</span>
+      <span class="htag">Host Firewall</span>
+      <span class="htag">Authorization</span>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <figure style="margin:30px 0 36px">
+      <video controls playsinline preload="none" poster="/articles/gh-firewall-operations-traffic-media/firewall-traffic-intro-poster.jpg"
+             style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000">
+        <source src="/articles/gh-firewall-operations-traffic-media/firewall-traffic-intro.mp4" type="video/mp4">
+        <track kind="captions" src="/articles/gh-firewall-operations-traffic-media/firewall-traffic-intro.vtt" srclang="en" label="English" default>
+      </video>
+      <figcaption style="margin-top:12px;color:hsl(0 0% 62%);font-size:.9rem;text-align:center">
+        Narrated hands-on lab — ingress vs. egress, the firewall's job, listing listening ports and live connections on macOS, Linux and Windows, probing with netcat, scanning with Nmap, locking the host down, and the authorization that makes it lawful.
+      </figcaption>
+    </figure>
+
+    <div class="callout warn">
+      <strong>Authorization first.</strong> Every scanning, probing and enumeration command below is shown for use on systems you own or are <em>explicitly authorized in writing</em> to assess. Running them against systems you do not own can violate the U.S. Computer Fraud and Abuse Act and equivalent laws elsewhere. Practice on your own lab. See <a href="#authorization">§8, Authorization &amp; Scope</a>.
+    </div>
+
+    <!-- 1 DIRECTION -->
+    <div id="direction" class="sec-head">
+      <span class="sec-icon">🧭</span>
+      <span class="sec-label">Ingress and Egress</span>
+      <div class="sec-line"></div>
+      <span class="sec-count">§1</span>
+    </div>
+    <p>All network traffic moves in one of two directions relative to a host. <strong>Ingress</strong> is inbound — traffic arriving from the network toward services on the host. <strong>Egress</strong> is outbound — traffic the host sends to the network. A firewall filters both, but inbound rules are normally the tightest: a well-secured host accepts nothing inbound that it did not explicitly allow.</p>
+    <table class="ref-table">
+      <thead><tr><th>Term</th><th>Direction</th><th>Example</th><th>Default secure policy</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ingress</strong></td><td>Network → host (inbound)</td><td>A client opening your <code>:443</code> web port</td><td><span class="ok">Default-deny</span> — allow only required ports</td></tr>
+        <tr><td><strong>Egress</strong></td><td>Host → network (outbound)</td><td>Your host fetching an update over <code>:443</code></td><td>Allow, but filtered in high-security networks</td></tr>
+        <tr><td><strong>Established / related</strong></td><td>Return traffic</td><td>Replies to a connection you started</td><td>Allowed by a <em>stateful</em> firewall automatically</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 2 FIREWALL -->
+    <div id="firewall" class="sec-head">
+      <span class="sec-icon">🧱</span>
+      <span class="sec-label">What a Firewall Enforces</span>
+      <div class="sec-line"></div>
+      <span class="sec-count">§2</span>
+    </div>
+    <p>"Firewall" names a job — decide what traffic is allowed — not a single technology. Whatever the generation (packet filter, stateful, application-aware), a secure configuration rests on four principles:</p>
+    <table class="ref-table">
+      <thead><tr><th>Principle</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Default deny</strong></td><td>Block everything inbound, then allow back only what is needed. The safe default is "no".</td></tr>
+        <tr><td><strong>Stateful</strong></td><td>Track each connection so replies to traffic you started are permitted without a separate rule.</td></tr>
+        <tr><td><strong>Least exposure</strong></td><td>Every open port is attack surface. Close the ports no service needs.</td></tr>
+        <tr><td><strong>Stealth</strong></td><td>Do not answer unsolicited probes or pings. A silent host is harder to discover and target.</td></tr>
+      </tbody>
+    </table>
+    <p>For the deeper history — packet filters, stateful inspection, proxies, next-generation and zero trust — see <a href="/articles/firewall-architectures">Firewall Architectures, From Packet Filters to Zero Trust</a>.</p>
+
+    <!-- 3 PORTS -->
+    <div id="ports" class="sec-head">
+      <span class="sec-icon">🚪</span>
+      <span class="sec-label">Ports &amp; Sockets</span>
+      <div class="sec-line"></div>
+      <span class="sec-count">§3</span>
+    </div>
+    <p>A service listens on a <strong>port</strong>: a 16-bit number (0–65535) paired with an IP address to form a <em>socket</em>. If a port is listening, it can be reached; if nothing listens, a connection attempt is refused. Enumerating listening ports is the first step both in hardening a host and in any lawful assessment.</p>
+    <table class="ref-table">
+      <thead><tr><th>Port</th><th>Service</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td><code>22</code></td><td>SSH</td><td>Encrypted remote shell</td></tr>
+        <tr><td><code>80 / 443</code></td><td>HTTP / HTTPS</td><td>Web — cleartext / TLS-encrypted</td></tr>
+        <tr><td><code>3389</code></td><td>RDP</td><td>Windows Remote Desktop — a frequent attack target</td></tr>
+        <tr><td><code>445</code></td><td>SMB</td><td>Windows file sharing — should never face the internet</td></tr>
+        <tr><td><code>5432 / 3306</code></td><td>PostgreSQL / MySQL</td><td>Databases — bind to localhost, never expose publicly</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 4 LISTENING -->
+    <div id="listening" class="sec-head">
+      <span class="sec-icon">👂</span>
+      <span class="sec-label">Lab · What Is Listening?</span>
+      <div class="sec-line"></div>
+      <span class="sec-count">§4</span>
+    </div>
+    <p>The first question on any host: which ports are open, and which process owns each one? These commands answer it on every platform.</p>
+    <table class="ref-table">
+      <thead><tr><th>Platform</th><th>Command</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td>Linux</td><td><code>ss -tuln</code></td><td>Listening (<code>-l</code>) TCP (<code>-t</code>) and UDP (<code>-u</code>) ports, numeric (<code>-n</code>). The modern replacement for <code>netstat</code>.</td></tr>
+        <tr><td>Linux</td><td><code>netstat -tuln</code></td><td>Same view on older systems without <code>ss</code>.</td></tr>
+        <tr><td>Linux / macOS</td><td><code>sudo lsof -i -P -n | grep LISTEN</code></td><td>Each listening socket with its <strong>process, PID and user</strong>. <code>-P</code>/<code>-n</code> skip port- and host-name lookups for speed.</td></tr>
+        <tr><td>macOS</td><td><code>sudo lsof -i :8080</code></td><td>Exactly which process holds one specific port.</td></tr>
+        <tr><td>Windows (CMD)</td><td><code>netstat -ano | findstr "LISTENING"</code></td><td>All listening ports with the owning <strong>Process ID</strong>.</td></tr>
+        <tr><td>Windows (CMD, Admin)</td><td><code>netstat -ab</code></td><td>The actual <strong>.exe</strong> program name using each port.</td></tr>
+        <tr><td>Windows (PowerShell)</td><td><code>Get-NetTCPConnection -State Listen</code></td><td>Native object output — sortable, filterable listening ports.</td></tr>
+      </tbody>
+    </table>
+    <div class="code-wrap"><pre><span class="cmt"># Linux / macOS — processes, PIDs and users holding ports open</span>
+<span class="kw">sudo</span> lsof -i -P -n | grep LISTEN
+  sshd    901  root   3u  IPv4  TCP *:22   (LISTEN)
+  nginx  1377  root   6u  IPv4  TCP *:443  (LISTEN)
+  postgres 1402 pg    5u  IPv4  TCP 127.0.0.1:5432 (LISTEN)   <span class="cmt"># localhost-only = not exposed</span>
+
+<span class="cmt"># Windows (PowerShell) — same, as objects you can sort</span>
+Get-NetTCPConnection -State Listen |
+  Select-Object LocalPort, OwningProcess | Sort-Object LocalPort</pre></div>
+    <div class="callout">
+      <strong>Reading exposure.</strong> A socket on <code>0.0.0.0:443</code> or <code>*:443</code> listens on <em>all</em> interfaces — reachable from the network. A socket on <code>127.0.0.1</code> (or <code>::1</code>) listens on loopback only and cannot be reached from another machine. That single distinction tells you what is actually exposed.
+    </div>
+
+    <!-- 5 CONNECTIONS -->
+    <div id="connections" class="sec-head">
+      <span class="sec-icon">🔗</span>
+      <span class="sec-label">Lab · Who Is Connected (Incoming vs Outgoing)</span>
+      <div class="sec-line"></div>
+      <span class="sec-count">§5</span>
+    </div>
+    <p>Listening ports are potential; <strong>established</strong> connections are live. Each one has a direction: a remote address reaching your listening port is inbound; your host reaching a remote port is outbound.</p>
+    <table class="ref-table">
+      <thead><tr><th>Platform</th><th>Command</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td>Linux / macOS</td><td><code>lsof -nP -iTCP -sTCP:ESTABLISHED</code></td><td>Every live TCP session with process and both endpoints.</td></tr>
+        <tr><td>Linux</td><td><code>ss -tp state established</code></td><td>Established sessions with the owning process (<code>-p</code>).</td></tr>
+        <tr><td>Windows (CMD)</td><td><code>netstat -ano | findstr ESTABLISHED</code></td><td>Active connections with PID.</td></tr>
+        <tr><td>Windows (PowerShell)</td><td><code>Get-NetTCPConnection -State Established</code></td><td>Live connections as objects (LocalPort, RemoteAddress, RemotePort).</td></tr>
+      </tbody>
+    </table>
+    <div class="code-wrap"><pre><span class="kw">lsof</span> -nP -iTCP -sTCP:ESTABLISHED
+  ssh    john  22u  TCP 10.0.0.5:51324 -&gt; 203.0.113.9:22    <span class="cmt"># OUTBOUND — you connected out</span>
+  nginx  root   7u  TCP 10.0.0.5:443   &lt;- 198.51.100.4:6617 <span class="cmt"># INBOUND — someone reached your :443</span></pre></div>
+
+    <!-- 6 PROBE -->
+    <div id="probe" class="sec-head">
+      <span class="sec-icon">📡</span>
+      <span class="sec-label">Lab · Probe a Port (netcat)</span>
+      <div class="sec-line"></div>
+      <span class="sec-count">§6</span>
+    </div>
+    <p>To test whether a port is open on a host <em>you are authorized to test</em>, the built-in <code>nc</code> (netcat) is the simplest tool. It tests one target at a time.</p>
+    <table class="ref-table">
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>nc -zv 192.168.1.1 80</code></td><td>Test one port. <code>-z</code> = scan without sending data; <code>-v</code> = verbose (shows success/refused).</td></tr>
+        <tr><td><code>nc -zv 192.168.1.1 20-80</code></td><td>Test a range of ports (20 through 80).</td></tr>
+        <tr><td><code>curl -v telnet://192.168.1.1:80</code></td><td>Quick raw TCP reachability check without installing anything.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 7 NMAP -->
+    <div id="nmap" class="sec-head">
+      <span class="sec-icon">🗺️</span>
+      <span class="sec-label">Lab · Scan at Scale (Nmap)</span>
+      <div class="sec-line"></div>
+      <span class="sec-count">§7</span>
+    </div>
+    <p>netcat is one target at a time. To scan many hosts and many ports concurrently, the industry-standard tool is <strong>Nmap</strong> (Network Mapper). With service/version detection it fingerprints the software behind each open port.</p>
+    <table class="ref-table">
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>brew install nmap</code> &middot; <code>sudo apt install nmap</code></td><td>Install Nmap (macOS via Homebrew / Debian &amp; Ubuntu).</td></tr>
+        <tr><td><code>nmap -sn 192.168.1.0/24</code></td><td><strong>Host discovery</strong> — which hosts are up on a subnet, no port scan.</td></tr>
+        <tr><td><code>nmap -p 1-1000 192.168.1.10</code></td><td>Scan ports 1–1000 on one host.</td></tr>
+        <tr><td><code>nmap -sV -p- 192.168.1.10</code></td><td>All 65535 ports with <strong>service/version</strong> detection.</td></tr>
+        <tr><td><code>nmap -sV -O 192.168.1.0/24</code></td><td>Service versions plus OS fingerprinting across a range.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      Nmap maps an entire subnet in seconds. That power is exactly why you point it <strong>only</strong> at systems you own or are authorized to scan. Unsolicited scanning of third-party networks is logged, is often reported, and may be unlawful.
+    </div>
+
+    <!-- 8 AUTH -->
+    <div id="authorization" class="sec-head">
+      <span class="sec-icon">⚖️</span>
+      <span class="sec-label">Authorization &amp; Scope</span>
+      <div class="sec-line"></div>
+      <span class="sec-count">§8</span>
+    </div>
+    <p>One thing separates security work from an attack: <strong>permission</strong>. The NIST <em>Technical Guide to Information Security Testing and Assessment</em> (SP 800-115) is explicit that testing is conducted under written authorization and a defined scope.</p>
+    <table class="ref-table">
+      <thead><tr><th>Requirement</th><th>In practice</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Authorization</strong></td><td>Written permission (a signed rules-of-engagement or scope document) <em>before</em> any scan.</td></tr>
+        <tr><td><strong>Scope</strong></td><td>Only the hosts, IP ranges and times you were given — nothing beyond them.</td></tr>
+        <tr><td><strong>Your own lab</strong></td><td>When learning, practice on machines and networks you control. Virtual labs cost nothing and carry no legal risk.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 9 LOCKDOWN -->
+    <div id="lockdown" class="sec-head">
+      <span class="sec-icon">🔒</span>
+      <span class="sec-label">Lab · Close the Doors (Host Firewall)</span>
+      <div class="sec-line"></div>
+      <span class="sec-count">§9</span>
+    </div>
+    <p>Once you can see what is exposed, you close it. Each platform ships a host firewall that enforces default-deny inbound and, on macOS, a stealth mode that stops the host answering probes.</p>
+    <table class="ref-table">
+      <thead><tr><th>Platform</th><th>Command</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>macOS</td><td><code>sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on</code></td><td>Turn the application firewall on.</td></tr>
+        <tr><td>macOS</td><td><code>sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setblockall on</code></td><td><strong>Block all incoming</strong> connections.</td></tr>
+        <tr><td>macOS</td><td><code>sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on</code></td><td>Ignore probes and pings (stealth).</td></tr>
+        <tr><td>macOS (pf)</td><td><code>echo "block in all" | sudo pfctl -ef -</code></td><td>Kernel packet-filter deny-all inbound (advanced).</td></tr>
+        <tr><td>Linux (ufw)</td><td><code>sudo ufw default deny incoming &amp;&amp; sudo ufw allow 22/tcp &amp;&amp; sudo ufw enable</code></td><td>Default-deny inbound, keep only SSH, enable.</td></tr>
+        <tr><td>Windows</td><td><code>netsh advfirewall set allprofiles state on</code></td><td>Enable Windows Defender Firewall on all profiles.</td></tr>
+      </tbody>
+    </table>
+    <div class="code-wrap"><pre><span class="cmt"># macOS — one line: firewall on, block all incoming, stealth on</span>
+<span class="kw">sudo</span> /usr/libexec/ApplicationFirewall/socketfilterfw \
+     --setglobalstate on --setblockall on --setstealthmode on
+
+<span class="cmt"># Verify</span>
+<span class="kw">sudo</span> /usr/libexec/ApplicationFirewall/socketfilterfw \
+     --getglobalstate --getblockall --getstealthmode
+  Firewall is enabled. (State = 1)
+  Firewall is set to block all non-essential incoming connections
+  Stealth mode enabled</pre></div>
+    <div class="callout">
+      Block all inbound, enable stealth, then open only the ports a service truly needs. That is <strong>default-deny</strong> in practice — the same posture a locked-down mobile device holds out of the box.
+    </div>
+
+    <h3>Quick Reference Card</h3>
+    <table class="ref-table">
+      <thead><tr><th>Goal</th><th>macOS / Linux</th><th>Windows</th></tr></thead>
+      <tbody>
+        <tr><td>List listening ports</td><td><code>ss -tuln</code> &middot; <code>lsof -i -P -n | grep LISTEN</code></td><td><code>netstat -ano | findstr LISTENING</code></td></tr>
+        <tr><td>Program behind a port</td><td><code>sudo lsof -i :PORT</code></td><td><code>netstat -ab</code> (Admin)</td></tr>
+        <tr><td>Native, object output</td><td><code>ss -tp</code></td><td><code>Get-NetTCPConnection</code></td></tr>
+        <tr><td>Live connections</td><td><code>lsof -nP -iTCP -sTCP:ESTABLISHED</code></td><td><code>netstat -ano | findstr ESTABLISHED</code></td></tr>
+        <tr><td>Probe one port</td><td><code>nc -zv HOST PORT</code></td><td><code>Test-NetConnection HOST -Port PORT</code></td></tr>
+        <tr><td>Scan a range/subnet</td><td colspan="2"><code>nmap -sV -p 1-1000 192.168.1.0/24</code> &nbsp;(authorized targets only)</td></tr>
+        <tr><td>Lock down inbound</td><td><code>socketfilterfw --setblockall on</code> &middot; <code>ufw default deny incoming</code></td><td><code>netsh advfirewall set allprofiles state on</code></td></tr>
+      </tbody>
+    </table>
+
+    <!-- REFERENCES -->
+    <div id="references" class="sec-head">
+      <span class="sec-icon">📚</span>
+      <span class="sec-label">References</span>
+      <div class="sec-line"></div>
+      <span class="sec-count">§R</span>
+    </div>
+    <table class="ref-table">
+      <thead><tr><th>Source</th><th>Reference</th></tr></thead>
+      <tbody>
+        <tr><td>NIST</td><td><a href="https://csrc.nist.gov/pubs/sp/800/115/final">SP 800-115 — Technical Guide to Information Security Testing and Assessment</a> (2008)</td></tr>
+        <tr><td>Microsoft Learn</td><td><a href="https://learn.microsoft.com/windows-server/administration/windows-commands/netstat">netstat command reference</a></td></tr>
+        <tr><td>Microsoft Learn</td><td><a href="https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection">Get-NetTCPConnection (NetTCPIP module)</a></td></tr>
+        <tr><td>Microsoft Learn</td><td><a href="https://learn.microsoft.com/windows-server/administration/windows-commands/netsh-advfirewall-set">netsh advfirewall set</a></td></tr>
+        <tr><td>man7.org</td><td><a href="https://man7.org/linux/man-pages/man8/ss.8.html">ss(8)</a> &middot; <a href="https://man7.org/linux/man-pages/man8/netstat.8.html">netstat(8)</a></td></tr>
+        <tr><td>OpenBSD</td><td><a href="https://man.openbsd.org/nc.1">nc(1) — netcat</a></td></tr>
+        <tr><td>lsof</td><td><a href="https://man7.org/linux/man-pages/man8/lsof.8.html">lsof(8) manual</a></td></tr>
+        <tr><td>Nmap</td><td><a href="https://nmap.org/book/man.html">Nmap Reference Guide</a></td></tr>
+        <tr><td>Apple</td><td><a href="https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac">Block connections with the macOS firewall</a></td></tr>
+        <tr><td>OpenBSD</td><td><a href="https://www.openbsd.org/faq/pf/">PF — Packet Filter FAQ</a></td></tr>
+        <tr><td>Ubuntu</td><td><a href="https://help.ubuntu.com/community/UFW">UFW — Uncomplicated Firewall</a></td></tr>
+        <tr><td>IETF</td><td><a href="https://www.rfc-editor.org/rfc/rfc9293">RFC 9293 — Transmission Control Protocol</a> &middot; <a href="https://www.rfc-editor.org/rfc/rfc768">RFC 768 — UDP</a></td></tr>
+        <tr><td>IANA</td><td><a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml">Service Name and Transport Protocol Port Number Registry</a></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--fg-dim);margin-top:18px">Example addresses use the private (RFC 1918) and documentation (RFC 5737) ranges. Commands were cross-checked against the vendor documentation above. Narration is synthesized speech (Kokoro neural voice).</p>
+
+  </div>
+    <p><a href="/ethical-hacking/">&#8592; Ethical Hacking series</a> &nbsp;&middot;&nbsp; <a href="/">All articles</a></p>
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis (John) Konstas; compiled and finalized with AI assistance.</p>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+<div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>
+<script>
+(function(){
+  var el=document.getElementById("vc-num");
+  fetch("/api/views?slug=gh-firewall-operations-traffic",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(d){ if(d&&typeof d.count==="number") el.textContent=d.count.toLocaleString(); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

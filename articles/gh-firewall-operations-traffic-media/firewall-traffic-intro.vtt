@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.583
+Firewalls. and network traffic. An introduction to ethical hacking.
+
+2
+00:00:04.933 --> 00:00:11.333
+Before you can test a network. you have to see it: what it accepts. what it reaches out to. and which doors are standing open.
+
+3
+00:00:13.433 --> 00:00:16.185
+All network traffic moves in one of two directions.
+
+4
+00:00:16.535 --> 00:00:21.485
+Ingress is inbound: traffic arriving from the network. toward the services on your host.
+
+5
+00:00:21.835 --> 00:00:25.397
+Egress is outbound: traffic your host sends out to the network.
+
+6
+00:00:25.747 --> 00:00:31.913
+A firewall filters both. By default. a well-secured host accepts nothing inbound that it did not ask for.
+
+7
+00:00:34.033 --> 00:00:38.215
+A firewall is not one technology. It is a rule. enforced four ways.
+
+8
+00:00:38.565 --> 00:00:42.853
+Default deny: block everything inbound. then allow back only what is needed.
+
+9
+00:00:43.203 --> 00:00:48.579
+Stateful: track each connection. so the replies to traffic you started are let through automatically.
+
+10
+00:00:48.929 --> 00:00:54.070
+Least exposure: every open port is attack surface. so you close the ones you do not use.
+
+11
+00:00:54.420 --> 00:01:00.436
+And stealth: do not answer probes at all. A host that stays silent is harder to find and harder to target.
+
+12
+00:01:02.567 --> 00:01:09.671
+A service listens on a port: a numbered door on an address. If a port is listening. it can be reached; if nothing listens. it cannot.
+
+13
+00:01:10.021 --> 00:01:15.333
+Port twenty-two is secure shell. Eighty and four forty-three are web. in the clear and encrypted.
+
+14
+00:01:15.683 --> 00:01:18.797
+Three three eight nine is Windows remote desktop.
+
+15
+00:01:19.147 --> 00:01:24.203
+Five four three two is a Postgres database. which should never face the public internet.
+
+16
+00:01:24.553 --> 00:01:30.036
+So the first step in hardening a host. and in any lawful assessment. is simply to list what is listening.
+
+17
+00:01:32.167 --> 00:01:41.852
+Here is the hands-on lab. On macOS and Linux. the list-open-files command. lsof. shows every listening socket. with the process. its process I-D. and its user.
+
+18
+00:01:42.202 --> 00:01:47.130
+On Linux. the socket statistics command. ss. gives the same list. fast and numeric.
+
+19
+00:01:47.480 --> 00:01:53.816
+And filtering lsof to a single port answers the everyday question: what is using port eight thousand eighty?
+
+20
+00:01:55.933 --> 00:02:01.864
+On Windows. netstat with the flags -a -n -o lists every listening port and the process I-D that owns it.
+
+21
+00:02:02.214 --> 00:02:07.121
+Run netstat -a -b as Administrator. and it names the actual program behind each port.
+
+22
+00:02:07.471 --> 00:02:14.191
+And the native PowerShell command. Get-NetTCPConnection. gives the same view as objects you can sort and filter.
+
+23
+00:02:16.300 --> 00:02:21.207
+Listening ports are only half the picture. You also want to see who is connected right now.
+
+24
+00:02:21.557 --> 00:02:31.967
+Filtering lsof to established connections shows each live session. and its direction: a remote address reaching your listening port is inbound; your host reaching out is outbound.
+
+25
+00:02:32.317 --> 00:02:39.443
+On Linux. ss in the established state does the same. and on Windows. Get-NetTCPConnection with the established state.
+
+26
+00:02:41.567 --> 00:02:45.876
+To check whether a port is open on a host you are authorized to test. use netcat.
+
+27
+00:02:46.226 --> 00:02:53.415
+The -z flag connects without sending any data. and -v reports which ports answer. You can test one port. or a whole range.
+
+28
+00:02:53.765 --> 00:02:58.907
+And curl. pointed at a telnet address. is a quick way to test raw T-C-P reachability.
+
+29
+00:03:01.033 --> 00:03:07.583
+netcat tests one target at a time. To scan many hosts and many ports at once. the standard tool is Nmap.
+
+30
+00:03:07.933 --> 00:03:16.765
+Install it. then point it at a range. With the -s-V flag. Nmap not only finds the open ports. it fingerprints the service and version behind each one.
+
+31
+00:03:17.115 --> 00:03:24.069
+In seconds. it maps an entire subnet. Which is exactly why you only ever point it at systems you are authorized to scan.
+
+32
+00:03:26.200 --> 00:03:34.968
+Once you can see what is exposed. you close it. On macOS. three commands turn the firewall on. block all incoming connections. and enable stealth mode.
+
+33
+00:03:35.318 --> 00:03:45.089
+On Linux. the uncomplicated firewall does the same: default-deny inbound. allow only the ports you need. then enable it. That is default-deny. put into practice.
+
+34
+00:03:47.200 --> 00:03:51.253
+One thing turns all of this from security work into an attack: permission.
+
+35
+00:03:51.603 --> 00:04:00.009
+Scanning or probing a system you do not own. and are not authorized to test. can be a crime. Written authorization. and a defined scope. are the line.
+
+36
+00:04:00.359 --> 00:04:04.241
+Stay inside the hosts and ranges you were given. Nothing beyond them.
+
+37
+00:04:04.591 --> 00:04:08.943
+And when you are learning. practice on machines and networks you control: your own lab.
+
+38
+00:04:11.067 --> 00:04:13.797
+That is where the series begins: at the perimeter.
+
+39
+00:04:14.147 --> 00:04:20.803
+See what listens. Watch what connects. Close what you do not need. And then test only what you are authorized to test.
