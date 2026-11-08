@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/articles/vmware-esxi-audit-reference">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VMware ESXi Security Audit Reference: Where the vSphere Docs Live Now (7.0, 8.0, 9.x) — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="docs.vmware.com links now land on a guide's front page. This reference maps the old vSphere 7.0 security and upgrade pages (vTPM, UEFI Secure Boot, ESXi upgrade) to their Broadcom TechDocs locations, lists the same pages for ESXi 8.0, 9.0 and 9.1, and collects the hardening guides and DISA STIGs used to audit ESXi.">
+<meta name="author" content="Ioannis (John) Alexander Konstas">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/articles/vmware-esxi-audit-reference">
+<meta property="og:title" content="VMware ESXi Security Audit Reference: Where the vSphere Docs Live Now">
+<meta property="og:description" content="Old docs.vmware.com links mapped to Broadcom TechDocs, the same pages for ESXi 8.0 / 9.0 / 9.1, and the hardening baselines and STIGs used to audit ESXi.">
+<meta property="og:image" content="https://ikonstas70.github.io/ioannis-share.png">
+<meta property="article:author" content="Ioannis (John) Alexander Konstas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VMware ESXi Security Audit Reference: Where the vSphere Docs Live Now">
+<meta name="twitter:description" content="Old docs.vmware.com links mapped to Broadcom TechDocs, plus ESXi 8.0 / 9.x pages and audit baselines.">
+<meta name="twitter:image" content="https://ikonstas70.github.io/ioannis-share.png">
+
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+<style>
+  .ref td, .ref th { vertical-align: top; }
+  .ref td a { word-break: break-word; }
+  .ver { white-space: nowrap; font-weight: 600; }
+  .note { border-left: 3px solid hsl(43 60% 50%); padding: 10px 14px; background: var(--card); margin: 0 0 22px; font-size: .92rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/" class="active">Articles</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/bitcoin/">Bitcoin</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/ethical-hacking/">Ethical Hacking</a>
+      <a href="/index-az">Index</a>
+      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
+      <a href="/readings">Readings</a>
+      <a href="/search">Search</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/articles/sentinel-platform">SENTINEL</a>
+      <a href="/stack">Stack</a>
+      <a href="/networking/">TCP/IP</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">Reference</span>
+    <h1>VMware ESXi Security Audit Reference: Where the vSphere Docs Live Now</h1>
+    <p class="meta">Reference &middot; November 2026 &middot; Ioannis (John) Alexander Konstas</p>
+
+    <p>For years, audit work papers and hardening checklists cited <code>docs.vmware.com</code> pages for vTPM, UEFI Secure Boot and ESXi upgrade prerequisites. After Broadcom acquired VMware, the documentation moved to <strong>Broadcom TechDocs</strong> (<code>techdocs.broadcom.com</code>). The old links still resolve, but only to the <em>front page</em> of a guide, not the topic they cited. This page maps each old topic to its current location, lists the same topics for ESXi 8.0, 9.0 and 9.1, and collects the baselines used to audit ESXi today.</p>
+
+    <div class="note">Every link below was checked and opened (HTTP 200) on 8 November 2026. Broadcom renames paths between releases (for example <code>vtpm-overview.html</code> became <code>vtpm-overview_security.html</code> in 9.1), so re-check links before citing them in a formal report.</div>
+
+    <h2>1. Old vSphere 7.0 Links and Where They Are Now</h2>
+    <p>The old URLs used topic IDs (GUIDs). These are the GUIDs that circulated most in audit and hardening checklists, with their current Broadcom location.</p>
+    <div class="table-wrap"><table class="ref">
+      <tr><th>Old docs.vmware.com topic</th><th>Topic</th><th>What it covers</th></tr>
+      <tr><td><code>security.doc / GUID-6F811A7A-…</code></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/vsphere-security/securing-virtual-machines-with-virtual-trusted-platform-module/vtpm-overview.html">Virtual Trusted Platform Module Overview</a></td>
+          <td>What a vTPM is (a software TPM 2.0 device for a VM), what it needs (EFI firmware, a key provider in vCenter) and how it encrypts the VM home files.</td></tr>
+      <tr><td><code>security.doc / GUID-898217D4-…</code></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/vsphere-security/securing-virtual-machines-in-the-vsphere-client/enable-or-disable-uefi-secure-boot-for-a-virtual-machine.html">Enable or Disable UEFI Secure Boot for a Virtual Machine</a></td>
+          <td>Turning Secure Boot on for a guest VM: EFI firmware, a supported guest OS, the VM powered off, and the Boot Options setting in the vSphere Client.</td></tr>
+      <tr><td><code>security.doc / GUID-5D5EE0D1-…</code></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/vsphere-security/securing-esxi-hosts/uefi-secure-boot-for-esxi-hosts.html">UEFI Secure Boot for ESXi Hosts</a></td>
+          <td>How the host firmware verifies the ESXi bootloader, kernel and every installed VIB, so unsigned or tampered code cannot load at boot.</td></tr>
+      <tr><td><code>esxi.upgrade.doc / GUID-C8D42584-…</code></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/esx-upgrade/upgrading-esxi-hosts-upgrade/before-upgrading-hosts-upgrade.html">Before Upgrading ESXi Hosts</a></td>
+          <td>Pre-upgrade checks: supported upgrade paths, hardware compatibility, third-party VIBs, installer media and backups.</td></tr>
+      <tr><td>(same guide)</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/esx-upgrade/about-vsphere-upgrade-upgrade/overview-of-the-upgrade-process-upgrade/overview-of-the-esxi-host-upgrade-process-upgrade.html">Overview of the ESXi Host Upgrade Process</a></td>
+          <td>The upgrade flow end to end, with links to each method (interactive, scripted, Lifecycle Manager, ESXCLI).</td></tr>
+      <tr><td>(same guide)</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/esx-upgrade/upgrading-esxi-hosts-upgrade/after-upgrading-or-migrating-hosts-upgrade/enable-secure-boot-on-an-upgraded-esxi-host-upgrade.html">Enable Secure Boot on an Upgraded ESXi Host</a></td>
+          <td>Running the Secure Boot validation script on a host upgraded from an older release before turning Secure Boot on.</td></tr>
+      <tr><td><code>vsphere-esxi-vcenter-server-703-security-guide.pdf</code></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/vsphere-security.html">vSphere 7.0 Security guide (online)</a><br>
+              <a href="https://techdocs.broadcom.com/content/dam/broadcom/techdocs/us/en/pdf/vmware/vsphere/vsphere/vmware-vsphere-7-0.pdf">vSphere 7.0 documentation (single PDF)</a></td>
+          <td>The separate 7.0.3 Security guide PDF no longer exists. Broadcom publishes the whole vSphere 7.0 documentation set as one PDF, Security guide included.</td></tr>
+    </table></div>
+
+    <h2>2. The Same Topics in ESXi 8.0, 9.0 and 9.1</h2>
+    <p>Use the version that matches the hosts in scope. Note that vSphere 7.0 reached end of general support in October 2025, so a 7.0 host still in production is usually an audit finding in its own right.</p>
+    <div class="table-wrap"><table class="ref">
+      <tr><th>Topic</th><th>8.0</th><th>9.0</th><th>9.1</th></tr>
+      <tr><td>vTPM overview</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/securing-virtual-machines-with-virtual-trusted-platform-module/vtpm-overview.html">8.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-security/securing-virtual-machines-with-virtual-trusted-platform-module/vtpm-overview.html">9.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-1/vsphere-security/securing-virtual-machines-with-virtual-trusted-platform-module/vtpm-overview_security.html">9.1</a></td></tr>
+      <tr><td>UEFI Secure Boot for a VM</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/securing-virtual-machines-in-the-vsphere-client/enable-or-disable-uefi-secure-boot-for-a-virtual-machine.html">8.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-security/securing-virtual-machines-in-the-vsphere-client/enable-or-disable-uefi-secure-boot-for-a-virtual-machine.html">9.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-1/vsphere-security/securing-virtual-machines-in-the-vsphere-client/enable-or-disable-uefi-secure-boot-for-a-virtual-machine.html">9.1</a></td></tr>
+      <tr><td>UEFI Secure Boot for ESXi hosts</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/securing-esxi-hosts/uefi-secure-boot-for-esxi-hosts.html">8.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-security/securing-esxi-hosts/uefi-secure-boot-for-esxi-hosts.html">9.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-1/vsphere-security/securing-esxi-hosts/uefi-secure-boot-for-esxi-hosts.html">9.1</a></td></tr>
+      <tr><td>Before upgrading ESXi hosts</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/esx-upgrade/upgrading-esxi-hosts/before-upgrading-hosts.html">8.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/esx-upgrade/before-upgrading-hosts.html">9.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-1/esx-upgrade/before-upgrading-hosts.html">9.1</a></td></tr>
+      <tr><td>ESXi host upgrade process</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/esx-upgrade/overview-of-the-esxi-host-upgrade-process.html">8.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/esx-upgrade/overview-of-the-esxi-host-upgrade-process.html">9.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-1/esx-upgrade/overview-of-the-esxi-host-upgrade-process.html">9.1</a></td></tr>
+      <tr><td>vSphere Security guide (whole guide)</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html">8.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-security.html">9.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-1/vsphere-security.html">9.1</a></td></tr>
+      <tr><td>Hardening and compliance chapter</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/understanding-vsphere-hardening-and-compliance.html">8.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-security/understanding-vsphere-hardening-and-compliance.html">9.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-1/vsphere-security/understanding-vsphere-hardening-and-compliance.html">9.1</a></td></tr>
+      <tr><td>About the DISA STIG</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/understanding-vsphere-hardening-and-compliance/about-disa-stig.html">8.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-security/understanding-vsphere-hardening-and-compliance/about-disa-stig.html">9.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-1/vsphere-security/understanding-vsphere-hardening-and-compliance/about-disa-stig.html">9.1</a></td></tr>
+      <tr><td>Managing ESXi audit records</td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/securing-esxi-hosts/managing-esxi-audit-records.html">8.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-security/securing-esxi-hosts/managing-esxi-audit-records.html">9.0</a></td>
+          <td><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-1/vsphere-security/securing-esxi-hosts/managing-esxi-audit-records.html">9.1</a></td></tr>
+    </table></div>
+
+    <h2>3. Audit Baselines: What to Test Against</h2>
+    <div class="table-wrap"><table class="ref">
+      <tr><th>Source</th><th>What it is and how to use it</th></tr>
+      <tr><td><a href="https://github.com/vmware/vcf-security-and-compliance-guidelines/tree/main/security-configuration-hardening-guide">vSphere / VCF Security Configuration &amp; Hardening Guide</a> (Broadcom, GitHub)</td>
+          <td>The official hardening baseline: every recommended ESXi, vCenter and VM setting, with the default value, the recommended value and the PowerCLI used to check it. This is the primary checklist for a non-DoD audit.</td></tr>
+      <tr><td><a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">vcf-security-and-compliance-guidelines</a> (repository root)</td>
+          <td>Broadcom's repository for the hardening guide plus regulatory compliance mappings (for example NIST 800-53 and PCI DSS) and supporting scripts. Use it to tie each control to the framework being audited.</td></tr>
+      <tr><td><a href="https://public.cyber.mil/stigs/downloads/">DISA STIG library</a> (official)</td>
+          <td>The DoD Security Technical Implementation Guides. Search for "VMware vSphere 8.0" to get the ESXi, vCenter and Virtual Machine STIGs, which are rule-by-rule checks with check and fix text. Always take the current release from DISA.</td></tr>
+      <tr><td><a href="https://cyber.trackr.live/stig/VMware_vSphere_8.0_ESXi/2/4">STIG viewer: vSphere 8.0 ESXi</a> (third-party)</td>
+          <td>A browsable, searchable view of the ESXi 8.0 STIG rules, handy during fieldwork. It is a convenience copy; cite DISA as the source of record.</td></tr>
+      <tr><td><a href="https://knowledge.broadcom.com/external/article/424026">KB 424026: Security hardening for ESXi and vCenter Server</a></td>
+          <td>Broadcom's knowledge-base entry point for ESXi and vCenter hardening; it points to the current guidance.</td></tr>
+      <tr><td><a href="https://knowledge.broadcom.com/external/article/434297">KB 434297: Secure Boot certificate expirations, guidance for ESX hosts</a></td>
+          <td>Explains the impact of the industry-wide UEFI Secure Boot certificate expirations on ESX hosts, covering ESXi 7.x through 9.x. Use it when a Secure Boot control comes up in testing.</td></tr>
+      <tr><td><a href="https://knowledge.broadcom.com/external/article/377377">KB 377377: Enable or disable UEFI Secure Boot for a virtual machine</a></td>
+          <td>The knowledge-base version of the VM Secure Boot procedure, including prerequisites and why the option can be greyed out.</td></tr>
+    </table></div>
+
+    <h2>4. How These Pages Map to Audit Tests</h2>
+    <ul>
+      <li><strong>Supported version:</strong> confirm every host runs a release still in general support, and that the build is current. Unsupported hypervisors get no security patches.</li>
+      <li><strong>Host Secure Boot:</strong> confirm UEFI Secure Boot is enabled in the host firmware and reported as enabled by ESXi. On upgraded hosts, confirm the validation script was run first (section 1, last upgrade row).</li>
+      <li><strong>Secure Boot enforcement (TPM hosts):</strong> on hosts with a TPM 2.0 chip, confirm the secure ESXi configuration requires Secure Boot, so it cannot be quietly turned off.</li>
+      <li><strong>VM Secure Boot and vTPM:</strong> for workloads that need them (for example Windows 11 or Credential Guard), confirm EFI firmware, Secure Boot and a vTPM are set, and that a key provider backs the vTPM.</li>
+      <li><strong>Hardening baseline:</strong> sample hosts against the Security Configuration &amp; Hardening Guide or the STIG, and record each deviation with its business justification.</li>
+      <li><strong>Audit records:</strong> confirm ESXi audit records are enabled and forwarded to a central log server, so evidence survives a host rebuild.</li>
+      <li><strong>Upgrade governance:</strong> confirm pre-upgrade checks (compatibility, third-party VIBs, backups) are documented for each change.</li>
+    </ul>
+
+    <p><a href="/">← All articles</a></p>
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis (John) Konstas; compiled and finalized with AI assistance.</p>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. VMware, vSphere and ESXi are trademarks of Broadcom; this page links to their public documentation and is not affiliated with Broadcom.</p>
+  </footer>
+</div>
+<div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>
+<script>
+(function(){
+  var el=document.getElementById("vc-num");
+  fetch("/api/views?slug=vmware-esxi-audit-reference",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(d){ if(d&&typeof d.count==="number") el.textContent=d.count.toLocaleString(); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>
