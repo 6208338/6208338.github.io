@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.324
+Endgame, and the blurring line of cyber warfare.
+
+2
+00:00:03.674 --> 00:00:10.202
+How offensive power left the shadows of government and became a business, and why the question it raised is still unresolved.
+
+3
+00:00:12.333 --> 00:00:19.352
+In the early twenty-tens, capabilities that had belonged only to state intelligence agencies began to be sold commercially.
+
+4
+00:00:19.702 --> 00:00:25.249
+Endgame was founded in two thousand eight, by former executives of Internet Security Systems.
+
+5
+00:00:25.599 --> 00:00:33.279
+It sold zero-day exploits: software flaws unknown to the vendor, and therefore unpatched, together with detailed threat intelligence.
+
+6
+00:00:33.629 --> 00:00:39.111
+It occupied a position that had previously existed only in the shadows of government black budgets.
+
+7
+00:00:41.233 --> 00:00:42.727
+The scale was striking.
+
+8
+00:00:43.077 --> 00:00:50.479
+Subscription packages reportedly reached two and a half million dollars a year, for ready-to-use exploits and vulnerability telemetry.
+
+9
+00:00:50.829 --> 00:00:53.517
+They even included geographic targeting data.
+
+10
+00:00:53.867 --> 00:01:01.270
+The client base was strictly restricted: United States government agencies, intelligence bodies, and select defense contractors.
+
+11
+00:01:03.400 --> 00:01:07.304
+This was controversial, and the article is careful to give both sides.
+
+12
+00:01:07.654 --> 00:01:14.865
+In two thousand eleven, the HBGary Federal breach leaked internal emails that laid out Endgame's offensive portfolio.
+
+13
+00:01:15.215 --> 00:01:25.817
+Supporters saw a legitimate supplier serving its own government. Critics argued that commercializing unpatched flaws weakened security for everyone, rewarding hoarding over disclosure.
+
+14
+00:01:26.167 --> 00:01:29.581
+The article presents both, and leaves the judgement to the reader.
+
+15
+00:01:31.700 --> 00:01:34.260
+What happened next is a remarkable reversal.
+
+16
+00:01:34.610 --> 00:01:37.618
+Two thousand eleven: the leak exposes the business.
+
+17
+00:01:37.968 --> 00:01:46.608
+By two thousand fourteen, under public pressure, Endgame abandons its offensive line entirely and rebuilds around endpoint detection and response.
+
+18
+00:01:46.958 --> 00:01:56.131
+And in two thousand nineteen, it is acquired by Elastic, where its technology now serves the defensive community, a complete reversal from where it began.
+
+19
+00:01:58.233 --> 00:02:01.177
+The deeper debate this opened is about retaliation.
+
+20
+00:02:01.527 --> 00:02:07.970
+Should a private company be allowed to strike back at its attackers, to disrupt an operation or recover stolen data?
+
+21
+00:02:08.320 --> 00:02:12.032
+That question reaches back centuries, and collides with modern law.
+
+22
+00:02:14.133 --> 00:02:17.931
+Supporters of private retaliation often point to the age of sail.
+
+23
+00:02:18.281 --> 00:02:25.897
+Governments once issued Letters of Marque: formal licenses deputizing private ships to attack and capture enemy vessels in wartime.
+
+24
+00:02:26.247 --> 00:02:29.596
+The parallel to a licensed corporate counter-strike is direct.
+
+25
+00:02:29.946 --> 00:02:37.583
+But the article is careful: the legal frameworks of modern nation-states diverge sharply. There is no letter of marque for cyberspace.
+
+26
+00:02:39.700 --> 00:02:42.772
+Because in the United States, one law draws a hard line.
+
+27
+00:02:43.122 --> 00:02:51.037
+The Computer Fraud and Abuse Act of nineteen eighty-six. Whoever intentionally accesses a computer without authorization shall be punished.
+
+28
+00:02:51.387 --> 00:02:55.675
+It forbids a private party from accessing any computer without authorization.
+
+29
+00:02:56.025 --> 00:03:03.619
+And it makes no exception for defensive access, even against a known attacker. Under current law, a private hack-back is simply illegal.
+
+30
+00:03:05.733 --> 00:03:08.336
+Attempts to change that have repeatedly stalled.
+
+31
+00:03:08.686 --> 00:03:19.609
+The Active Cyber Defense Certainty Act, first introduced in twenty seventeen, proposed a narrow carve-out. National security experts warned of collateral damage to innocent third parties.
+
+32
+00:03:19.959 --> 00:03:24.417
+Of misattribution, where a false-flag sends the retaliation at the wrong target.
+
+33
+00:03:24.767 --> 00:03:37.098
+And of escalation, where a private strike on foreign government systems provokes a state. Reintroduced in every Congress since, it has never passed. As of twenty twenty-six, the intelligence community remains opposed.
+
+34
+00:03:39.200 --> 00:03:44.960
+Meanwhile, the market those early brokers pioneered has matured into an industrialized ecosystem.
+
+35
+00:03:45.310 --> 00:03:57.769
+As phones and browsers hardened, attackers shifted to the enterprise edge: VPNs, firewalls, and network appliances. By Mandiant's M-Trends, exploits were the top initial-access vector in twenty twenty-four.
+
+36
+00:03:58.119 --> 00:04:07.121
+Google's Threat Analysis Group reports that forty percent of twenty twenty-four's zero-days targeted edge devices, out of more than seventy-five in all.
+
+37
+00:04:07.471 --> 00:04:17.562
+These devices often lack endpoint visibility and run proprietary firmware. Products from Ivanti, Palo Alto, Cisco, and Fortinet were among the most exploited.
+
+38
+00:04:19.667 --> 00:04:21.608
+And the barrier to entry is falling.
+
+39
+00:04:21.958 --> 00:04:25.926
+Adversaries now use generative AI to find software flaws faster.
+
+40
+00:04:26.276 --> 00:04:29.455
+To automate code changes across whole malware families.
+
+41
+00:04:29.805 --> 00:04:37.997
+And to run convincing social engineering at industrial scale. Work that once needed a team of skilled researchers now runs, in part, on its own.
+
+42
+00:04:40.100 --> 00:04:46.436
+Some of today's operations are not criminal at all. They are driven by geopolitics, ideology, or sabotage.
+
+43
+00:04:46.786 --> 00:04:53.165
+They deploy wiper malware: data-destroying code with no recovery path. The goal is paralysis, not payment.
+
+44
+00:04:53.515 --> 00:04:59.445
+And they strike asymmetrically, on holidays and during corporate transitions, when response teams are thin.
+
+45
+00:04:59.795 --> 00:05:12.595
+Wipers used from twenty twenty-two to twenty twenty-four against Ukrainian infrastructure, Iranian steel, and Albanian government systems shared code and tradecraft, pointing to coordinated, state-aligned development.
+
+46
+00:05:14.700 --> 00:05:19.180
+All of this leaves three questions open, and no international law has answered them.
+
+47
+00:05:19.530 --> 00:05:31.242
+Escalation: to a state, a corporate counter-strike is indistinguishable from a government one. Attribution: in a world of false-flags, can a private party ever be certain enough to justify striking back?
+
+48
+00:05:31.592 --> 00:05:42.259
+And sovereignty: when a counter-strike crosses into a neutral country's servers, whose sovereignty comes first? These operations happen daily, under the names threat hunting and deception technology.
+
+49
+00:05:44.367 --> 00:05:49.167
+The line between corporate defense, private capability, and state warfare keeps blurring.
+
+50
+00:05:49.517 --> 00:05:54.274
+The law lags the technology by decades, and the hardest questions remain open.
+
+51
+00:05:54.624 --> 00:05:58.912
+Understanding the question clearly is the first defense. Thank you for watching.
