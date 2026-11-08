@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/articles/storage-quorum-iscsi-isolation">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Storage Is One Bad Expansion Away From Collapse — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Duplicate iSCSI IQNs, quorum disks on expansion targets, shared storage VLANs and mixed FC zones cause preventable enterprise outages. Design controls, a Zero Trust (NIST SP 800-207) mapping, and a hands-on Docker lab with real output.">
+<meta name="author" content="Ioannis (John) Alexander Konstas">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/articles/storage-quorum-iscsi-isolation">
+<meta property="og:title" content="Your Storage Is One Bad Expansion Away From Collapse">
+<meta property="og:description" content="IQN uniqueness, quorum isolation, CHAP, staging gates, jumbo frames and FC zoning, with a narrated hands-on lab.">
+<meta property="og:image" content="https://ikonstas70.github.io/articles/storage-quorum-iscsi-isolation-media/storage-quorum-iscsi-isolation-poster.jpg">
+<meta property="og:video" content="https://ikonstas70.github.io/articles/storage-quorum-iscsi-isolation-media/storage-quorum-iscsi-isolation.mp4">
+<meta property="article:author" content="Ioannis (John) Alexander Konstas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your Storage Is One Bad Expansion Away From Collapse">
+<meta name="twitter:description" content="Storage isolation done right, with a hands-on iSCSI lab and real output.">
+<meta name="twitter:image" content="https://ikonstas70.github.io/articles/storage-quorum-iscsi-isolation-media/storage-quorum-iscsi-isolation-poster.jpg">
+
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+<style>
+  pre { white-space: pre-wrap; word-break: break-word; }
+  pre .c { color: var(--fg-dim); font-style: italic; }
+  pre .ok { color: hsl(80 35% 62%); }
+  pre .bad { color: hsl(4 60% 64%); }
+  .badge { display: inline-block; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; padding: 1px 7px; border-radius: 3px; margin-left: 8px; vertical-align: middle; border: 1px solid var(--accent); color: var(--accent); }
+  .badge.critical { border-color: hsl(4 60% 58%); color: hsl(4 60% 64%); }
+  .note { border-left: 3px solid hsl(43 60% 50%); padding: 10px 14px; background: var(--card); margin: 0 0 22px; font-size: .92rem; }
+  table td, table th { vertical-align: top; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc { border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 4px; padding: 14px 20px; margin: 0 0 28px; }
+  .toc a { text-decoration: none; }
+  .tbl { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis (John) Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .55);margin:6px 22px 6px 0;">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/" class="active">Articles</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/bitcoin/">Bitcoin</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/ethical-hacking/">Ethical Hacking</a>
+      <a href="/index-az">Index</a>
+      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
+      <a href="/readings">Readings</a>
+      <a href="/search">Search</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/articles/sentinel-platform">SENTINEL</a>
+      <a href="/stack">Stack</a>
+      <a href="/networking/">TCP/IP</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">Infrastructure Security</span>
+    <h1>Your Storage Is One Bad Expansion Away From Total Collapse, and You Probably Don't Know It</h1>
+    <p class="meta">Storage Architecture &middot; November 2026 &middot; Ioannis (John) Alexander Konstas &middot; IT Solutions USA, Corp.</p>
+    <p class="meta">Frameworks: NIST SP 800-207 &middot; NIST SP 800-82r3 &middot; CIS Benchmarks &middot; Rev 1.0, No Excuses Edition</p>
+
+    <p class="lead">Every year, enterprise organizations suffer hours-long, fully preventable storage outages: not from hardware failure, not from zero-days, but from basic design mistakes that have been documented, warned against, and ignored for two decades. Duplicate iSCSI IQNs. Quorum disks sitting on the same target as expansion LUNs. Shared storage VLANs. FC zones that mix domain controllers with commodity compute. These aren't edge cases. They are the standard configuration in a depressing majority of enterprise environments, and the people running them either don't know, don't care, or were never taught correctly.</p>
+    <p>This article is not polite. It is a direct challenge to the culture of "good enough" storage design that treats NIST SP 800-207 and SP 800-82r3 as bureaucratic paperwork instead of the operational blueprints they actually are. If your environment violates the controls described here, you are not running enterprise infrastructure. You are running a time bomb. The technical controls are platform-agnostic: VMware vSphere, Hyper-V, bare-metal iSCSI and FC all apply. The excuses do not.</p>
+
+    <figure style="margin:30px 0 36px">
+      <video controls playsinline preload="none" poster="/articles/storage-quorum-iscsi-isolation-media/storage-quorum-iscsi-isolation-poster.jpg"
+             style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000">
+        <source src="/articles/storage-quorum-iscsi-isolation-media/storage-quorum-iscsi-isolation.mp4" type="video/mp4">
+        <track kind="captions" src="/articles/storage-quorum-iscsi-isolation-media/storage-quorum-iscsi-isolation.vtt" srclang="en" label="English" default>
+      </video>
+      <figcaption style="margin-top:12px;color:hsl(0 0% 62%);font-size:.9rem;text-align:center">
+        Narrated hands-on lab: an iSCSI fabric built in Docker, broken the way real environments break, then fixed. Every terminal line is real output.
+      </figcaption>
+    </figure>
+
+    <div class="toc">
+      <ol>
+        <li><a href="#s1">IQN Naming Standard &amp; Uniqueness</a></li>
+        <li><a href="#s2">iSCSI Network Isolation</a></li>
+        <li><a href="#s3">Quorum Isolation: Preventing Expansion Outages</a></li>
+        <li><a href="#s4">Capacity Sizing: Exact Provisioning Model</a></li>
+        <li><a href="#s5">Fibre Channel Zoning for Domain Controllers</a></li>
+        <li><a href="#s6">ESXi Host iSCSI Hardening Checklist</a></li>
+        <li><a href="#s7">Zero Trust Architecture &amp; NIST Alignment</a></li>
+        <li><a href="#s8">Incident Trigger Matrix</a></li>
+        <li><a href="#lab">Hands-On Lab: Reproduce It Yourself</a></li>
+      </ol>
+    </div>
+
+    <!-- 1 -->
+    <h2 id="s1">1. IQN Naming Standard &amp; Uniqueness <span class="badge critical">CRITICAL</span></h2>
+    <h3>What is an IQN?</h3>
+    <p>An <strong>iSCSI Qualified Name (IQN)</strong> is the globally unique identifier for every iSCSI initiator (host) and target (storage port). This is not a subtle concept. It is literally in the name: <em>Qualified</em>, <em>Name</em>: unique, registered, documented. And yet production environments routinely run with cloned IQNs, default IQNs left over from template deployments, and IQN registries that exist nowhere except inside someone's head. Duplicate or poorly constructed IQNs are a primary cause of unintended storage access and quorum failures, and when it happens, the team that built the environment will spend six hours in a war room before anyone thinks to check the IQN.</p>
+
+    <h3>IQN Format Standard (RFC 3720 / RFC 7143)</h3>
+<pre><code>iqn.YYYY-MM.reverse-domain:role.location.hostname
+<span class="c"># YYYY-MM  = a year and month when your organization held the domain (fixed, never changes)
+# domain   = your DNS domain reversed (example.com becomes com.example)
+# qualifier= descriptive suffix you control: role, site, host</span>
+
+<span class="c">Examples:</span>
+iqn.2019-04.com.example:esxi.dc1.esxi-host-01
+iqn.2019-04.com.example:esxi.dc2.esxi-host-02
+iqn.2019-04.com.example:dc.dc1.windc-01           <span class="c"># domain controller</span>
+iqn.2019-04.com.example:storage.san01.port-a      <span class="c"># target side</span></code></pre>
+
+    <h3>Uniqueness Rules</h3>
+    <ul>
+      <li>Every ESXi host <strong>must have its own IQN</strong>. Never clone VMs or templates with iSCSI adapters pre-configured.</li>
+      <li><strong>Regenerate</strong> the IQN on any host that was cloned, before it touches the storage fabric.</li>
+      <li>Maintain an <strong>IQN registry</strong> (CMDB or controlled spreadsheet) mapping IQN, hostname, role and VLAN.</li>
+      <li>Domain controllers must have <strong>separate IQNs</strong> from compute ESXi hosts, even on the same fabric.</li>
+    </ul>
+    <div class="callout warn"><strong>Never reuse an IQN.</strong> When a host is decommissioned, retire its IQN in the registry and <strong>remove it from every target ACL before decommission</strong>. A recycled IQN on a new host silently inherits the old host's storage access. Lab 4 below shows exactly what the array sees when two machines share one IQN.</div>
+
+    <h3>ESXi: View &amp; Set the IQN</h3>
+<pre><code><span class="c"># View the software iSCSI adapter and its IQN</span>
+esxcli iscsi adapter list
+esxcli iscsi adapter get -A vmhba65
+
+<span class="c"># Set a new IQN (software initiator only; do it in maintenance mode)</span>
+esxcli iscsi adapter set -A vmhba65 -n iqn.2019-04.com.example:esxi.dc1.esxi-host-01
+
+<span class="c"># Verify</span>
+esxcli iscsi adapter get -A vmhba65 | grep Name</code></pre>
+
+    <h3>Windows / DC iSCSI Initiator IQN</h3>
+<pre><code><span class="c"># View the IQN</span>
+Get-InitiatorPort | Select-Object NodeAddress
+
+<span class="c"># Change it (supported method; replaces the registry edit)</span>
+Set-InitiatorPort -NodeAddress (Get-InitiatorPort).NodeAddress `
+  -NewNodeAddress iqn.2019-04.com.example:dc.dc1.windc-01
+<span class="c"># or: iscsicli NodeName iqn.2019-04.com.example:dc.dc1.windc-01</span></code></pre>
+
+    <!-- 2 -->
+    <h2 id="s2">2. iSCSI Network Isolation <span class="badge">REQUIRED</span></h2>
+    <h3>Dedicated VLAN Architecture</h3>
+    <p>iSCSI traffic must <strong>never share a VLAN with VM traffic, management, or vMotion</strong>. This is not a preference. It is not a suggestion from an overcautious security team. It has been in every major storage vendor's design guide since the mid-2000s. If your iSCSI traffic shares a VLAN with anything else, your storage design is wrong, full stop. The fact that it has "been working fine" is not evidence of good design; it is evidence that the failure hasn't happened yet. The recommended layout uses separate VLANs per fabric path.</p>
+    <div class="tbl"><table>
+      <tr><th>Fabric / Path</th><th>VLAN (example)</th><th>Purpose</th><th>MTU</th></tr>
+      <tr><td>iSCSI Fabric A</td><td><code>310</code></td><td>Primary storage path, all ESXi iSCSI vmk adapters</td><td>9000</td></tr>
+      <tr><td>iSCSI Fabric B</td><td><code>311</code></td><td>Secondary / redundant storage path</td><td>9000</td></tr>
+      <tr><td>Cluster quorum / witness</td><td><code>312</code></td><td>Quorum or witness targets on their own portal, if your array supports it</td><td>1500 or 9000</td></tr>
+      <tr><td>DC iSCSI</td><td><code>315</code></td><td>Domain controller storage, separate segment</td><td>9000</td></tr>
+      <tr><td>Management</td><td><code>10</code></td><td>ESXi management, vCenter, HA heartbeats; never mixed with storage</td><td>1500</td></tr>
+    </table></div>
+    <div class="callout warn"><strong>Jumbo frames must be consistent end to end.</strong> If any switch or interface in the path does not run MTU 9000, revert the entire path to 1500. A mismatch drops full-size frames while small pings still succeed, causing storage disconnects that are extremely hard to diagnose. Test with <code>vmkping -d -s 8972</code> (Lab 6 shows the failure).</div>
+
+    <h3>Switch Port Configuration Rules</h3>
+    <ul>
+      <li>Host-facing iSCSI ports carry <strong>storage VLANs only</strong>: never trunk iSCSI together with VM or management VLANs.</li>
+      <li>Enable <strong>PortFast / edge mode</strong> on iSCSI host ports; STP convergence delays cause storage timeouts.</li>
+      <li><strong>Flow control (802.3x):</strong> follow your array vendor's guidance. Some require it on, some off; never leave it to switch defaults.</li>
+      <li>Protect the topology with <strong>BPDU Guard</strong> on host-facing ports.</li>
+      <li>QoS: give iSCSI its own class (for example DSCP CS4) per your QoS policy, and ensure no bandwidth starvation under load.</li>
+    </ul>
+
+    <h3>ESXi VMkernel Port Binding</h3>
+<pre><code><span class="c"># One vmk per fabric, each with a single active uplink</span>
+esxcli iscsi networkportal add -A vmhba65 -n vmk2   <span class="c"># Fabric A</span>
+esxcli iscsi networkportal add -A vmhba65 -n vmk3   <span class="c"># Fabric B</span>
+esxcli iscsi networkportal list -A vmhba65</code></pre>
+
+    <!-- 3 -->
+    <h2 id="s3">3. Quorum Isolation: Preventing Expansion Outages <span class="badge critical">CRITICAL</span></h2>
+    <h3>The Risk: Expansion Taking Down All Storage</h3>
+    <p>Here is how the outage happens. Someone gets a ticket to add storage capacity. They are under time pressure. They zone the new host into the existing storage group because it's faster than creating a new one. The new host connects, triggers a path rescan, issues SCSI reservations, and the quorum disk, sitting right there on the same target, loses I/O for a few seconds. A few seconds is enough. The entire cluster declares quorum loss simultaneously. Every clustered workload goes down. The person who cut the ticket is now the person who took down production.</p>
+    <p>This failure mode is not exotic. It happens in environments that have been running for years, maintained by experienced engineers, in organizations that believe they have mature storage practices. It applies wherever a cluster depends on a shared quorum or witness disk: Windows Server Failover Clustering, Linux Pacemaker with SBD, guest clusters on vSphere. The fix is not complicated. The fact that it keeps happening is an indictment of how the industry trains and deploys storage administrators.</p>
+    <div class="callout warn"><strong>Root cause pattern:</strong> the new node is zoned or ACL'd into the same iSCSI target as the quorum disk. When it connects and immediately rescans or registers reservations, it disrupts quorum I/O on the existing nodes. Result: the whole cluster loses quorum at once.</div>
+
+    <h3>Quorum Isolation Rules</h3>
+    <ul>
+      <li><strong>Quorum LUNs reside on a dedicated target / storage group</strong>, never on a target presented to expansion hosts.</li>
+      <li>The quorum target's ACL lists <strong>only validated cluster members</strong>. New or untested hosts get nothing there.</li>
+      <li>During expansion: <strong>stage the new host on an isolated VLAN</strong>, validate connectivity and IQN uniqueness, then move it to the production fabric only after sign-off.</li>
+      <li>vSAN: add one node at a time and let resynchronization finish before the next.</li>
+    </ul>
+
+    <h3>Safe Expansion Procedure</h3>
+    <div class="tbl"><table>
+      <tr><th>Step</th><th>Action</th><th>Validation</th></tr>
+      <tr><td>1</td><td>Register the new host IQN in the registry before any cabling</td><td>IQN unique; no duplicate in the registry</td></tr>
+      <tr><td>2</td><td>Connect the new host to the <strong>staging VLAN only</strong></td><td>Switch port VLAN verified; no production storage reachable</td></tr>
+      <tr><td>3</td><td>Present a <strong>staging LUN</strong> (not quorum, not production)</td><td>Multipath, IQN login and CHAP succeed; no reservation conflicts</td></tr>
+      <tr><td>4</td><td>Confirm quorum and heartbeat health on the existing cluster <em>before</em> moving the new host</td><td>Cluster quorum healthy; HA heartbeat datastores healthy</td></tr>
+      <tr><td>5</td><td>Add the new IQN to <strong>workload</strong> target ACLs only after steps 1 to 4 pass</td><td>Expected LUNs visible; rescan does not disturb quorum</td></tr>
+      <tr><td>6</td><td>Remove staging access; validate production multipath</td><td><code>esxcli storage nmp path list</code> shows paths as designed</td></tr>
+    </table></div>
+
+    <h3>Datastore Heartbeating (vSphere HA)</h3>
+<pre><code><span class="c"># vSphere HA uses datastore heartbeats to tell an isolated host from a failed one.
+# Choose heartbeat datastores on different arrays / paths, not just your busiest workload LUNs.
+# Cluster &gt; vSphere HA &gt; Advanced Options:</span>
+das.heartbeatDsPerHost        = 2      <span class="c"># default 2, maximum 5</span>
+das.usedefaultisolationaddress = false
+das.isolationaddress0         = &lt;reliable IP on the HA (management) network&gt;
+das.isolationaddress1         = &lt;second reliable IP on the HA network&gt;</code></pre>
+
+    <!-- 4 -->
+    <h2 id="s4">4. Capacity Sizing: Exact Provisioning Model <span class="badge">REQUIRED</span></h2>
+    <h3>The Problem with Rough Estimates</h3>
+    <p>"We'll add more storage when we need it" is a sentence that has preceded more emergency change windows than any other in infrastructure management. Storage is not a utility you top up when the warning light comes on. It is a capacity contract between your infrastructure design and your quorum architecture. When you run out of headroom unexpectedly, you introduce new LUNs, new zones and new ACLs into a live production fabric under time pressure, without the validation steps Section 3 requires. That is precisely the scenario that takes everything down. The correct model is <strong>exact committed allocation plus an explicit, registered extension reserve</strong>, zoned in advance and ready before you ever need it.</p>
+    <h3>Sizing Formula</h3>
+<pre><code>Total Provisioned = ( Committed Allocation
+                    + Extension Reserve
+                    + Heartbeat Reserve
+                    + Snapshot / Recovery Buffer ) x 1.1   <span class="c"># 10% filesystem overhead</span>
+
+Committed Allocation = sum of all provisioned VMDKs (thin and thick)
+Extension Reserve    = expected growth over the next 12 months (registered explicitly)
+Heartbeat Reserve    = number of HA heartbeat datastores x 20 GB minimum
+Snapshot Buffer      = 20-30% of committed allocation
+
+Example:
+  Committed       4,200 GB
+  Extension       1,000 GB   <span class="c"># named, reserved LUN</span>
+  Heartbeat          40 GB   <span class="c"># 2 datastores x 20 GB</span>
+  Snapshot buffer 1,260 GB   <span class="c"># 30% of committed</span>
+  Subtotal        6,500 GB  x 1.1 = 7,150 GB to provision on the array</code></pre>
+    <h3>Registering the Extension</h3>
+    <ul>
+      <li>Create the extension as a <strong>named, reserved LUN</strong>, not anonymous free space.</li>
+      <li>Label it in the CMDB: <code>EXTEND-RESERVE-&lt;cluster&gt;-&lt;year&gt;</code>.</li>
+      <li>Zone and ACL it to the cluster in advance, so hosts see it as an <strong>unformatted device</strong>; do not create a datastore until it is needed.</li>
+      <li>This stops another admin consuming the capacity and keeps expansion from triggering a purchase or zone change mid-operation.</li>
+    </ul>
+    <div class="callout tip"><strong>Key principle:</strong> when expansion is needed, you add a <em>pre-registered, pre-zoned, pre-ACL'd</em> LUN to an existing cluster, instead of introducing new storage to the fabric. That removes the quorum risk in Section 3.</div>
+
+    <!-- 5 -->
+    <h2 id="s5">5. Fibre Channel Zoning for Domain Controllers <span class="badge">REQUIRED</span></h2>
+    <h3>Why DCs Need Their Own Zones</h3>
+    <p>Domain controllers are the authentication backbone of your environment. When a DC loses storage, it doesn't just take down Active Directory; it takes down everything that depends on authentication: applications, file services, remote access, security tooling. And yet it is remarkably common to find DC storage sharing FC zones with general compute hosts, exposed to every fabric event, HBA failure and zoning mistake that affects the cluster. This is not acceptable design. It is negligence dressed up as "simplicity." Shared zoning exposes DC storage to:</p>
+    <ul>
+      <li>Fabric disruption caused by a faulty HBA in a compute host</li>
+      <li>Contention and resets during cluster maintenance</li>
+      <li>Zoning changes during expansion that inadvertently affect DC paths</li>
+    </ul>
+
+    <h3>Zone Design: Single-Initiator Zoning</h3>
+<pre><code><span class="c"># One initiator port per zone, with the array ports it needs</span>
+zone: DC01_HBA0_STOR_A
+  21:00:00:xx:xx:xx:xx:aa   <span class="c"># DC01 HBA port 0 (WWPN)</span>
+  50:0a:09:81:xx:xx:xx:01   <span class="c"># array port A1</span>
+
+zone: DC01_HBA1_STOR_B      <span class="c"># on fabric B</span>
+  21:00:00:xx:xx:xx:xx:ab
+  50:0a:09:81:xx:xx:xx:02
+
+<span class="c"># IMPORTANT: a fabric (or Cisco VSAN) has exactly ONE active zoneset / zone configuration.
+# You cannot run a separate "DC zoneset" beside the compute zoneset.
+# For real separation, put DC storage in its own VSAN (Cisco) or logical/virtual fabric
+# (Brocade), or on dedicated switches. Otherwise keep DC zones in the one active config,
+# named and change-controlled so compute changes never touch them.</span></code></pre>
+
+    <h3>WWPN vs WWNN Zoning</h3>
+    <div class="tbl"><table>
+      <tr><th>Method</th><th>Recommended</th><th>Reason</th></tr>
+      <tr><td>WWPN (port)</td><td>Yes</td><td>Ties the zone to one physical port: precise, no cross-port bleed</td></tr>
+      <tr><td>WWNN (node)</td><td>No</td><td>Every port on the node joins the zone; isolation is lost</td></tr>
+      <tr><td>Soft zoning (name server only)</td><td>Not alone</td><td>Hides devices but does not block traffic by itself</td></tr>
+      <tr><td>Hard zoning (enforced in switch hardware)</td><td>Yes, required for DCs</td><td>Frames are filtered in the switch ASIC; a host cannot bypass it. It does not protect you from a bad zone edit, so change control still matters.</td></tr>
+    </table></div>
+
+    <h3>Fabric Separation &amp; Domain IDs</h3>
+    <ul>
+      <li>Fabric A and fabric B are <strong>separate fabrics</strong>; never join them with an ISL.</li>
+      <li>Every switch's domain ID is <strong>unique within its fabric</strong> and <strong>statically assigned</strong>; never rely on auto-negotiation in production.</li>
+      <li>Document domain ID, switch name and fabric side in the CMDB.</li>
+      <li>When adding a switch, <strong>set its domain ID (and clear its zoning) before connecting it</strong>, to avoid a domain conflict and fabric-wide reconfiguration.</li>
+    </ul>
+    <div class="callout warn"><strong>A domain ID conflict</strong> during fabric expansion causes the same class of outage as an iSCSI quorum collision: the fabric reconfigures and paths drop. Always verify domain ID uniqueness before connecting a new FC switch.</div>
+
+    <!-- 6 -->
+    <h2 id="s6">6. ESXi Host iSCSI Hardening Checklist <span class="badge">RECOMMENDED</span></h2>
+    <div class="tbl"><table>
+      <tr><th>Control</th><th>Setting / Command</th><th>Priority</th></tr>
+      <tr><td>Unique IQN per host</td><td><code>esxcli iscsi adapter get -A vmhba65</code>; compare against the registry</td><td>Critical</td></tr>
+      <tr><td>CHAP on every iSCSI target</td><td>Mutual CHAP, level <code>required</code>; unique secret per host; 12+ characters</td><td>Critical</td></tr>
+      <tr><td>Registered IQNs only on array ACLs</td><td>No subnet-wide or wildcard rules (Lab 2)</td><td>Critical</td></tr>
+      <tr><td>Dedicated vmk per fabric</td><td>vmk2 on Fabric A, vmk3 on Fabric B</td><td>Required</td></tr>
+      <tr><td>iSCSI on a dedicated vSwitch / port groups</td><td>No uplinks shared with VM traffic</td><td>Required</td></tr>
+      <tr><td>Consistent jumbo frames</td><td>MTU 9000 on vmk, vSwitch and every switch port; <code>vmkping -d -s 8972</code></td><td>Required</td></tr>
+      <tr><td>Multipath policy</td><td>The array vendor's SATP/PSP rule (usually Round Robin for ALUA and active/active arrays)</td><td>Required</td></tr>
+      <tr><td>Delayed ACK</td><td><code>esxcli iscsi adapter param set -A vmhba65 -k DelayedAck -v false</code> when the vendor recommends it</td><td>Recommended</td></tr>
+      <tr><td>Login / NOP timeouts</td><td><code>LoginTimeout</code>, <code>NoopOutTimeout</code> per array vendor</td><td>Recommended</td></tr>
+      <tr><td>Host firewall</td><td>Restrict the iSCSI ruleset to storage subnets</td><td>Required</td></tr>
+      <tr><td>Quorum on its own target</td><td>Never on a target presented to expansion hosts</td><td>Critical</td></tr>
+    </table></div>
+
+    <h3>CHAP Configuration (ESXi)</h3>
+<pre><code><span class="c"># Initiator authenticates to the target (uni-directional)</span>
+esxcli iscsi adapter auth chap set -A vmhba65 --direction=uni --level=required \
+  --authname=iqn.2019-04.com.example:esxi.dc1.esxi-host-01 --secret='&lt;unique-secret-host-01&gt;'
+
+<span class="c"># Target authenticates back to the initiator (mutual)</span>
+esxcli iscsi adapter auth chap set -A vmhba65 --direction=mutual --level=required \
+  --authname=iqn.2019-04.com.example:storage.san01.port-a --secret='&lt;unique-target-secret&gt;'
+
+esxcli iscsi adapter auth chap get -A vmhba65</code></pre>
+
+    <!-- 7 -->
+    <h2 id="s7">7. Zero Trust Architecture for Storage Networks <span class="badge">REQUIRED</span></h2>
+    <h3>NIST SP 800-207 Applied to the Storage Fabric</h3>
+    <p>Zero Trust has become a marketing term: slapped on products, invoked in procurement meetings, cited in audit responses that bear no relationship to the actual architecture. Don't dismiss it. NIST SP 800-207 is a precise engineering document, and its seven tenets map directly onto storage fabric decisions in ways that expose exactly how much implicit trust most storage environments are built on. If your storage network grants access based on VLAN membership alone, you are not running Zero Trust. You are running a perimeter model from 2003 dressed in modern vocabulary. Lab 2 proves it in one command.</p>
+    <div class="tbl"><table>
+      <tr><th>NIST SP 800-207 tenet</th><th>Storage / iSCSI implementation</th></tr>
+      <tr><td>All data sources and computing services are resources</td><td>Every LUN, storage port and target is a protected resource; no implicit trust from network location</td></tr>
+      <tr><td>All communication is secured regardless of network location</td><td>CHAP on every iSCSI session; IPsec where segments are untrusted; FC hard zoning</td></tr>
+      <tr><td>Access is granted per session</td><td>IQN-based ACLs per target; no wildcard or subnet rules; quorum ACL'd exclusively</td></tr>
+      <tr><td>Access is determined by dynamic policy</td><td>New hosts enter staging first; production access needs registry entry and change approval</td></tr>
+      <tr><td>Integrity and security posture of all assets is monitored</td><td>iSCSI logins to the SIEM; unknown IQNs alert immediately; FC zone changes audited</td></tr>
+      <tr><td>Authentication and authorization are dynamic and strictly enforced</td><td>Regular registry vs ACL review; decommissioned hosts removed within one change window</td></tr>
+      <tr><td>Collect information to improve security posture</td><td>Array access logs, iSCSI session logs and flow data in a central log platform</td></tr>
+    </table></div>
+
+    <h3>NIST SP 800-82r3 (OT Security): Storage Considerations</h3>
+    <p>NIST SP 800-82 Revision 3 is treated as an OT document and therefore ignored by most IT storage teams. That is a mistake. The moment your storage underpins an operational system (a hotel property-management system, point of sale, building management, a clinical application), its availability-first posture applies, and it is incompatible with "we'll fix the design when we have time." The storage controls the industry routinely fails to implement:</p>
+    <ul>
+      <li><strong>Segmentation:</strong> storage serving OT sits in the site operations zone (Purdue Level 3) or above, separated from Level 0 to 2 control networks by enforced boundary devices, not VLANs alone.</li>
+      <li><strong>Least privilege:</strong> each host reaches only the LUNs it owns; no shared pools that mix OT and IT workloads.</li>
+      <li><strong>Availability first:</strong> security controls must not degrade availability; quorum protection is an availability control.</li>
+      <li><strong>Change management:</strong> every IQN addition, zone change and LUN presentation goes through documented change control, matching the expansion procedure in Section 3.</li>
+    </ul>
+
+    <h3>Zero Trust Micro-Segmentation Model</h3>
+<pre><code>ZONE: ZT-STORAGE-QUORUM     <span class="c"># quorum / witness LUNs only</span>
+  initiators: validated cluster members only
+  auth:       mutual CHAP          monitoring: every login to the SIEM
+
+ZONE: ZT-STORAGE-COMPUTE    <span class="c"># workload datastores</span>
+  initiators: registered, change-approved host IQNs
+  expansion:  new IQN must pass the staging gate first
+
+ZONE: ZT-STORAGE-DC         <span class="c"># domain controllers, isolated</span>
+  initiators: DC IQNs / WWPNs only
+  auth:       mutual CHAP + hard FC zoning
+  rule:       no compute host identity may ever appear here
+
+ZONE: ZT-STORAGE-STAGING    <span class="c"># new hosts are validated here</span>
+  targets:    staging LUN only, no production, no quorum
+  gate:       must exit this zone before production access</code></pre>
+
+    <h3>Logging &amp; Alerting Requirements</h3>
+    <ul>
+      <li>Log every iSCSI login and logout with IQN, source IP, timestamp and target.</li>
+      <li>Alert on: an IQN not in the registry, any quorum-target login from an unregistered host, the same IQN from two addresses (Lab 4), and repeated CHAP failures (for example 3 in 5 minutes).</li>
+      <li>FC: log every zone activation; alert on any change touching a quorum target.</li>
+      <li>Retain storage access logs per policy: 90 days online is a common minimum, a year or more for regulated environments.</li>
+    </ul>
+
+    <!-- 8 -->
+    <h2 id="s8">8. Incident Trigger Matrix</h2>
+    <div class="tbl"><table>
+      <tr><th>Event</th><th>Risk</th><th>Immediate action</th></tr>
+      <tr><td>Duplicate IQN detected</td><td>P1: storage access conflict</td><td>Isolate the new host; regenerate its IQN; remove it from production ACLs until resolved</td></tr>
+      <tr><td>New host reaches the quorum target before validation</td><td>P1: quorum loss risk</td><td>Remove its access immediately; validate in staging first</td></tr>
+      <tr><td>FC domain ID conflict on a new switch</td><td>P1: fabric reconfiguration</td><td>Disconnect the switch; assign a unique domain ID offline; reconnect</td></tr>
+      <tr><td>Subnet-wide or wildcard ACL on a target</td><td>P2: unauthorized access</td><td>Replace with registered-IQN rules; review who connected</td></tr>
+      <tr><td>Extension LUN consumed by the wrong host</td><td>P2: capacity gap</td><td>Revoke the ACL; audit the registry; re-provision the reserve</td></tr>
+      <tr><td>iSCSI on a shared VLAN</td><td>P2: performance &amp; security</td><td>Migrate to a dedicated VLAN at the next window; document the deviation</td></tr>
+      <tr><td>CHAP not configured on a target</td><td>P2: unauthorized access</td><td>Enable CHAP; audit every initiator connected to that target</td></tr>
+      <tr><td>Heartbeat datastores all on one array / path</td><td>P3: HA design risk</td><td>Re-select heartbeat datastores across arrays; record as architecture debt</td></tr>
+    </table></div>
+
+    <!-- LAB -->
+    <h2 id="lab">Hands-On Lab: Reproduce It Yourself</h2>
+    <p>The video above is built from this lab. It runs anywhere Docker runs, entirely in user space: the open-source <strong>tgt</strong> iSCSI target as the array and the <strong>libiscsi</strong> client tools as hosts. Two internal Docker networks stand in for the storage VLANs: Fabric A (<code>192.0.2.0/24</code>, MTU 9000) and staging (<code>198.51.100.0/24</code>), both documentation ranges with no route out. Hosts <code>esx01</code> and <code>esx02</code> are registered; <code>esx04</code> is a clone of <code>esx01</code>; <code>esx03</code> is a brand-new host in staging.</p>
+    <p>Files: <a href="/articles/storage-quorum-iscsi-isolation-media/storage-lab/Dockerfile">Dockerfile</a> &middot; <a href="/articles/storage-quorum-iscsi-isolation-media/storage-lab/san-setup.sh">san-setup.sh</a> &middot; <a href="/articles/storage-quorum-iscsi-isolation-media/storage-lab/stage-setup.sh">stage-setup.sh</a> &middot; <a href="/articles/storage-quorum-iscsi-isolation-media/storage-lab/run-lab.sh">run-lab.sh</a> &middot; <a href="/articles/storage-quorum-iscsi-isolation-media/storage-lab/transcript.txt">full transcript</a></p>
+<pre><code>docker build -t storage-lab:1 .
+./run-lab.sh          <span class="c"># prints every command and its real output, saves transcript.txt</span></code></pre>
+    <div class="note">Below, <code>$DS</code> and <code>$QU</code> stand for the datastore and quorum target URLs (<code>iscsi://host-chap%&lt;secret&gt;@192.0.2.10/&lt;target-iqn&gt;/1</code>). The output is unedited; see the transcript for the full lines.</div>
+
+    <h3>Lab 1: the registry finds the clone</h3>
+<pre><code>esx01  iqn.2019-04.com.example:esxi.dc1.esxi-host-01
+esx02  iqn.2019-04.com.example:esxi.dc1.esxi-host-02
+<span class="bad">esx04  iqn.2019-04.com.example:esxi.dc1.esxi-host-01</span>
+esx03  iqn.2019-04.com.example:esxi.dc1.esxi-host-03
+
+registry$ duplicates:
+<span class="bad">iqn.2019-04.com.example:esxi.dc1.esxi-host-01</span></code></pre>
+
+    <h3>Lab 2: trust by subnet, then the fix</h3>
+<pre><code>san01$ tgtadm --lld iscsi --op show --mode target     <span class="c"># datastore01 ACL</span>
+        <span class="bad">192.0.2.0/24</span>
+        iqn.2019-04.com.example:esxi.dc1.esxi-host-01
+        iqn.2019-04.com.example:esxi.dc1.esxi-host-02
+esx02$ iscsi-readcapacity16 -s -i $P:esxi.dc1.esxi-host-99 $DS
+<span class="bad">536870912</span>                                         <span class="c"># unregistered IQN reads the disk</span>
+san01$ tgtadm --lld iscsi --op unbind --mode target --tid 1 -I 192.0.2.0/24
+esx02$ iscsi-readcapacity16 -s -i $P:esxi.dc1.esxi-host-99 $DS
+<span class="ok">Login Failed. Failed to log in to target. Status: Target not found(515)</span>
+esx02$ iscsi-readcapacity16 -s -i $(cat /etc/iqn) $DS
+<span class="ok">536870912</span></code></pre>
+
+    <h3>Lab 3: CHAP is the proof</h3>
+<pre><code>esx02$ iscsi-readcapacity16 -s -i $(cat /etc/iqn) iscsi://host-chap%WrongSecret99@192.0.2.10/...
+<span class="ok">Login Failed. Failed to log in to target. Status: Authentication failure(513)</span>
+esx02$ iscsi-readcapacity16 -s -i $(cat /etc/iqn) iscsi://192.0.2.10/...
+<span class="ok">Login Failed. Failed to log in to target. Status: Authentication failure(513)</span></code></pre>
+
+    <h3>Lab 4: two machines, one identity, on the quorum disk</h3>
+<pre><code>san01$ tgtadm --lld iscsi --op show --mode target     <span class="c"># quorum01 sessions</span>
+            Initiator: iqn.2019-04.com.example:esxi.dc1.esxi-host-01 alias: none
+                IP Address: 192.0.2.21
+<span class="bad">            Initiator: iqn.2019-04.com.example:esxi.dc1.esxi-host-01 alias: none
+                IP Address: 192.0.2.24</span></code></pre>
+
+    <h3>Lab 5: staging gate and quorum isolation</h3>
+<pre><code>esx03$ nc -zv -w 3 192.0.2.10 3260
+<span class="ok">nc: connect to 192.0.2.10 port 3260 (tcp) failed: Network is unreachable</span>
+esx03$ iscsi-ls -s -i $(cat /etc/iqn) iscsi://198.51.100.10
+Target:iqn.2019-04.com.example:storage.stage01.staging01 Portal:198.51.100.10:3260,1
+Lun:1    Type:DIRECT_ACCESS (Size:127M)
+<span class="c"># promoted: workload target only</span>
+san01$ tgtadm --lld iscsi --op bind --mode target --tid 1 -Q $P:esxi.dc1.esxi-host-03
+esx03$ iscsi-readcapacity16 -s -i $(cat /etc/iqn) $DS
+<span class="ok">536870912</span>
+esx03$ iscsi-readcapacity16 -s -i $(cat /etc/iqn) $QU
+<span class="ok">Login Failed. Failed to log in to target. Status: Target not found(515)</span></code></pre>
+
+    <h3>Lab 6: jumbo frames end to end</h3>
+<pre><code>esx01$ ping -M do -s 8972 -c 2 -W 2 192.0.2.22 | tail -2
+<span class="ok">2 packets transmitted, 2 received, 0% packet loss, time 1038ms</span>
+esx02$ ip link set eth0 mtu 1500
+esx01$ ping -M do -s 8972 -c 2 -W 2 192.0.2.22 | tail -2
+<span class="bad">2 packets transmitted, 0 received, 100% packet loss, time 1050ms</span></code></pre>
+    <p>Lab limits: tgt and libiscsi are userspace tools, so the lab shows identity, authentication, ACL and network behaviour, not ESXi multipathing or SCSI-3 reservation timing. The ESXi commands in Sections 1, 2 and 6 are the production equivalents.</p>
+
+    <h2>References</h2>
+    <ul>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207, Zero Trust Architecture</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security</a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc7143">RFC 7143, iSCSI Protocol (Consolidated), including IQN format and CHAP</a></li>
+      <li><a href="https://www.cisecurity.org/cis-benchmarks">CIS Benchmarks</a></li>
+      <li><a href="https://github.com/fujita/tgt">tgt, Linux SCSI target framework (lab array)</a> &middot; <a href="https://github.com/sahlberg/libiscsi">libiscsi (lab initiator tools)</a></li>
+      <li><a href="/articles/vmware-esxi-audit-reference">VMware ESXi Security Audit Reference (this site)</a></li>
+    </ul>
+
+    <p><a href="/">&#8592; All articles</a></p>
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis (John) Konstas; compiled and finalized with AI assistance.</p>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Educational content only, not professional advice. VMware, vSphere and ESXi are trademarks of Broadcom. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+<div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>
+<script>
+(function(){
+  var el=document.getElementById("vc-num");
+  fetch("/api/views?slug=storage-quorum-iscsi-isolation",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(d){ if(d&&typeof d.count==="number") el.textContent=d.count.toLocaleString(); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

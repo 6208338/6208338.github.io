@@ -1,0 +1,86 @@
+### 0 build: Fabric A (MTU 9000) + staging network, both internal (no route out)
+### 1 IQN registry check: every host must be unique
+esx01  iqn.2019-04.com.example:esxi.dc1.esxi-host-01
+esx02  iqn.2019-04.com.example:esxi.dc1.esxi-host-02
+esx04  iqn.2019-04.com.example:esxi.dc1.esxi-host-01
+esx03  iqn.2019-04.com.example:esxi.dc1.esxi-host-03
+
+registry$ duplicates:
+iqn.2019-04.com.example:esxi.dc1.esxi-host-01
+
+### 2 discovery from a registered host (CHAP)
+esx01$ iscsi-ls -s -i $(cat /etc/iqn) iscsi://host-chap%LabOnlySecret1@192.0.2.10
+Target:iqn.2019-04.com.example:storage.san01.quorum01 Portal:192.0.2.10:3260,1
+Lun:0    Type:STORAGE_ARRAY_CONTROLLER
+Lun:1    Type:DIRECT_ACCESS (Size:63M)
+Target:iqn.2019-04.com.example:storage.san01.datastore01 Portal:192.0.2.10:3260,1
+Lun:0    Type:STORAGE_ARRAY_CONTROLLER
+Lun:1    Type:DIRECT_ACCESS (Size:511M)
+
+### 3 trust-by-subnet: array ACL allows the whole storage VLAN
+san01$ tgtadm --lld iscsi --op show --mode target | sed -n '/datastore01/,/^Target 2/p' | sed -n '/ACL information/,$p' | grep -v '^Target'
+    ACL information:
+        192.0.2.0/24
+        iqn.2019-04.com.example:esxi.dc1.esxi-host-01
+        iqn.2019-04.com.example:esxi.dc1.esxi-host-02
+
+esx02$ iscsi-readcapacity16 -s -i iqn.2019-04.com.example:esxi.dc1.esxi-host-99 iscsi://host-chap%LabOnlySecret1@192.0.2.10/iqn.2019-04.com.example:storage.san01.datastore01/1
+536870912
+
+### 3b fix: remove the subnet rule, allow registered IQNs only
+san01$ tgtadm --lld iscsi --op unbind --mode target --tid 1 -I 192.0.2.0/24
+
+esx02$ iscsi-readcapacity16 -s -i iqn.2019-04.com.example:esxi.dc1.esxi-host-99 iscsi://host-chap%LabOnlySecret1@192.0.2.10/iqn.2019-04.com.example:storage.san01.datastore01/1
+Login Failed. Failed to log in to target. Status: Target not found(515)
+
+esx02$ iscsi-readcapacity16 -s -i $(cat /etc/iqn) iscsi://host-chap%LabOnlySecret1@192.0.2.10/iqn.2019-04.com.example:storage.san01.datastore01/1
+536870912
+
+### 4 CHAP: wrong secret, no secret
+esx02$ iscsi-readcapacity16 -s -i $(cat /etc/iqn) iscsi://host-chap%WrongSecret99@192.0.2.10/iqn.2019-04.com.example:storage.san01.datastore01/1
+Login Failed. Failed to log in to target. Status: Authentication failure(513)
+
+esx02$ iscsi-readcapacity16 -s -i $(cat /etc/iqn) iscsi://192.0.2.10/iqn.2019-04.com.example:storage.san01.datastore01/1
+Login Failed. Failed to log in to target. Status: Authentication failure(513)
+
+### 5 the clone: esx04 carries esx01's IQN and CHAP
+san01$ tgtadm --lld iscsi --op show --mode target | sed -n '/quorum01/,/LUN information/p' | grep -E 'Initiator|IP Address'
+            Initiator: iqn.2019-04.com.example:esxi.dc1.esxi-host-01 alias: none
+                IP Address: 192.0.2.21
+            Initiator: iqn.2019-04.com.example:esxi.dc1.esxi-host-01 alias: none
+                IP Address: 192.0.2.24
+
+### 6 staging: the new host cannot see production
+esx03$ nc -zv -w 3 192.0.2.10 3260
+nc: connect to 192.0.2.10 port 3260 (tcp) failed: Network is unreachable
+
+esx03$ iscsi-ls -s -i $(cat /etc/iqn) iscsi://198.51.100.10
+Target:iqn.2019-04.com.example:storage.stage01.staging01 Portal:198.51.100.10:3260,1
+Lun:0    Type:STORAGE_ARRAY_CONTROLLER
+Lun:1    Type:DIRECT_ACCESS (Size:127M)
+
+### 7 promote esx03: datastore ACL only, never the quorum target
+san01$ tgtadm --lld iscsi --op bind --mode target --tid 1 -Q iqn.2019-04.com.example:esxi.dc1.esxi-host-03
+
+esx03$ iscsi-readcapacity16 -s -i $(cat /etc/iqn) iscsi://host-chap%LabOnlySecret1@192.0.2.10/iqn.2019-04.com.example:storage.san01.datastore01/1
+536870912
+
+esx03$ iscsi-readcapacity16 -s -i $(cat /etc/iqn) iscsi://host-chap%LabOnlySecret1@192.0.2.10/iqn.2019-04.com.example:storage.san01.quorum01/1
+Login Failed. Failed to log in to target. Status: Target not found(515)
+
+### 8 jumbo frames end to end
+esx01$ ip -o link show eth0 | grep -o 'mtu [0-9]*'
+mtu 9000
+
+esx01$ ping -M do -s 8972 -c 2 -W 2 192.0.2.22 | tail -2
+2 packets transmitted, 2 received, 0% packet loss, time 1036ms
+rtt min/avg/max/mdev = 0.060/0.077/0.094/0.017 ms
+
+esx02$ ip link set eth0 mtu 1500
+
+esx01$ ping -M do -s 8972 -c 2 -W 2 192.0.2.22 | tail -2
+2 packets transmitted, 0 received, 100% packet loss, time 1023ms
+
+
+esx02$ ip link set eth0 mtu 9000
+

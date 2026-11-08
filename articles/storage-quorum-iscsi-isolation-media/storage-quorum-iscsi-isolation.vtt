@@ -1,0 +1,233 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.708
+Your storage is one bad expansion away from collapse.
+
+2
+00:00:04.058 --> 00:00:10.650
+In this video we build a small iSCSI storage network, break it the way real environments break, and then fix it.
+
+3
+00:00:12.767 --> 00:00:15.604
+It starts with a ticket. Add capacity, today.
+
+4
+00:00:15.954 --> 00:00:21.650
+Under time pressure, someone zones the new host into the existing storage group, because it is faster.
+
+5
+00:00:22.000 --> 00:00:25.755
+The new host logs in, rescans, and issues SCSI reservations.
+
+6
+00:00:26.105 --> 00:00:30.521
+The quorum disk sits on that same target, and loses I O for a few seconds.
+
+7
+00:00:30.871 --> 00:00:34.796
+A few seconds is enough. The cluster loses quorum everywhere at once.
+
+8
+00:00:35.146 --> 00:00:38.965
+No hardware failed. No zero day. Just a design shortcut.
+
+9
+00:00:41.067 --> 00:00:44.352
+Every iSCSI host and target has a name, the I Q N.
+
+10
+00:00:44.702 --> 00:00:48.627
+It starts with the year and month your organisation registered its domain.
+
+11
+00:00:48.977 --> 00:00:53.201
+Then the domain, reversed. Example dot com becomes com dot example.
+
+12
+00:00:53.551 --> 00:00:56.730
+Then a qualifier you control: role, site and host.
+
+13
+00:00:57.080 --> 00:01:05.997
+One I Q N per host, forever. Regenerate it on every clone, keep a registry, and when a host retires, remove its I Q N from every access list.
+
+14
+00:01:08.100 --> 00:01:15.332
+Here is the lab. One storage array, running the open source t g t target, on an isolated Fabric A with jumbo frames.
+
+15
+00:01:15.682 --> 00:01:19.479
+It presents two targets: a datastore, and a separate quorum disk.
+
+16
+00:01:19.829 --> 00:01:25.888
+Three hosts sit on the fabric. One of them, e s x zero four, was cloned from e s x zero one.
+
+17
+00:01:26.238 --> 00:01:30.675
+A brand new host waits on a separate staging network, with its own staging array.
+
+18
+00:01:31.025 --> 00:01:37.660
+Everything runs in Docker, with documentation addresses only, and every line you are about to see is real output.
+
+19
+00:01:39.767 --> 00:01:43.564
+First, the registry check. We list the I Q N on every host.
+
+20
+00:01:43.914 --> 00:01:48.159
+Look closely. The clone carries exactly the same name as host zero one.
+
+21
+00:01:48.509 --> 00:01:52.648
+One line of comparison finds it, before a single cable is connected.
+
+22
+00:01:54.767 --> 00:01:59.481
+Now a very common shortcut. The datastore target trusts the whole storage subnet.
+
+23
+00:01:59.831 --> 00:02:05.378
+So a host presenting an unregistered name, host ninety nine, simply logs in and reads the disk.
+
+24
+00:02:05.728 --> 00:02:09.291
+We remove the subnet rule, and keep only the registered names.
+
+25
+00:02:09.641 --> 00:02:16.361
+Host ninety nine is refused. The registered host still connects. That is Zero Trust: identity, not location.
+
+26
+00:02:18.467 --> 00:02:21.667
+An I Q N is only a claim. Anyone can type one.
+
+27
+00:02:22.017 --> 00:02:27.819
+With the wrong CHAP secret, the array refuses the login. With no secret at all, it refuses again.
+
+28
+00:02:28.169 --> 00:02:33.289
+Only the correct secret gets through. Use mutual CHAP, and a unique secret for every host.
+
+29
+00:02:35.400 --> 00:02:42.269
+Now the clone. Both e s x zero one and the cloned e s x zero four open sessions to the quorum target.
+
+30
+00:02:42.619 --> 00:02:47.718
+The array shows two sessions, from two different addresses, with the very same initiator name.
+
+31
+00:02:48.068 --> 00:02:54.169
+Same name, same secret. The array cannot tell them apart. That is why clones must be regenerated.
+
+32
+00:02:56.300 --> 00:03:02.124
+The new host starts in staging. It cannot even reach the production array. The network is unreachable.
+
+33
+00:03:02.474 --> 00:03:07.466
+It can see only the staging target, where we validate its login and multipath safely.
+
+34
+00:03:07.816 --> 00:03:11.997
+After sign off we promote it, and grant the datastore only. It connects.
+
+35
+00:03:12.347 --> 00:03:18.150
+Then it tries the quorum target, and is refused. Quorum stays exclusive to validated cluster members.
+
+36
+00:03:20.267 --> 00:03:24.640
+Last lab: jumbo frames. The fabric runs an M T U of nine thousand.
+
+37
+00:03:24.990 --> 00:03:29.811
+A full size frame with do not fragment set crosses cleanly. Zero percent loss.
+
+38
+00:03:30.161 --> 00:03:40.167
+Now one interface drops back to fifteen hundred. The same test loses every packet, while small pings would still look healthy. That is how silent storage disconnects begin.
+
+39
+00:03:42.267 --> 00:03:46.576
+Expansion outages start long before the change window, with capacity planning.
+
+40
+00:03:46.926 --> 00:03:52.558
+Add the committed allocation, a named extension reserve, the heartbeat datastores, and a snapshot buffer.
+
+41
+00:03:52.908 --> 00:03:56.108
+Here, two heartbeat datastores at twenty gigabytes each.
+
+42
+00:03:56.458 --> 00:04:02.858
+Six thousand five hundred gigabytes, plus ten percent overhead, is seven thousand one hundred and fifty to provision.
+
+43
+00:04:03.208 --> 00:04:09.843
+Because the reserve is registered and zoned in advance, growing later is a datastore change, not a fabric change.
+
+44
+00:04:11.967 --> 00:04:14.463
+The same discipline applies to Fibre Channel.
+
+45
+00:04:14.813 --> 00:04:18.546
+Zone one initiator per zone, by port name, never by node name.
+
+46
+00:04:18.896 --> 00:04:28.283
+Remember that a fabric activates one zone configuration at a time. Isolation for domain controllers comes from a dedicated V SAN or virtual fabric.
+
+47
+00:04:28.633 --> 00:04:34.307
+Keep fabrics A and B apart, assign domain I Ds statically, and audit every zone change.
+
+48
+00:04:34.657 --> 00:04:39.820
+Then a mistake in compute zoning can never touch the storage that authentication depends on.
+
+49
+00:04:41.933 --> 00:04:47.181
+NIST special publication eight hundred two oh seven maps directly onto the storage fabric.
+
+50
+00:04:47.531 --> 00:04:51.265
+Every LUN is a resource, and every session is authenticated.
+
+51
+00:04:51.615 --> 00:04:56.329
+Access is least privilege per target, granted by policy, through a staging gate.
+
+52
+00:04:56.679 --> 00:05:00.989
+And every login and zone change is monitored, so the design keeps improving.
+
+53
+00:05:03.100 --> 00:05:04.593
+Here is the checklist.
+
+54
+00:05:04.943 --> 00:05:09.103
+A unique I Q N in a registry, and mutual CHAP with unique secrets.
+
+55
+00:05:09.453 --> 00:05:12.525
+Registered names only, and quorum on its own target.
+
+56
+00:05:12.875 --> 00:05:19.425
+Staging before production, jumbo frames tested end to end, single initiator zoning, and every login logged.
+
+57
+00:05:21.533 --> 00:05:27.997
+Unique identities, proven by CHAP. Quorum on its own target. Expansion planned, registered and staged.
+
+58
+00:05:28.347 --> 00:05:31.014
+The full article and the lab script are on the site.
