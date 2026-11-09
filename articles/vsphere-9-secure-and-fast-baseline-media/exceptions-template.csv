@@ -1,0 +1,3 @@
+ScgId,Object,Reason,ApprovedBy,Expires
+sf9.snapshot-hygiene,db01,Snapshot kept until upgrade sign-off,Change board,2027-01-31
+esx-9.ssh,*,SSH enabled during vendor support case,CISO,2026-12-15

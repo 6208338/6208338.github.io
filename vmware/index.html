@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/vmware/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special Topics in VMware — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="A series by Ioannis Alexander Konstas on hardening, auditing and running VMware vSphere: the vSphere 7, 8 and 9 security baselines explained control by control, a Secure-and-Fast baseline for ESX 9.0, audit scripts, recovery playbooks and storage design.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/vmware/">
+<meta property="og:title" content="Special Topics in VMware: Hardening, Auditing and Running vSphere">
+<meta property="og:description" content="vSphere 7, 8 and 9 security baselines explained control by control, with audit scripts and narrated videos.">
+<meta property="og:image" content="https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline-media/vsphere-9-secure-and-fast-baseline-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "headline": "Special Topics in VMware", "author": {"@type": "Person", "name": "Ioannis Alexander Konstas"}, "url": "https://ikonstas70.github.io/vmware/"}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .5);margin:0 18px 6px 0;">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/">Articles</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/bitcoin/">Bitcoin</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/ethical-hacking/">Ethical Hacking</a>
+      <a href="/index-az">Index</a>
+      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/readings">Readings</a>
+      <a href="/search">Search</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/articles/sentinel-platform">SENTINEL</a>
+      <a href="/stack">Stack</a>
+      <a href="/networking/">TCP/IP</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">Series &middot; Virtualization</span>
+    <h1>Special Topics in VMware: Hardening, Auditing and Running vSphere</h1>
+    <p class="meta">Series &middot; Advanced &middot; Ioannis Alexander Konstas</p>
+
+<blockquote>Every workload you protect runs on the hypervisor. Secure it first, and keep it fast.</blockquote>
+
+<p>This series works through VMware vSphere the way an auditor and an architect would: the official hardening baselines for vSphere 7, 8 and 9 explained control by control in plain language, an original Secure-and-Fast baseline that rates every security control for its performance cost, read-only audit scripts that turn the guidance into evidence, and the operational and storage topics that decide whether an environment survives a bad day.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 22px">
+  <div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.6rem var(--serif);color:var(--accent)">468</b><span style="font-size:.8rem;color:var(--fg-dim)">controls explained across vSphere 7, 8 and 9</span></div>
+  <div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.6rem var(--serif);color:var(--accent)">3</b><span style="font-size:.8rem;color:var(--fg-dim)">read-only audit scripts with exceptions, drift and scoring</span></div>
+  <div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.6rem var(--serif);color:var(--accent)">3</b><span style="font-size:.8rem;color:var(--fg-dim)">narrated video walkthroughs</span></div>
+  <div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.6rem var(--serif);color:var(--accent)">NIST</b><span style="font-size:.8rem;color:var(--fg-dim)">SP 800-53 and SP 800-125A mappings in the 9.0 baseline</span></div>
+</div>
+<p>Start with the newest: the <a href="/articles/vsphere-9-secure-and-fast-baseline" style="color:var(--accent)">vSphere 9 Secure-and-Fast Baseline</a>.</p>
+
+    <h2>Part I &middot; Hardening baselines</h2>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/vsphere-9-secure-and-fast-baseline" style="color:inherit;text-decoration:none">1 &middot; vSphere 9 Secure-and-Fast Baseline</a></h3>
+      <p>194 controls to harden ESX 9.0 without slowing it down: every VCF 9.0 hardening control plus 12 new Secure-and-Fast controls, each rated for performance cost and mapped to NIST SP 800-53, NIST SP 800-125A, DISA STIG and PCI DSS 4.0.1.</p>
+      <p style="margin:0 0 8px"><a href="/articles/vsphere-9-secure-and-fast-baseline" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 1 &rarr;</a></p>
+      <span class="date">New &middot; Video &middot; Audit script</span>
+    </div>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/vsphere-8-security-configuration-guide" style="color:inherit;text-decoration:none">2 &middot; vSphere 8 Security Configuration Guide: All 186 Controls</a></h3>
+      <p>Every vSphere 8 hardening item in plain language, with priorities, where DISA STIG and PCI DSS go further, and what changed since vSphere 7.</p>
+      <p style="margin:0 0 8px"><a href="/articles/vsphere-8-security-configuration-guide" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 2 &rarr;</a></p>
+      <span class="date">Video &middot; Audit script</span>
+    </div>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/vsphere-7-security-configuration-guide" style="color:inherit;text-decoration:none">3 &middot; vSphere 7 Security Configuration Guide: All 88 Controls</a></h3>
+      <p>The vSphere 7 guide control by control for auditors, with the support-status warning every vSphere 7 audit now needs.</p>
+      <p style="margin:0 0 8px"><a href="/articles/vsphere-7-security-configuration-guide" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 3 &rarr;</a></p>
+      <span class="date">Video &middot; Audit script</span>
+    </div>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/gh-vsphere7-security-config-guide" style="color:inherit;text-decoration:none">4 &middot; vSphere 7 Security Configuration Guide: A Practitioner&#x27;s Overview</a></h3>
+      <p>How the guide is structured, its methodology, and where to focus first.</p>
+      <p style="margin:0 0 8px"><a href="/articles/gh-vsphere7-security-config-guide" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 4 &rarr;</a></p>
+      
+    </div>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/gh-esxi-hardening-45-controls" style="color:inherit;text-decoration:none">5 &middot; ESXi Hardening: A 45-Control Security Configuration Assessment</a></h3>
+      <p>A focused ESXi assessment organised by category, with audit and remediation steps.</p>
+      <p style="margin:0 0 8px"><a href="/articles/gh-esxi-hardening-45-controls" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 5 &rarr;</a></p>
+      
+    </div>
+    <h2>Part II &middot; Audit and operations</h2>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/vmware-esxi-audit-reference" style="color:inherit;text-decoration:none">6 &middot; ESXi Security Audit Reference: Where the vSphere Docs Live Now</a></h3>
+      <p>Old documentation links mapped to their current locations for 7.0, 8.0 and 9.x, for audit work papers.</p>
+      <p style="margin:0 0 8px"><a href="/articles/vmware-esxi-audit-reference" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 6 &rarr;</a></p>
+      
+    </div>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/gh-esxi-recovery-playbook" style="color:inherit;text-decoration:none">7 &middot; ESXi Recovery Playbook: hostd, localcli, vim-cmd and Log Triage</a></h3>
+      <p>What to do when the client cannot reach a host and the management agent has failed.</p>
+      <p style="margin:0 0 8px"><a href="/articles/gh-esxi-recovery-playbook" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 7 &rarr;</a></p>
+      
+    </div>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/gh-powercli-esxi-shutdown-rewrite" style="color:inherit;text-decoration:none">8 &middot; PowerCLI ESXi Shutdown: Code Review and Production Rewrite</a></h3>
+      <p>A widely copied shutdown script reviewed, its problems explained and a production-grade rewrite.</p>
+      <p style="margin:0 0 8px"><a href="/articles/gh-powercli-esxi-shutdown-rewrite" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 8 &rarr;</a></p>
+      
+    </div>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/gh-esxi-cpu-temperature-monitor" style="color:inherit;text-decoration:none">9 &middot; ESXi CPU Temperature Monitor</a></h3>
+      <p>A shell script for real-time IPMI temperature alerting on bare-metal hosts.</p>
+      <p style="margin:0 0 8px"><a href="/articles/gh-esxi-cpu-temperature-monitor" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 9 &rarr;</a></p>
+      
+    </div>
+    <h2>Part III &middot; Architecture and storage</h2>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/storage-quorum-iscsi-isolation" style="color:inherit;text-decoration:none">10 &middot; Your Storage Is One Bad Expansion Away From Collapse</a></h3>
+      <p>iSCSI identity, quorum isolation, CHAP and Fibre Channel zoning, with a hands-on lab.</p>
+      <p style="margin:0 0 8px"><a href="/articles/storage-quorum-iscsi-isolation" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 10 &rarr;</a></p>
+      <span class="date">Video &middot; Lab</span>
+    </div>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/articles/gh-vmware-infrastructure-architecture" style="color:inherit;text-decoration:none">11 &middot; VMware Infrastructure Architecture Overview</a></h3>
+      <p>A historical reference to the classic VMware Infrastructure architecture.</p>
+      <p style="margin:0 0 8px"><a href="/articles/gh-vmware-infrastructure-architecture" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read chapter 11 &rarr;</a></p>
+      
+    </div>
+
+<div style="margin:30px 0 8px"><a href="/">&#8592; All articles</a></div>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+</body>
+</html>
