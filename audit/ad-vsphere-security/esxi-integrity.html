@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/audit/ad-vsphere-security/esxi-integrity">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E. ESXi: Integrity, Patching &amp; Time — AD &amp; vSphere Security Guide — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="E. ESXi: Integrity, Patching &amp; Time: 5 audit controls with read-only checks and remediation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/audit/ad-vsphere-security/esxi-integrity">
+<meta property="og:title" content="E. ESXi: Integrity, Patching &amp; Time — AD &amp; vSphere Security Guide">
+<meta property="og:description" content="E. ESXi: Integrity, Patching &amp; Time: 5 audit controls with read-only checks and remediation.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
+<style>
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 26px}
+.glance div{border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:var(--card)}
+.glance b{display:block;font:1.55rem var(--serif);color:var(--accent);line-height:1.2}
+.glance span{display:block;font-size:.78rem;line-height:1.45;color:var(--fg-dim)}
+.pill{display:inline-block;font-size:.66rem;letter-spacing:.14em;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid;vertical-align:middle}
+.pill.HIGH{color:var(--red);border-color:var(--red)}
+.pill.MEDIUM{color:var(--orange);border-color:var(--orange)}
+.pill.INFO{color:var(--blue);border-color:var(--blue)}
+.toc{margin:6px 0 30px}.toc table td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.82rem}
+.toc a{color:var(--fg);text-decoration:none}.toc a:hover{color:var(--accent)}
+.ctl{border:1px solid var(--border);border-left:3px solid var(--accent-dim);border-radius:8px;background:var(--card);padding:6px 20px 14px;margin:0 0 22px}
+.ctl.HIGH{border-left-color:var(--red)}.ctl.MEDIUM{border-left-color:var(--orange)}.ctl.INFO{border-left-color:var(--blue)}
+.ctl h2{font-size:1.12rem;margin:14px 0 4px;line-height:1.4}
+.ctl .cid{font-family:var(--mono);font-size:.8rem;color:var(--accent);margin-right:8px}
+.ctl h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:16px 0 4px;font-weight:600}
+.ctl p{font-size:.93rem;margin:0 0 8px}
+.ctl pre{font-size:.76rem;overflow-x:auto;margin:6px 0 10px}
+.refs{font-size:.8rem;color:var(--fg-dim);border-top:1px solid var(--border);margin-top:14px;padding-top:8px}
+.pn{display:flex;justify-content:space-between;gap:16px;margin:34px 0 8px;font-size:.9rem}
+.pn a{color:var(--accent);text-decoration:none}
+.scard{display:block;text-decoration:none;color:inherit}
+.lead{font-size:1.02rem;color:var(--fg)}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .5);margin:0 18px 6px 0;">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/" class="active">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="https://ikonstas70.github.io/information-security/">Information Security</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/networking/">TCP/IP</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">Audit guide</span>
+    <h1>E. ESXi: Integrity, Patching &amp; Time</h1>
+    <p class="meta">Audit guide &middot; Updated November 2026 &middot; Ioannis Konstas</p>
+<div class="glance"><div><b>5</b><span>controls in this section</span></div><div><b>4</b><span>high priority</span></div><div><b>1</b><span>medium priority</span></div><div><b>0</b><span>info</span></div></div>
+<p class="lead">Each control gives the reason it matters, the expected practice, a read-only check and a remediation, with its vendor or NIST source.</p>
+<div class="toc"><table><tr><th>ID</th><th>Control</th><th>Priority</th></tr><tr><td><a href="#ESX-13">ESX-13</a></td><td><a href="#ESX-13">Supported, current ESXi releases</a></td><td><span class="pill HIGH">HIGH</span></td></tr><tr><td><a href="#ESX-14">ESX-14</a></td><td><a href="#ESX-14">Reliable time synchronization</a></td><td><span class="pill HIGH">HIGH</span></td></tr><tr><td><a href="#ESX-15">ESX-15</a></td><td><a href="#ESX-15">Execute only installed, signed code</a></td><td><span class="pill HIGH">HIGH</span></td></tr><tr><td><a href="#ESX-16">ESX-16</a></td><td><a href="#ESX-16">UEFI Secure Boot and TPM on hosts</a></td><td><span class="pill MEDIUM">MEDIUM</span></td></tr><tr><td><a href="#ESX-17">ESX-17</a></td><td><a href="#ESX-17">Centralized, protected logging</a></td><td><span class="pill HIGH">HIGH</span></td></tr></table></div>
+<article class="ctl HIGH" id="ESX-13"><h2><span class="cid">ESX-13</span>Supported, current ESXi releases &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>Hypervisor flaws are exploited quickly. Mixed builds across hosts complicate support, and builds the vendor has withdrawn carry known defects. vSphere 7.0 reached end of general support in October 2025.</p><h4>Best practice</h4><p>All hosts run a supported major release (8.0 U3 or 9.x) at a current patch level, managed through vSphere Lifecycle Manager images so each cluster has one desired state. Pre-upgrade checks are documented for every change: hardware compatibility, third-party VIBs and backups.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Select-Object Name,Version,Build,Parent | Sort-Object Version,Build</code></pre><div class="refs">References: Broadcom: Before upgrading hosts (8.0) · (9.1)</div></article>
+<article class="ctl HIGH" id="ESX-14"><h2><span class="cid">ESX-14</span>Reliable time synchronization &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>Certificates, Kerberos, cluster operations and forensic log correlation all depend on accurate time. With two NTP sources, a host cannot tell which one is wrong. Four or more let it outvote a &quot;falseticker&quot;.</p><h4>Best practice</h4><p>Use one source, or at least four (never two or three) that trace to UTC, with the ntpd service running and set to start with the host. Use PTP where precision matters. vCenter, hosts and guests share the same reference.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Select-Object Name,@{n=&#x27;NTP&#x27;;e={(Get-VMHostNtpServer -VMHost $_) -join &#x27;, &#x27;}},
+  @{n=&#x27;ntpd&#x27;;e={(Get-VMHostService -VMHost $_ | Where-Object Key -eq &#x27;ntpd&#x27;).Running}}</code></pre><h4>Remediate</h4><pre><code>Add-VMHostNtpServer -VMHost &lt;host&gt; -NtpServer ntp1,ntp2,ntp3,ntp4
+Get-VMHost &lt;host&gt; | Get-VMHostService | Where-Object Key -eq &#x27;ntpd&#x27; | Set-VMHostService -Policy On -Confirm:$false | Restart-VMHostService -Confirm:$false</code></pre><div class="refs">References: Broadcom: Synchronizing clocks on the vSphere network</div></article>
+<article class="ctl HIGH" id="ESX-15"><h2><span class="cid">ESX-15</span>Execute only installed, signed code &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>ESXi verifies VIBs at install time according to the host acceptance level. VMkernel.Boot.execInstalledOnly goes further: only binaries that came from an installed VIB may run, which blocks attacker toolkits and ransomware encryptors dropped onto a host.</p><h4>Best practice</h4><p>The acceptance level is PartnerSupported or higher (never CommunitySupported in production). execInstalledOnly = TRUE after confirming that third-party agents are packaged as VIBs. On hosts with a TPM 2.0, enforce it through the secure ESXi configuration so it cannot be switched off at runtime.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Get-AdvancedSetting -Name VMkernel.Boot.execInstalledOnly | Select-Object Entity,Value
+# on a host: esxcli software acceptance get ; esxcli system settings encryption get</code></pre><h4>Remediate</h4><pre><code>Get-VMHost &lt;host&gt; | Get-AdvancedSetting VMkernel.Boot.execInstalledOnly | Set-AdvancedSetting -Value $true -Confirm:$false
+# TPM hosts, enforce: esxcli system settings encryption set --require-exec-installed-only=T</code></pre><div class="refs">References: Broadcom: execInstalledOnly enforcement · Acceptance levels</div></article>
+<article class="ctl MEDIUM" id="ESX-16"><h2><span class="cid">ESX-16</span>UEFI Secure Boot and TPM on hosts &nbsp;<span class="pill MEDIUM">MEDIUM</span></h2><h4>Why it matters</h4><p>With UEFI Secure Boot, the firmware verifies the bootloader, kernel and every VIB, so a tampered host does not boot. A TPM 2.0 lets ESXi seal its configuration and attest its state to vCenter.</p><h4>Best practice</h4><p>Secure Boot is enabled in the firmware on every host that supports it, with a TPM 2.0 installed and configured (FIPS mode, per vendor guidance). On TPM hosts, the secure ESXi configuration requires Secure Boot. On hosts upgraded from older releases, run the validation script before enabling it. A failed check means the host may not boot.</p><h4>Check (read-only)</h4><pre><code># on a host:
+/usr/lib/vmware/secureboot/bin/secureBoot.py -c     # &quot;Secure boot CAN be enabled&quot; before turning it on
+/usr/lib/vmware/secureboot/bin/secureBoot.py -s     # current state
+esxcli system settings encryption get               # Require Secure Boot: true</code></pre><div class="refs">References: Broadcom: UEFI Secure Boot for ESXi hosts · Secure ESXi configuration</div></article>
+<article class="ctl HIGH" id="ESX-17"><h2><span class="cid">ESX-17</span>Centralized, protected logging &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>Host logs are lost when a host is rebuilt and are routinely wiped by attackers. Without central copies there is no evidence for investigation or audit.</p><h4>Best practice</h4><p>Every host forwards syslog (TLS where supported) to a central collector or SIEM, with ESXi audit records enabled (8.0+), a persistent local log location, and retention that meets policy. Alerts cover lockdown changes, shell/SSH starts and root logons.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Get-AdvancedSetting -Name Syslog.global.logHost,Syslog.global.logDir | Select-Object Entity,Name,Value</code></pre><div class="refs">References: Broadcom: Configure syslog on ESXi · Managing ESXi audit records · NIST SP 800-92</div></article>
+<div class="pn"><span><a href="/audit/ad-vsphere-security/esxi-services">&larr; D. ESXi: Services &amp; Interfaces</a></span><span><a href="/audit/ad-vsphere-security/network-isolation">F. Network Isolation &rarr;</a></span></div>
+<div style="margin:10px 0 8px"><a href="/audit/ad-vsphere-security/">&#8592; Active Directory &amp; vSphere Security Best Practices</a></div>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+</body>
+</html>

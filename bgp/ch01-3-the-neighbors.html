@@ -19,40 +19,35 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Chapter 1: One Login, the Whole Internet · Part 3 of 5: The Neighbors","isPartOf":{"@type":"CreativeWorkSeries","name":"Special Topics in BGP","url":"https://ikonstas70.github.io/bgp/"},"author":{"@type":"Person","name":"Ioannis Alexander Konstas","url":"https://ikonstas70.github.io/about"},"datePublished":"2026-11-03","url":"https://ikonstas70.github.io/bgp/ch01-3-the-neighbors"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Chapter 1: One Login, the Whole Internet · Part 3 of 5: The Neighbors","isPartOf":{"@type":"CreativeWorkSeries","name":"Special Topics in BGP","url":"https://ikonstas70.github.io/bgp/"},"author":{"@type":"Person","name":"Ioannis Konstas","url":"https://ikonstas70.github.io/about"},"datePublished":"2026-11-03","url":"https://ikonstas70.github.io/bgp/ch01-3-the-neighbors"}</script>
 </head>
 <body>
 <div class="wrap">
   <header class="site">
     <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .5);margin:0 18px 6px 0;">
     <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
-    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
     <div style="clear:both;"></div>
     <div class="rule"></div>
     <nav class="top">
       <a href="/about">About</a>
-      <a href="/">Articles</a>
-      <a href="/bgp/" class="active">BGP</a>
-      <a href="/bitcoin/">Bitcoin</a>
-      <a href="/data-science/">Data Science</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
       <a href="/dmarc/">DMARC</a>
-      <a href="/ethical-hacking/">Ethical Hacking</a>
-      <a href="/index-az">Index</a>
-      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
-      <a href="/portfolio/">Portfolio</a>
-      <a href="/readings">Readings</a>
-      <a href="/search">Search</a>
+      <a href="https://ikonstas70.github.io/information-security/">Information Security</a>
       <a href="/awareness/">Security Awareness</a>
-      <a href="/articles/sentinel-platform">SENTINEL</a>
-      <a href="/stack">Stack</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/bgp/" class="active">BGP</a>
       <a href="/networking/">TCP/IP</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
     </nav>
   </header>
 
   <main>
     <span class="tag">Special Topics in BGP &middot; Chapter 1 &middot; Part 3 of 5</span>
     <h1>The Neighbors</h1>
-    <p class="meta">Chapter 1: One Login, the Whole Internet &middot; 3 November 2026 &middot; Ioannis Alexander Konstas</p>
+    <p class="meta">Chapter 1: One Login, the Whole Internet &middot; 3 November 2026 &middot; Ioannis Konstas</p>
 <div style="border:1px solid hsl(43 45% 56% / .35);border-left:3px solid var(--accent);background:hsl(0 0% 6%);border-radius:6px;padding:10px 14px;margin:0 0 22px;font-size:.9rem"><strong style="color:var(--accent)">Snapshot note.</strong> The session in this chapter was captured on <strong>17 October 2021 at 17:33</strong>. The figures describe the Internet as it was then; the method is unchanged. For a current session (3 November 2026), and how the numbers have moved in five years, see <a href="/bgp/ch02-8-from-problem-to-opportunity" style="color:var(--accent)">Chapter 2, Part 8</a>.</div>
 
 <figure style="margin:4px 0 26px">
@@ -77,11 +72,11 @@
   <ol style="margin:0;padding-left:20px;font-size:.92rem"><li><a href="/bgp/ch01-1-the-session" style="color:var(--fg-dim);text-decoration:none">Part 1: The Session</a></li><li><a href="/bgp/ch01-2-the-header" style="color:var(--fg-dim);text-decoration:none">Part 2: The Header</a></li><li><strong><a href="/bgp/ch01-3-the-neighbors" style="color:var(--accent);text-decoration:none">Part 3: The Neighbors</a></strong></li><li><a href="/bgp/ch01-4-what-the-numbers-reveal" style="color:var(--fg-dim);text-decoration:none">Part 4: What the Numbers Reveal</a></li><li><a href="/bgp/ch01-5-what-is-exposed" style="color:var(--fg-dim);text-decoration:none">Part 5: What Is Exposed, and Your Turn</a></li></ol>
 </div>
 <div style="margin:18px 0 6px"><a href="https://github.com/ikonstas70" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.88rem;background:hsl(43 45% 56% / .12)" rel="noopener">Follow on GitHub</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fikonstas70.github.io%2Fbgp%2Fch01-3-the-neighbors" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.88rem" rel="noopener" target="_blank">Share on LinkedIn</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fikonstas70.github.io%2Fbgp%2Fch01-3-the-neighbors&amp;text=Special%20Topics%20in%20BGP%3A%20The%20Neighbors" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.88rem" rel="noopener" target="_blank">Share on X</a></div>
-<p style="font-size:.85rem;color:var(--fg-dim)">Only public services that their operators provide for exactly this purpose are used. More chapters: <a href="/bgp/" style="color:var(--accent)">see the series</a>. Text &copy; 2026 Ioannis Alexander Konstas; code samples under the <a href="/license">MIT License</a>.</p>
+<p style="font-size:.85rem;color:var(--fg-dim)">Only public services that their operators provide for exactly this purpose are used. More chapters: <a href="/bgp/" style="color:var(--accent)">see the series</a>. Text &copy; 2026 Ioannis Konstas; code samples under the <a href="/license">MIT License</a>.</p>
   </main>
 
   <footer class="site">
-    <p>&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
   </footer>
 </div>
 </body>

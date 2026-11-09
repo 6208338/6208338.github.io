@@ -64,7 +64,7 @@ HEAD = '''<!DOCTYPE html>
 FOOT = '''  </main>
 
   <footer class="site">
-    <p>&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
   </footer>
 </div>
 </body>
@@ -82,8 +82,8 @@ def build():
         url = f"{SITE}/{slug}" if slug else SITE + '/'
         img = SHARE
         ld = {"@context": "https://schema.org", "@type": meta.get('type', 'TechArticle'), "headline": meta['title'],
-              "author": {"@type": "Person", "name": "Ioannis Alexander Konstas", "alternateName": "Ioannis Konstas", "url": f"{SITE}/about"},
-              "datePublished": "2026-11-02", "license": "https://opensource.org/licenses/MIT", "copyrightHolder": "Ioannis Alexander Konstas"}
+              "author": {"@type": "Person", "name": "Ioannis Konstas", "alternateName": "Ioannis Konstas", "url": f"{SITE}/about"},
+              "datePublished": "2026-11-02", "license": "https://opensource.org/licenses/MIT", "copyrightHolder": "Ioannis Konstas"}
         if img: ld["image"] = SITE + img
         html = HEAD.format(url=url, title=meta['title'], desc=meta['desc'], card='summary_large_image' if img else 'summary',
                            og_image=f'<meta property="og:image" content="{SITE}{img}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' if img else '',

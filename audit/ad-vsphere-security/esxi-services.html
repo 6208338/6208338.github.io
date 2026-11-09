@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/audit/ad-vsphere-security/esxi-services">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D. ESXi: Services &amp; Interfaces — AD &amp; vSphere Security Guide — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="D. ESXi: Services &amp; Interfaces: 7 audit controls with read-only checks and remediation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/audit/ad-vsphere-security/esxi-services">
+<meta property="og:title" content="D. ESXi: Services &amp; Interfaces — AD &amp; vSphere Security Guide">
+<meta property="og:description" content="D. ESXi: Services &amp; Interfaces: 7 audit controls with read-only checks and remediation.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
+<style>
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 26px}
+.glance div{border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:var(--card)}
+.glance b{display:block;font:1.55rem var(--serif);color:var(--accent);line-height:1.2}
+.glance span{display:block;font-size:.78rem;line-height:1.45;color:var(--fg-dim)}
+.pill{display:inline-block;font-size:.66rem;letter-spacing:.14em;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid;vertical-align:middle}
+.pill.HIGH{color:var(--red);border-color:var(--red)}
+.pill.MEDIUM{color:var(--orange);border-color:var(--orange)}
+.pill.INFO{color:var(--blue);border-color:var(--blue)}
+.toc{margin:6px 0 30px}.toc table td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.82rem}
+.toc a{color:var(--fg);text-decoration:none}.toc a:hover{color:var(--accent)}
+.ctl{border:1px solid var(--border);border-left:3px solid var(--accent-dim);border-radius:8px;background:var(--card);padding:6px 20px 14px;margin:0 0 22px}
+.ctl.HIGH{border-left-color:var(--red)}.ctl.MEDIUM{border-left-color:var(--orange)}.ctl.INFO{border-left-color:var(--blue)}
+.ctl h2{font-size:1.12rem;margin:14px 0 4px;line-height:1.4}
+.ctl .cid{font-family:var(--mono);font-size:.8rem;color:var(--accent);margin-right:8px}
+.ctl h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:16px 0 4px;font-weight:600}
+.ctl p{font-size:.93rem;margin:0 0 8px}
+.ctl pre{font-size:.76rem;overflow-x:auto;margin:6px 0 10px}
+.refs{font-size:.8rem;color:var(--fg-dim);border-top:1px solid var(--border);margin-top:14px;padding-top:8px}
+.pn{display:flex;justify-content:space-between;gap:16px;margin:34px 0 8px;font-size:.9rem}
+.pn a{color:var(--accent);text-decoration:none}
+.scard{display:block;text-decoration:none;color:inherit}
+.lead{font-size:1.02rem;color:var(--fg)}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .5);margin:0 18px 6px 0;">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/" class="active">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="https://ikonstas70.github.io/information-security/">Information Security</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/networking/">TCP/IP</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">Audit guide</span>
+    <h1>D. ESXi: Services &amp; Interfaces</h1>
+    <p class="meta">Audit guide &middot; Updated November 2026 &middot; Ioannis Konstas</p>
+<div class="glance"><div><b>7</b><span>controls in this section</span></div><div><b>3</b><span>high priority</span></div><div><b>3</b><span>medium priority</span></div><div><b>1</b><span>info</span></div></div>
+<p class="lead">Each control gives the reason it matters, the expected practice, a read-only check and a remediation, with its vendor or NIST source.</p>
+<div class="toc"><table><tr><th>ID</th><th>Control</th><th>Priority</th></tr><tr><td><a href="#ESX-06">ESX-06</a></td><td><a href="#ESX-06">ESXi Shell stopped and disabled</a></td><td><span class="pill HIGH">HIGH</span></td></tr><tr><td><a href="#ESX-07">ESX-07</a></td><td><a href="#ESX-07">SSH stopped and disabled</a></td><td><span class="pill HIGH">HIGH</span></td></tr><tr><td><a href="#ESX-08">ESX-08</a></td><td><a href="#ESX-08">Shell and SSH timeouts</a></td><td><span class="pill MEDIUM">MEDIUM</span></td></tr><tr><td><a href="#ESX-09">ESX-09</a></td><td><a href="#ESX-09">Security warnings are not suppressed</a></td><td><span class="pill MEDIUM">MEDIUM</span></td></tr><tr><td><a href="#ESX-10">ESX-10</a></td><td><a href="#ESX-10">SLP disabled</a></td><td><span class="pill HIGH">HIGH</span></td></tr><tr><td><a href="#ESX-11">ESX-11</a></td><td><a href="#ESX-11">CIM service only where hardware monitoring needs it</a></td><td><span class="pill MEDIUM">MEDIUM</span></td></tr><tr><td><a href="#ESX-12">ESX-12</a></td><td><a href="#ESX-12">SNMP off, or v3 only</a></td><td><span class="pill INFO">INFO</span></td></tr></table></div>
+<article class="ctl HIGH" id="ESX-06"><h2><span class="cid">ESX-06</span>ESXi Shell stopped and disabled &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>ESXi is a purpose-built hypervisor managed through vCenter, the Host Client and APIs, not a multi-user UNIX host. The shell is a troubleshooting interface and is off by default. Leaving it on widens the attack surface and is a common ransomware path.</p><h4>Best practice</h4><p>The TSM service is stopped with policy &quot;off&quot;. It is enabled only for a ticketed support task and only for its duration.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Get-VMHostService | Where-Object Key -in &#x27;TSM&#x27;,&#x27;TSM-SSH&#x27; | Select-Object VMHostId,Key,Running,Policy</code></pre><h4>Remediate</h4><pre><code>Get-VMHost &lt;host&gt; | Get-VMHostService | Where-Object Key -eq &#x27;TSM&#x27; | Set-VMHostService -Policy Off -Confirm:$false | Stop-VMHostService -Confirm:$false</code></pre><div class="refs">References: Broadcom: Using the ESXi Shell</div></article>
+<article class="ctl HIGH" id="ESX-07"><h2><span class="cid">ESX-07</span>SSH stopped and disabled &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>Like the shell, SSH is a support interface and is off by default. SSH with authorized keys also gets past lockdown mode.</p><h4>Best practice</h4><p>TSM-SSH is stopped with policy &quot;off&quot; and enabled only temporarily. No unapproved keys are in /etc/ssh/keys-root/authorized_keys.</p><h4>Check and remediate</h4><pre><code>Get-VMHost &lt;host&gt; | Get-VMHostService | Where-Object Key -eq &#x27;TSM-SSH&#x27; | Set-VMHostService -Policy Off -Confirm:$false | Stop-VMHostService -Confirm:$false</code></pre><div class="refs">References: Broadcom: SSH security</div></article>
+<article class="ctl MEDIUM" id="ESX-08"><h2><span class="cid">ESX-08</span>Shell and SSH timeouts &nbsp;<span class="pill MEDIUM">MEDIUM</span></h2><h4>Why it matters</h4><p>With the default value 0, a forgotten session stays open indefinitely and an enabled service is never switched off automatically.</p><h4>Best practice</h4><p>UserVars.ESXiShellInteractiveTimeOut ends idle sessions, and UserVars.ESXiShellTimeOut automatically disables the shell and SSH services after a set window. Use 600–900 seconds for each, per your adopted baseline.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Get-AdvancedSetting -Name UserVars.ESXiShellInteractiveTimeOut,UserVars.ESXiShellTimeOut | Select-Object Entity,Name,Value</code></pre><h4>Remediate</h4><pre><code>Get-VMHost &lt;host&gt; | Get-AdvancedSetting UserVars.ESXiShellInteractiveTimeOut | Set-AdvancedSetting -Value 900 -Confirm:$false
+Get-VMHost &lt;host&gt; | Get-AdvancedSetting UserVars.ESXiShellTimeOut            | Set-AdvancedSetting -Value 600 -Confirm:$false</code></pre><div class="refs">References: Broadcom: Timeouts for the ESXi Shell</div></article>
+<article class="ctl MEDIUM" id="ESX-09"><h2><span class="cid">ESX-09</span>Security warnings are not suppressed &nbsp;<span class="pill MEDIUM">MEDIUM</span></h2><h4>Why it matters</h4><p>Suppressing the &quot;shell/SSH enabled&quot; and &quot;hyperthreading vulnerability&quot; warnings hides real risk from the administrators who would otherwise act on it.</p><h4>Best practice</h4><p>UserVars.SuppressShellWarning = 0 and UserVars.SuppressHyperthreadWarning = 0. Fix the underlying condition instead of hiding the banner: turn off the services, and apply the CPU side-channel mitigations the organization has risk-assessed (for example the side-channel-aware scheduler for L1TF, CVE-2018-3646).</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Get-AdvancedSetting -Name UserVars.SuppressShellWarning,UserVars.SuppressHyperthreadWarning | Select-Object Entity,Name,Value</code></pre><h4>Remediate</h4><pre><code>Get-VMHost &lt;host&gt; | Get-AdvancedSetting UserVars.SuppressShellWarning       | Set-AdvancedSetting -Value 0 -Confirm:$false
+Get-VMHost &lt;host&gt; | Get-AdvancedSetting UserVars.SuppressHyperthreadWarning | Set-AdvancedSetting -Value 0 -Confirm:$false</code></pre><div class="refs">References: NVD: CVE-2018-3646 (L1TF) · Broadcom: Hyperthreading and ESXi hosts</div></article>
+<article class="ctl HIGH" id="ESX-10"><h2><span class="cid">ESX-10</span>SLP disabled &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>The OpenSLP service (slpd, port 427) was the entry point for the 2023 ESXiArgs ransomware wave (CVE-2021-21974). Current ESXi releases ship with it disabled by default, but hosts upgraded from older builds may still run it.</p><h4>Best practice</h4><p>slpd is stopped with policy &quot;off&quot; unless a documented monitoring dependency (CIM/WBEM discovery) requires it.</p><h4>Check and remediate</h4><pre><code>Get-VMHost | Get-VMHostService | Where-Object Key -eq &#x27;slpd&#x27; | Select-Object VMHostId,Running,Policy
+Get-VMHost &lt;host&gt; | Get-VMHostService | Where-Object Key -eq &#x27;slpd&#x27; | Set-VMHostService -Policy Off -Confirm:$false | Stop-VMHostService -Confirm:$false</code></pre><div class="refs">References: NVD: CVE-2021-21974</div></article>
+<article class="ctl MEDIUM" id="ESX-11"><h2><span class="cid">ESX-11</span>CIM service only where hardware monitoring needs it &nbsp;<span class="pill MEDIUM">MEDIUM</span></h2><h4>Why it matters</h4><p>The CIM broker (sfcbd-watchdog) gives remote tools hardware-level access. If a monitoring tool holding root credentials is compromised, the attacker gets the host.</p><h4>Best practice</h4><p>Run CIM only where a named hardware-monitoring tool uses it, and give that tool a dedicated least-privilege account, never root.</p><h4>Check and remediate</h4><pre><code>Get-VMHost | Get-VMHostService | Where-Object Key -eq &#x27;sfcbd-watchdog&#x27; | Select-Object VMHostId,Running,Policy
+# if unused, after vendor confirmation:
+Get-VMHost &lt;host&gt; | Get-VMHostService | Where-Object Key -eq &#x27;sfcbd-watchdog&#x27; | Set-VMHostService -Policy Off -Confirm:$false | Stop-VMHostService -Confirm:$false</code></pre><div class="refs">References: Broadcom: Control CIM-based monitoring access</div></article>
+<article class="ctl INFO" id="ESX-12"><h2><span class="cid">ESX-12</span>SNMP off, or v3 only &nbsp;<span class="pill INFO">INFO</span></h2><h4>Why it matters</h4><p>SNMP v1/v2c send community strings in clear text. SNMP v3 adds authentication and encryption.</p><h4>Best practice</h4><p>Disable snmpd if nothing uses it. Otherwise use SNMP v3 with authentication and privacy, only towards the management network.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Get-VMHostService | Where-Object Key -eq &#x27;snmpd&#x27; | Select-Object VMHostId,Running,Policy
+# on a host: esxcli system snmp get</code></pre><div class="refs">References: Broadcom: Ensure proper SNMP configuration</div></article>
+<div class="pn"><span><a href="/audit/ad-vsphere-security/esxi-access">&larr; C. ESXi: Authentication &amp; Access</a></span><span><a href="/audit/ad-vsphere-security/esxi-integrity">E. ESXi: Integrity, Patching &amp; Time &rarr;</a></span></div>
+<div style="margin:10px 0 8px"><a href="/audit/ad-vsphere-security/">&#8592; Active Directory &amp; vSphere Security Best Practices</a></div>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+</body>
+</html>

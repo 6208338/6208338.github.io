@@ -7,14 +7,14 @@
 <title>vSphere 9 Secure-and-Fast Baseline: 194 Controls to Harden ESX 9.0 Without Slowing It Down — Konstas Engineering Notes</title>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="description" content="An original baseline of 194 controls for vSphere and ESX 9.0: every VCF 9.0 hardening control plus 12 new Secure-and-Fast controls, each rated for performance cost, mapped to NIST SP 800-53 and SP 800-125A, DISA STIG and PCI DSS 4.0.1, with a read-only audit script.">
-<meta name="author" content="Ioannis (John) Alexander Konstas">
+<meta name="author" content="Ioannis Konstas">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline">
 <meta property="og:title" content="vSphere 9 Secure-and-Fast Baseline: 194 Controls">
 <meta property="og:description" content="Harden ESX 9.0 without slowing it down: performance-rated controls, NIST mappings and a read-only audit script.">
 <meta property="og:image" content="https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline-media/vsphere-9-secure-and-fast-baseline-poster.jpg">
 <meta property="og:video" content="https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline-media/vsphere-9-secure-and-fast-baseline.mp4">
-<meta property="article:author" content="Ioannis (John) Alexander Konstas">
+<meta property="article:author" content="Ioannis Konstas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="vSphere 9 Secure-and-Fast Baseline">
 <meta name="twitter:description" content="Hardening ESX 9.0 without slowing it down.">
@@ -65,34 +65,30 @@
 <body>
 <div class="wrap">
   <header class="site">
-    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis (John) Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .55);margin:6px 22px 6px 0;">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .55);margin:6px 22px 6px 0;">
     <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
-    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
     <div style="clear:both;"></div>
     <div class="rule"></div>
     <nav class="top">
       <a href="/about">About</a>
-      <a href="/" class="active">Articles</a>
-      <a href="/bgp/">BGP</a>
-      <a href="/bitcoin/">Bitcoin</a>
-      <a href="/data-science/">Data Science</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
       <a href="/dmarc/">DMARC</a>
-      <a href="/ethical-hacking/">Ethical Hacking</a>
-      <a href="/index-az">Index</a>
-      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
-      <a href="/readings">Readings</a>
-      <a href="/search">Search</a>
+      <a href="https://ikonstas70.github.io/information-security/">Information Security</a>
       <a href="/awareness/">Security Awareness</a>
-      <a href="/articles/sentinel-platform">SENTINEL</a>
-      <a href="/stack">Stack</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/bgp/">BGP</a>
       <a href="/networking/">TCP/IP</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
     </nav>
   </header>
 
   <main>
     <span class="tag">Virtualization Security &amp; Performance</span>
     <h1>vSphere 9 Secure-and-Fast Baseline: 194 Controls to Harden ESX 9.0 Without Slowing It Down</h1>
-    <p class="meta">Original Baseline &middot; November 2026 &middot; Ioannis (John) Alexander Konstas &middot; IT Solutions USA, Corp.</p>
+    <p class="meta">Original Baseline &middot; November 2026 &middot; Ioannis Konstas &middot; IT Solutions USA, Corp.</p>
     <p class="meta">ESX, vCenter and vSAN 9.0 &middot; Mapped to NIST SP 800-53 &middot; NIST SP 800-125A &middot; DISA STIG &middot; PCI DSS 4.0.1</p>
 
     <p class="lead">Hardening guides tell you what to lock down. Performance guides tell you what to tune. Nobody puts the two side by side, so teams either skip controls they fear will slow things down, or apply them and pay a cost they never measured. This baseline answers both questions at once for vSphere and ESX 9.0.</p>
@@ -2341,7 +2337,7 @@ Connect-CisServer vc01.example.com         # optional: appliance checks
   Connect-VIServer vc01.example.com
   .\Invoke-SecureFast9Audit.ps1 -Framework STIG -ExceptionsFile .\exceptions.csv -PreviousResults .\last\results.csv
 .NOTES
-  (c) 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. MIT License. Not affiliated with VMware or Broadcom.
+  (c) 2026 Ioannis Konstas, IT Solutions USA, Corp. MIT License. Not affiliated with VMware or Broadcom.
   Test in a lab first and run it with a read-only vSphere role. Results support, and do not replace, auditor judgement.
 #&gt;
 [CmdletBinding()]
@@ -3004,10 +3000,10 @@ Write-Host &quot;Report written to $OutDir (results.csv, scores.csv, evidence.js
     <div class="follow">Follow me on <a href="https://github.com/ikonstas70">GitHub</a> and <a href="https://www.youtube.com/@ITSolutionsUSA">YouTube</a> for more audit references. Appreciated.</div>
 
     <p><a href="/">&#8592; All articles</a></p>
-    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis (John) Konstas; compiled and finalized with AI assistance.</p>
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis Konstas; compiled and finalized with AI assistance.</p>
   </main>
   <footer class="site">
-    <p>&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Control IDs, settings, values, priorities and DISA STIG, PCI DSS and Secure Controls Framework IDs are taken from the VMware Cloud Foundation 9.0 Security Configuration Guide; performance facts from VMware&#8217;s Performance Best Practices for vSphere 9.1. Control numbers, wording, performance ratings, NIST mappings, commands and scripts are original. NIST publications are works of the US Government. Source: VMware vSphere Security Configuration &amp; Hardening Guide, published by Broadcom at <a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">github.com/vmware/vcf-security-and-compliance-guidelines</a>. Copyright &copy; CA, Inc. All rights reserved. Used under the guide&#8217;s license, provided &#8220;as is&#8221; without warranty of any kind. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Control IDs, settings, values, priorities and DISA STIG, PCI DSS and Secure Controls Framework IDs are taken from the VMware Cloud Foundation 9.0 Security Configuration Guide; performance facts from VMware&#8217;s Performance Best Practices for vSphere 9.1. Control numbers, wording, performance ratings, NIST mappings, commands and scripts are original. NIST publications are works of the US Government. Source: VMware vSphere Security Configuration &amp; Hardening Guide, published by Broadcom at <a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">github.com/vmware/vcf-security-and-compliance-guidelines</a>. Copyright &copy; CA, Inc. All rights reserved. Used under the guide&#8217;s license, provided &#8220;as is&#8221; without warranty of any kind. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
   </footer>
 </div>
 <div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>

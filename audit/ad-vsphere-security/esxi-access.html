@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/audit/ad-vsphere-security/esxi-access">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C. ESXi: Authentication &amp; Access — AD &amp; vSphere Security Guide — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="C. ESXi: Authentication &amp; Access: 5 audit controls with read-only checks and remediation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/audit/ad-vsphere-security/esxi-access">
+<meta property="og:title" content="C. ESXi: Authentication &amp; Access — AD &amp; vSphere Security Guide">
+<meta property="og:description" content="C. ESXi: Authentication &amp; Access: 5 audit controls with read-only checks and remediation.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
+<style>
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 26px}
+.glance div{border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:var(--card)}
+.glance b{display:block;font:1.55rem var(--serif);color:var(--accent);line-height:1.2}
+.glance span{display:block;font-size:.78rem;line-height:1.45;color:var(--fg-dim)}
+.pill{display:inline-block;font-size:.66rem;letter-spacing:.14em;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid;vertical-align:middle}
+.pill.HIGH{color:var(--red);border-color:var(--red)}
+.pill.MEDIUM{color:var(--orange);border-color:var(--orange)}
+.pill.INFO{color:var(--blue);border-color:var(--blue)}
+.toc{margin:6px 0 30px}.toc table td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.82rem}
+.toc a{color:var(--fg);text-decoration:none}.toc a:hover{color:var(--accent)}
+.ctl{border:1px solid var(--border);border-left:3px solid var(--accent-dim);border-radius:8px;background:var(--card);padding:6px 20px 14px;margin:0 0 22px}
+.ctl.HIGH{border-left-color:var(--red)}.ctl.MEDIUM{border-left-color:var(--orange)}.ctl.INFO{border-left-color:var(--blue)}
+.ctl h2{font-size:1.12rem;margin:14px 0 4px;line-height:1.4}
+.ctl .cid{font-family:var(--mono);font-size:.8rem;color:var(--accent);margin-right:8px}
+.ctl h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:16px 0 4px;font-weight:600}
+.ctl p{font-size:.93rem;margin:0 0 8px}
+.ctl pre{font-size:.76rem;overflow-x:auto;margin:6px 0 10px}
+.refs{font-size:.8rem;color:var(--fg-dim);border-top:1px solid var(--border);margin-top:14px;padding-top:8px}
+.pn{display:flex;justify-content:space-between;gap:16px;margin:34px 0 8px;font-size:.9rem}
+.pn a{color:var(--accent);text-decoration:none}
+.scard{display:block;text-decoration:none;color:inherit}
+.lead{font-size:1.02rem;color:var(--fg)}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .5);margin:0 18px 6px 0;">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/" class="active">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="https://ikonstas70.github.io/information-security/">Information Security</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/networking/">TCP/IP</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">Audit guide</span>
+    <h1>C. ESXi: Authentication &amp; Access</h1>
+    <p class="meta">Audit guide &middot; Updated November 2026 &middot; Ioannis Konstas</p>
+<div class="glance"><div><b>5</b><span>controls in this section</span></div><div><b>4</b><span>high priority</span></div><div><b>1</b><span>medium priority</span></div><div><b>0</b><span>info</span></div></div>
+<p class="lead">Each control gives the reason it matters, the expected practice, a read-only check and a remediation, with its vendor or NIST source.</p>
+<div class="toc"><table><tr><th>ID</th><th>Control</th><th>Priority</th></tr><tr><td><a href="#ESX-01">ESX-01</a></td><td><a href="#ESX-01">Account lockout threshold</a></td><td><span class="pill HIGH">HIGH</span></td></tr><tr><td><a href="#ESX-02">ESX-02</a></td><td><a href="#ESX-02">Password history and complexity</a></td><td><span class="pill HIGH">HIGH</span></td></tr><tr><td><a href="#ESX-03">ESX-03</a></td><td><a href="#ESX-03">Directory integration done safely</a></td><td><span class="pill HIGH">HIGH</span></td></tr><tr><td><a href="#ESX-04">ESX-04</a></td><td><a href="#ESX-04">Lockdown mode with a minimal exception list</a></td><td><span class="pill HIGH">HIGH</span></td></tr><tr><td><a href="#ESX-05">ESX-05</a></td><td><a href="#ESX-05">DCUI.Access names accountable break-glass users</a></td><td><span class="pill MEDIUM">MEDIUM</span></td></tr></table></div>
+<article class="ctl HIGH" id="ESX-01"><h2><span class="cid">ESX-01</span>Account lockout threshold &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>Repeated failed logons against ESXi local accounts, especially root, mean an attack in progress. A low threshold with a timed unlock limits online guessing.</p><h4>Best practice</h4><p>Security.AccountLockFailures = 3 and Security.AccountUnlockTime = 900 seconds (DISA STIG), in line with the organization&#x27;s password policy across all platforms.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Get-AdvancedSetting -Name Security.AccountLockFailures,Security.AccountUnlockTime | Select-Object Entity,Name,Value</code></pre><h4>Remediate</h4><pre><code>Get-VMHost &lt;host&gt; | Get-AdvancedSetting Security.AccountLockFailures | Set-AdvancedSetting -Value 3 -Confirm:$false
+Get-VMHost &lt;host&gt; | Get-AdvancedSetting Security.AccountUnlockTime   | Set-AdvancedSetting -Value 900 -Confirm:$false</code></pre><div class="refs">References: Broadcom: ESXi passwords and lockout</div></article>
+<article class="ctl HIGH" id="ESX-02"><h2><span class="cid">ESX-02</span>Password history and complexity &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>The ESXi defaults allow immediate password reuse and short passwords. Local passwords, including root, are governed by ESXi&#x27;s own policy, not by AD.</p><h4>Best practice</h4><p>Security.PasswordHistory = 5 or more. Security.PasswordQualityControl enforces at least 15 characters, for example similar=deny retry=3 min=disabled,disabled,disabled,disabled,15. Root passwords are vaulted and unique per host.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Get-AdvancedSetting -Name Security.PasswordHistory,Security.PasswordQualityControl,Security.PasswordMaxDays |
+  Select-Object Entity,Name,Value</code></pre><h4>Remediate</h4><pre><code>Get-VMHost &lt;host&gt; | Get-AdvancedSetting Security.PasswordHistory | Set-AdvancedSetting -Value 5 -Confirm:$false
+Get-VMHost &lt;host&gt; | Get-AdvancedSetting Security.PasswordQualityControl |
+  Set-AdvancedSetting -Value &#x27;similar=deny retry=3 min=disabled,disabled,disabled,disabled,15&#x27; -Confirm:$false</code></pre><div class="refs">References: Broadcom: ESXi passwords and lockout · DISA ESXi STIG</div></article>
+<article class="ctl HIGH" id="ESX-03"><h2><span class="cid">ESX-03</span>Directory integration done safely &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>A consistent identity source avoids unmanaged local accounts. But the AD integration has been abused: CVE-2024-37085 let anyone who could create a domain group named &quot;ESX Admins&quot; get full administrator rights on every domain-joined host, and ransomware groups exploited it. Joins that save AD credentials in host profiles also expose them.</p><h4>Best practice</h4><p>Decide deliberately whether hosts join AD at all. Many organizations now administer hosts only through vCenter, with lockdown mode, and leave ESXi out of the domain. If hosts are joined: run a patched release, set Config.HostAgent.plugins.hostsvc.esxAdminsGroup to a dedicated, tightly controlled group, set Config.HostAgent.plugins.hostsvc.esxAdminsGroupAutoAdd to false, and use the vSphere Authentication Proxy so no domain credentials are stored or sent. Join status should be healthy on every joined host.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Get-VMHostAuthentication | Select-Object VMHost,Domain,DomainMembershipStatus
+Get-VMHost | Get-AdvancedSetting -Name Config.HostAgent.plugins.hostsvc.esxAdminsGroup*,Config.HostAgent.plugins.vimsvc.authValidateInterval |
+  Select-Object Entity,Name,Value</code></pre><h4>Remediate</h4><p>Patch, change the admin group and auto-add settings, and rejoin hosts that show a failed status through the Authentication Proxy, or remove them from the domain by design decision.</p><div class="refs">References: NVD: CVE-2024-37085 · Broadcom: Using AD to manage ESXi users · vSphere Authentication Proxy</div></article>
+<article class="ctl HIGH" id="ESX-04"><h2><span class="cid">ESX-04</span>Lockdown mode with a minimal exception list &nbsp;<span class="pill HIGH">HIGH</span></h2><h4>Why it matters</h4><p>Without lockdown mode, administrators can log in to hosts directly and bypass vCenter roles and auditing. Attackers use the same path to stop VMs and encrypt datastores.</p><h4>Best practice</h4><p>Normal lockdown mode on every host. Strict mode is rarely appropriate, because a host that loses vCenter can then only be recovered by rebuilding it. The Exception Users list holds only justified service accounts (for example backup), each reviewed. Lockdown is lifted temporarily for specific tasks, with a ticket, and restored afterwards. Note that users with SSH authorized keys can still reach the host, so SSH stays disabled too (ESX-07).</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Select-Object Name,@{n=&#x27;Lockdown&#x27;;e={$_.ExtensionData.Config.LockdownMode}}
+Get-VMHost | ForEach-Object { (Get-View $_.ExtensionData.ConfigManager.HostAccessManager).QueryLockdownExceptions() }</code></pre><h4>Remediate</h4><pre><code>(Get-View (Get-VMHost &lt;host&gt;).ExtensionData.ConfigManager.HostAccessManager).ChangeLockdownMode(&#x27;lockdownNormal&#x27;)</code></pre><div class="refs">References: Broadcom: Lockdown mode · Accounts with access in lockdown mode</div></article>
+<article class="ctl MEDIUM" id="ESX-05"><h2><span class="cid">ESX-05</span>DCUI.Access names accountable break-glass users &nbsp;<span class="pill MEDIUM">MEDIUM</span></h2><h4>Why it matters</h4><p>DCUI.Access lists the users who can override normal lockdown at the physical console. Leaving only the shared root account there removes accountability.</p><h4>Best practice</h4><p>List named, highly trusted break-glass accounts. Keep root only if the recovery procedure needs it, documented and vaulted. In strict lockdown the DCUI is unavailable, so this setting has no effect.</p><h4>Check (read-only)</h4><pre><code>Get-VMHost | Get-AdvancedSetting -Name DCUI.Access | Select-Object Entity,Value</code></pre><h4>Remediate</h4><p>Set the value to the approved named accounts after testing the recovery procedure: Host → Configure → System → Advanced System Settings.</p><div class="refs">References: Broadcom: Lockdown mode access</div></article>
+<div class="pn"><span><a href="/audit/ad-vsphere-security/computers-lifecycle">&larr; B. Active Directory: Computers &amp; Lifecycle</a></span><span><a href="/audit/ad-vsphere-security/esxi-services">D. ESXi: Services &amp; Interfaces &rarr;</a></span></div>
+<div style="margin:10px 0 8px"><a href="/audit/ad-vsphere-security/">&#8592; Active Directory &amp; vSphere Security Best Practices</a></div>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+</body>
+</html>

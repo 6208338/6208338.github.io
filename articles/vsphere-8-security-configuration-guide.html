@@ -7,14 +7,14 @@
 <title>VMware vSphere 8 Security Configuration Guide: All 186 Controls, Explained for Auditors — Konstas Engineering Notes</title>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="description" content="Every item in the vSphere 8 Security Configuration and Hardening Guide: ESXi, vCenter, VMs, VMware Tools, vSAN, system design and hardware. Priorities, DISA STIG and PCI DSS 4.0 mappings, changes since vSphere 7, auditor notes, a CSV work paper and a feature-aware, read-only audit script.">
-<meta name="author" content="Ioannis (John) Alexander Konstas">
+<meta name="author" content="Ioannis Konstas">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide">
 <meta property="og:title" content="VMware vSphere 8 Security Configuration Guide: All 186 Controls, Explained for Auditors">
 <meta property="og:description" content="Priorities, STIG and PCI DSS mappings, changes since vSphere 7, and a smarter read-only audit script.">
 <meta property="og:image" content="https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide-media/vsphere-8-security-configuration-guide-poster.jpg">
 <meta property="og:video" content="https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide-media/vsphere-8-security-configuration-guide.mp4">
-<meta property="article:author" content="Ioannis (John) Alexander Konstas">
+<meta property="article:author" content="Ioannis Konstas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VMware vSphere 8 Security Configuration Guide: All 186 Controls">
 <meta name="twitter:description" content="Every vSphere 8 hardening item with priorities, STIG and PCI mappings and a read-only audit script.">
@@ -61,34 +61,30 @@
 <body>
 <div class="wrap">
   <header class="site">
-    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis (John) Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .55);margin:6px 22px 6px 0;">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .55);margin:6px 22px 6px 0;">
     <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
-    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
     <div style="clear:both;"></div>
     <div class="rule"></div>
     <nav class="top">
       <a href="/about">About</a>
-      <a href="/" class="active">Articles</a>
-      <a href="/bgp/">BGP</a>
-      <a href="/bitcoin/">Bitcoin</a>
-      <a href="/data-science/">Data Science</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
       <a href="/dmarc/">DMARC</a>
-      <a href="/ethical-hacking/">Ethical Hacking</a>
-      <a href="/index-az">Index</a>
-      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
-      <a href="/readings">Readings</a>
-      <a href="/search">Search</a>
+      <a href="https://ikonstas70.github.io/information-security/">Information Security</a>
       <a href="/awareness/">Security Awareness</a>
-      <a href="/articles/sentinel-platform">SENTINEL</a>
-      <a href="/stack">Stack</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/bgp/">BGP</a>
       <a href="/networking/">TCP/IP</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
     </nav>
   </header>
 
   <main>
     <span class="tag">Virtualization Audit</span>
     <h1>VMware vSphere 8 Security Configuration Guide: All 186 Controls, Explained for Auditors</h1>
-    <p class="meta">Audit Reference &middot; November 2026 &middot; Ioannis (John) Alexander Konstas &middot; IT Solutions USA, Corp.</p>
+    <p class="meta">Audit Reference &middot; November 2026 &middot; Ioannis Konstas &middot; IT Solutions USA, Corp.</p>
     <p class="meta">Applies to ESXi, vCenter Server and vSAN 8.0.3 &middot; Frameworks: DISA STIG &middot; PCI DSS 4.0 &middot; NIST SP 800-63B</p>
 
     <p class="lead">The vSphere 8 hardening guide is far larger than its vSphere 7 predecessor: 186 items, now ranked by priority and mapped to DISA STIG and PCI DSS 4.0. This article walks through every one of them, in plain language, with what an auditor needs to test it.</p>
@@ -2082,7 +2078,7 @@ vm-8.pci-passthrough,*,GPU passthrough for VDI pool,Change board,2027-06-30</cod
   Connect-VIServer vc01.example.com
   .\Invoke-Scg8Audit.ps1 -Framework STIG -ExceptionsFile .\exceptions.csv -PreviousResults .\last\results.csv
 .NOTES
-  (c) 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. MIT License. Not affiliated with VMware or Broadcom.
+  (c) 2026 Ioannis Konstas, IT Solutions USA, Corp. MIT License. Not affiliated with VMware or Broadcom.
   Test in a lab first and run it with a read-only vSphere role. Results support, and do not replace, auditor judgement.
 #&gt;
 [CmdletBinding()]
@@ -2716,10 +2712,10 @@ Write-Host &quot;Report written to $OutDir (results.csv, scores.csv, evidence.js
     <div class="follow">Follow me on <a href="https://github.com/ikonstas70">GitHub</a> and <a href="https://www.youtube.com/@ITSolutionsUSA">YouTube</a> for more audit references. Appreciated.</div>
 
     <p><a href="/">&#8592; All articles</a></p>
-    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis (John) Konstas; compiled and finalized with AI assistance.</p>
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis Konstas; compiled and finalized with AI assistance.</p>
   </main>
   <footer class="site">
-    <p>&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Control IDs, priorities, setting names, values and framework mappings are taken from the VMware vSphere 8 Security Configuration and Hardening Guide for reference; titles, explanations, commands and scripts are original. Source: VMware vSphere Security Configuration &amp; Hardening Guide, published by Broadcom at <a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">github.com/vmware/vcf-security-and-compliance-guidelines</a>. Copyright &copy; CA, Inc. All rights reserved. Used under the guide&#8217;s license, provided &#8220;as is&#8221; without warranty of any kind. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Control IDs, priorities, setting names, values and framework mappings are taken from the VMware vSphere 8 Security Configuration and Hardening Guide for reference; titles, explanations, commands and scripts are original. Source: VMware vSphere Security Configuration &amp; Hardening Guide, published by Broadcom at <a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">github.com/vmware/vcf-security-and-compliance-guidelines</a>. Copyright &copy; CA, Inc. All rights reserved. Used under the guide&#8217;s license, provided &#8220;as is&#8221; without warranty of any kind. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
   </footer>
 </div>
 <div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>

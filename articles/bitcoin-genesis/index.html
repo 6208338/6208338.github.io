@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Block Zero to Block 974,612 — Konstas Engineering Notes</title>
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Reading Bitcoin from its first breath to its latest block: the Genesis Block, Block 1, the first payment in block 170, the accounting of every satoshi, halvings, and today's live blocks, with the scripts that query it all.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ikonstas70.github.io/articles/bitcoin-genesis/">
@@ -16,7 +16,7 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Block Zero to Block 974,612: Reading Bitcoin from Its First Breath", "author": {"@type": "Person", "name": "Ioannis Alexander Konstas", "alternateName": "Ioannis Konstas", "url": "https://ikonstas70.github.io/about"}, "datePublished": "2026-11-04", "license": "https://opensource.org/licenses/MIT", "copyrightHolder": "Ioannis Alexander Konstas"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Block Zero to Block 974,612: Reading Bitcoin from Its First Breath", "author": {"@type": "Person", "name": "Ioannis Konstas", "alternateName": "Ioannis Konstas", "url": "https://ikonstas70.github.io/about"}, "datePublished": "2026-11-04", "license": "https://opensource.org/licenses/MIT", "copyrightHolder": "Ioannis Konstas"}</script>
 <style>
   .btc-hero{border:1px solid hsl(43 45% 56% / .45);border-radius:12px;padding:26px 26px 20px;margin:0 0 26px;background:linear-gradient(135deg,hsl(43 45% 56% / .12),#000 60%);box-shadow:0 10px 30px hsl(0 0% 0% / .45)}
   .btc-hero .hash{font-family:ui-monospace,Menlo,monospace;font-size:.86rem;color:var(--accent,#c9a858);word-break:break-all;letter-spacing:.02em}
@@ -44,33 +44,28 @@
   <header class="site">
     <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .5);margin:0 18px 6px 0;">
     <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
-    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
     <div style="clear:both;"></div>
     <div class="rule"></div>
     <nav class="top">
       <a href="/about">About</a>
-      <a href="/">Articles</a>
-      <a href="/bgp/">BGP</a>
-      <a href="/bitcoin/">Bitcoin</a>
-      <a href="/data-science/">Data Science</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
       <a href="/dmarc/">DMARC</a>
-      <a href="/ethical-hacking/">Ethical Hacking</a>
-      <a href="/index-az">Index</a>
-      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
-      <a href="/portfolio/">Portfolio</a>
-      <a href="/readings">Readings</a>
-      <a href="/search">Search</a>
+      <a href="https://ikonstas70.github.io/information-security/">Information Security</a>
       <a href="/awareness/">Security Awareness</a>
-      <a href="/articles/sentinel-platform">SENTINEL</a>
-      <a href="/stack">Stack</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/bgp/">BGP</a>
       <a href="/networking/">TCP/IP</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
     </nav>
   </header>
 
   <main>
     <span class="tag">Cryptography &middot; Bitcoin</span>
     <h1>Block Zero to Block 974,612: Reading Bitcoin from Its First Breath</h1>
-    <p class="meta">Article &middot; 4 November 2026 &middot; Ioannis Alexander Konstas</p>
+    <p class="meta">Article &middot; 4 November 2026 &middot; Ioannis Konstas</p>
 
     <div class="btc-hero">
       <div class="hash">000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f</div>

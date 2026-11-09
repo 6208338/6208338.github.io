@@ -1003,7 +1003,7 @@ def page(i, slug, title, desc, body):
     head = re.sub(r'<script type="application/ld\+json">.*?</script>',
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":' + repr(full).replace("'", '"') +
         ',"isPartOf":{"@type":"CreativeWorkSeries","name":"Special Topics in BGP","url":"https://ikonstas70.github.io/bgp/"},'
-        '"author":{"@type":"Person","name":"Ioannis Alexander Konstas","url":"https://ikonstas70.github.io/about"},"datePublished":"2026-11-03","url":"' + url + '"}</script>',
+        '"author":{"@type":"Person","name":"Ioannis Konstas","url":"https://ikonstas70.github.io/about"},"datePublished":"2026-11-03","url":"' + url + '"}</script>',
         head, flags=re.S)
     start = rest.index('<main>'); end = rest.index('</main>') + len('</main>')
     pre, post = rest[:start], rest[end:]
@@ -1021,7 +1021,7 @@ def page(i, slug, title, desc, body):
     main = f'''<main>
     <span class="tag">{SERIES} &middot; Chapter {NUM} &middot; Part {i} of {n}</span>
     <h1>{html.escape(title)}</h1>
-    <p class="meta">{CH} &middot; A field report from Route Views &middot; 3 November 2026 &middot; Ioannis Alexander Konstas</p>
+    <p class="meta">{CH} &middot; A field report from Route Views &middot; 3 November 2026 &middot; Ioannis Konstas</p>
 {body}
 {nav}
 <div style="border:1px solid hsl(43 45% 56% / .25);border-radius:8px;padding:12px 18px;margin:14px 0;background:hsl(0 0% 6%)">
@@ -1029,7 +1029,7 @@ def page(i, slug, title, desc, body):
   <ol style="margin:0;padding-left:20px;font-size:.92rem">{parts_list}</ol>
 </div>
 {share}
-<p style="font-size:.85rem;color:var(--fg-dim)">All output is from Route Views, a public collector operated for exactly this purpose. Network names are from public registry data; community meanings are from the operators' public documentation and may change. More chapters: <a href="/bgp/" style="color:var(--accent)">see the series</a>. Text &copy; 2026 Ioannis Alexander Konstas; code samples under the <a href="/license">MIT License</a>.</p>
+<p style="font-size:.85rem;color:var(--fg-dim)">All output is from Route Views, a public collector operated for exactly this purpose. Network names are from public registry data; community meanings are from the operators' public documentation and may change. More chapters: <a href="/bgp/" style="color:var(--accent)">see the series</a>. Text &copy; 2026 Ioannis Konstas; code samples under the <a href="/license">MIT License</a>.</p>
   </main>'''
     out = ROOT / 'bgp' / f'{slug}.html'
     out.write_text(head + pre + main + post)

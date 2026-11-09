@@ -7,6 +7,25 @@ Disallow: /articles/gh-trimix-technical-diving
 Disallow: /articles/gh-trimix-technical-diving/
 Disallow: /tools/
 Disallow: /404.html
+# Hidden: off-topic for the audit-focused site (pages still load by direct link)
+Disallow: /articles/classified-networks
+Disallow: /articles/blinken-rsa-diplomacy-in-the-age-of-code
+Disallow: /articles/hf-radio
+Disallow: /articles/gh-hf-point-to-point-communication-harris-modem
+Disallow: /articles/gh-endgame-cyber-warfare
+Disallow: /articles/gh-facebook-privacy-defense
+Disallow: /articles/cosmological-simulations
+Disallow: /articles/gh-genomic-pipeline-reference
+Disallow: /articles/konstas-markets-desk
+Disallow: /bitcoin/
+Disallow: /articles/bitcoin-genesis
+Disallow: /articles/bitcoin-leveldb
+Disallow: /articles/gh-bitcoin-
+Disallow: /articles/gh-macos-ssv-tdm-restore
+Disallow: /articles/gh-layer2-cdp-flood-attack
+Disallow: /articles/gh-mutation-based-fuzzing-drone-firmware
+Disallow: /jaguar-xj13/
+Disallow: /layered-security-stack/
 Allow: /
 
 Sitemap: https://ikonstas70.github.io/sitemap.xml

@@ -173,7 +173,7 @@ def page(i, slug, title, desc, body):
     head = re.sub(r'<script type="application/ld\+json">.*?</script>',
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":' + repr(full).replace("'", '"') +
         ',"isPartOf":{"@type":"CreativeWorkSeries","name":"Special Topics in BGP","url":"https://ikonstas70.github.io/bgp/"},'
-        '"author":{"@type":"Person","name":"Ioannis Alexander Konstas","url":"https://ikonstas70.github.io/about"},"datePublished":"2026-11-03","url":"' + url + '"}</script>',
+        '"author":{"@type":"Person","name":"Ioannis Konstas","url":"https://ikonstas70.github.io/about"},"datePublished":"2026-11-03","url":"' + url + '"}</script>',
         head, flags=re.S)
     start = rest.index('<main>'); end = rest.index('</main>') + len('</main>')
     pre, post = rest[:start], rest[end:]
@@ -191,7 +191,7 @@ def page(i, slug, title, desc, body):
     main = f'''<main>
     <span class="tag">{SERIES} &middot; Chapter 1 &middot; Part {i} of {n}</span>
     <h1>{html.escape(title)}</h1>
-    <p class="meta">{CH} &middot; 3 November 2026 &middot; Ioannis Alexander Konstas</p>
+    <p class="meta">{CH} &middot; 3 November 2026 &middot; Ioannis Konstas</p>
 <div style="border:1px solid hsl(43 45% 56% / .35);border-left:3px solid var(--accent);background:hsl(0 0% 6%);border-radius:6px;padding:10px 14px;margin:0 0 22px;font-size:.9rem"><strong style="color:var(--accent)">Snapshot note.</strong> The session in this chapter was captured on <strong>17 October 2021 at 17:33</strong>. The figures describe the Internet as it was then; the method is unchanged. For a current session (3 November 2026), and how the numbers have moved in five years, see <a href="/bgp/ch02-8-from-problem-to-opportunity" style="color:var(--accent)">Chapter 2, Part 8</a>.</div>
 {body}
 {nav}
@@ -200,7 +200,7 @@ def page(i, slug, title, desc, body):
   <ol style="margin:0;padding-left:20px;font-size:.92rem">{parts_list}</ol>
 </div>
 {share}
-<p style="font-size:.85rem;color:var(--fg-dim)">Only public services that their operators provide for exactly this purpose are used. More chapters: <a href="/bgp/" style="color:var(--accent)">see the series</a>. Text &copy; 2026 Ioannis Alexander Konstas; code samples under the <a href="/license">MIT License</a>.</p>
+<p style="font-size:.85rem;color:var(--fg-dim)">Only public services that their operators provide for exactly this purpose are used. More chapters: <a href="/bgp/" style="color:var(--accent)">see the series</a>. Text &copy; 2026 Ioannis Konstas; code samples under the <a href="/license">MIT License</a>.</p>
   </main>'''
     pre = pre.replace('<a href="/bgp/" class="active">BGP</a>', '<a href="/bgp/" class="active">BGP</a>')
     out = ROOT / 'bgp' / f'{slug}.html'

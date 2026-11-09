@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/audit/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Audit &amp; Compliance — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Audit guides, control baselines, work papers and field reports by Ioannis Konstas: Active Directory, VMware vSphere, ACL Analytics, DMARC and frameworks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ikonstas70.github.io/audit/">
+<meta property="og:title" content="IT Audit &amp; Compliance">
+<meta property="og:description" content="Audit guides, control baselines, work papers and field reports by Ioannis Konstas: Active Directory, VMware vSphere, ACL Analytics, DMARC and frameworks.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
+<style>
+.hero{text-align:left;margin:4px 0 8px}
+.hero .role{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.hero h1{margin:0 0 8px}
+.hero .pitch{font-family:var(--serif);font-size:1.3rem;line-height:1.45;margin:0 0 10px}
+.hero .sub{color:var(--fg-dim);font-size:.95rem;margin:0}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:22px 0 10px}
+.proof div{border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:var(--card)}
+.proof b{display:block;font:1.5rem var(--serif);color:var(--accent);line-height:1.2}
+.proof span{display:block;font-size:.78rem;color:var(--fg-dim);line-height:1.45;margin-top:2px}
+.sec{display:flex;align-items:center;gap:14px;margin:34px 0 14px}
+.sec span{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.sec i{flex:1;height:1px;background:linear-gradient(90deg,hsl(43 45% 56% / .6),transparent)}
+.scard{display:block;text-decoration:none;color:inherit}
+.rows a{display:block;padding:11px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--fg)}
+.rows a:hover{color:var(--accent)}.rows small{display:block;color:var(--fg-dim);font-size:.82rem}
+.links{margin:26px 0 6px;font-size:.92rem}.links a{color:var(--accent);margin-right:18px;text-decoration:none}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .5);margin:0 18px 6px 0;">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/" class="active">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="https://ikonstas70.github.io/information-security/">Information Security</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/networking/">TCP/IP</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="role">Audit &amp; Compliance</p>
+      <h1>IT Audit &amp; Compliance Work</h1>
+      <p class="sub">Guides, control baselines, work papers and field reports from IT audit and infrastructure work. Each piece names the control, the check and the fix.</p>
+    </section>
+    <div class="proof">
+</div>
+    <div class="sec"><span>Audit guides and control baselines</span><i></i></div>
+    <a class="card card-gold scard" href="/audit/ad-vsphere-security/"><h3>Active Directory &amp; vSphere Security Best Practices</h3><p>33 audit controls with the reason, the expected practice, a read-only check and a remediation for each, mapped to NIST SP 800-53, DISA STIG and vendor baselines.</p><span class="date">New · Audit guide</span></a><a class="card card-gold scard" href="/vmware/"><h3>vSphere 7, 8 and 9 Security Baselines, Control by Control</h3><p>88, 186 and 194 controls explained for auditors, with work papers, audit scripts and PCI DSS / DISA STIG mappings.</p><span class="date">Series · Audit scripts</span></a><a class="card card-gold scard" href="/articles/gh-acl-analytics-excel-reference"><h3>ACL Analytics &amp; Excel Reference for Auditors</h3><p>Production-grade scripts and audit patterns, from data cleaning through fraud detection.</p><span class="date">Work papers</span></a>
+    <a class="card card-gold scard" href="/articles/gh-esxi-hardening-45-controls"><h3>ESXi Hardening: A 45-Control Security Configuration Assessment</h3><p>A focused ESXi assessment organised by category, with audit and remediation steps.</p></a>
+    <a class="card card-gold scard" href="/articles/vmware-esxi-audit-reference"><h3>ESXi Security Audit Reference</h3><p>Where the vSphere 7.0, 8.0 and 9.x security documents live now, for audit work papers.</p></a>
+    <a class="card card-gold scard" href="/articles/gh-velocloud-sd-wan-hardening"><h3>VMware SD-WAN VeloCloud: Security Hardening Guidelines</h3><p>Edge hardening for the platform behind the 50+ site audit.</p></a>
+    <div class="sec"><span>Active Directory and identity</span><i></i></div>
+    <a class="card card-gold scard" href="/articles/gh-ad-administrator-500-break-glass"><h3>Gatekeeping the Built-In Administrator</h3><p>A break-glass blueprint for the RID-500 account: vaulting, Tier 0 isolation, deny-by-default GPOs and kill-switch alerts.</p></a>
+    <a class="card card-gold scard" href="/articles/gh-powershell-ad-reference"><h3>PowerShell Active Directory Reference</h3><p>Modern PowerShell 7 scripts covering the lifecycle from user provisioning to deprovisioning.</p></a>
+    <a class="card card-gold scard" href="/articles/gh-active-directory-management"><h3>Active Directory Management</h3><p>Domain controllers, FSMO roles, replication, DNS and best practices.</p></a>
+    <div class="sec"><span>Audit tooling and work papers</span><i></i></div>
+    <a class="card card-gold scard" href="/articles/gh-acl-analytics-excel-reference"><h3>ACL Analytics &amp; Excel Data Manipulation Reference</h3><p>Production-grade scripts, formulas and audit patterns, from data cleaning through fraud detection.</p></a>
+    <a class="card card-gold scard" href="/articles/gh-acl-name-standardization-manual"><h3>Name Standardization &amp; Filtering</h3><p>Reusable ACL patterns for audit-ready data.</p></a>
+    <div class="sec"><span>Field reports</span><i></i></div>
+    <a class="card card-gold scard" href="/dmarc/"><h3>DMARC and Email Security Field Reports</h3><p>Domain hardening on a free plan, a one-word DMARC typo, and MailBlock for Microsoft 365.</p></a>
+    <a class="card card-gold scard" href="/articles/miami-911-mission-critical-migration"><h3>Mission Critical: City of Miami's 911 System</h3><p>Field notes from moving a dispatch platform from a mainframe to Windows and VMware.</p></a>
+    <a class="card card-gold scard" href="/articles/storage-quorum-iscsi-isolation"><h3>Your Storage Is One Bad Expansion Away From Collapse</h3><p>Design controls and a Zero Trust (NIST SP 800-207) mapping for preventable storage outages.</p></a>
+    <div class="sec"><span>Frameworks and governance</span><i></i></div>
+    <a class="card card-gold scard" href="/articles/gh-infosec-fundamentals"><h3>Information Security Fundamentals</h3><p>CIA, risk, access control, cryptography and compliance across the major frameworks.</p></a>
+    <a class="card card-gold scard" href="/articles/strategic-business-impact-planning"><h3>Strategic Business Impact Planning Techniques</h3><p>Business and information-systems alignment across the seminal SISP frameworks.</p></a>
+    <a class="card card-gold scard" href="/awareness/executives"><h3>The Executive Briefing</h3><p>Cybersecurity as a business continuity problem, framed for the board.</p></a>
+    <p class="links"><a href="/">&larr; Home</a><a href="/about">About &amp; contact</a><a href="/index-az">Full index</a></p>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+</body>
+</html>
