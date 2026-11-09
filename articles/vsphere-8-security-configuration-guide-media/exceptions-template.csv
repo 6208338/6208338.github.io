@@ -1,0 +1,3 @@
+ScgId,Object,Reason,ApprovedBy,Expires
+esxi-8.firewall-restrict-access,esx01.example.com,SSH rule pending network ACL change,CISO,2027-03-31
+vm-8.pci-passthrough,*,GPU passthrough for VDI pool,Change board,2027-06-30

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ikonstas70.github.io/</loc><lastmod>2026-11-08</lastmod></url>
+  <url><loc>https://ikonstas70.github.io/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://ikonstas70.github.io/about</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/bgp-security</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/bitcoin-genesis/</loc><lastmod>2026-11-08</lastmod></url>
@@ -134,6 +134,7 @@
   <url><loc>https://ikonstas70.github.io/articles/tooling-platform-resources</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/vmware-esxi-audit-reference</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/vsphere-7-security-configuration-guide</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/why-26-factorial-equals-2-to-the-88</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/awareness/</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/awareness/digital-home</loc><lastmod>2026-11-08</lastmod></url>
@@ -193,7 +194,7 @@
   <url><loc>https://ikonstas70.github.io/dmarc/</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/ethical-hacking/</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/ikonstas70/</loc><lastmod>2026-11-02</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/index-az</loc><lastmod>2026-11-08</lastmod></url>
+  <url><loc>https://ikonstas70.github.io/index-az</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://ikonstas70.github.io/information-security/</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://ikonstas70.github.io/information-security/ccie-enterprise-infrastructure-v1-1-blueprint.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://ikonstas70.github.io/information-security/cissp-exam-outline.html</loc><lastmod>2026-10-12</lastmod></url>

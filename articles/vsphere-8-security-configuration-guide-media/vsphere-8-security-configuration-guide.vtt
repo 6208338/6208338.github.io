@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.799
+The v Sphere eight Security Configuration and Hardening Guide, explained for auditors.
+
+2
+00:00:06.149 --> 00:00:12.698
+All 186 items, with priorities, framework mappings, and what changed since v Sphere seven.
+
+3
+00:00:14.800 --> 00:00:19.045
+The guide has grown. 75 controls for E S X i hosts.
+
+4
+00:00:19.395 --> 00:00:22.723
+36 for v Center Server and the distributed switch.
+
+5
+00:00:23.073 --> 00:00:25.313
+21 for virtual machine settings.
+
+6
+00:00:25.663 --> 00:00:27.818
+19 system design items.
+
+7
+00:00:28.168 --> 00:00:30.643
+16 for the guest and VMware Tools.
+
+8
+00:00:30.993 --> 00:00:32.678
+11 for server hardware,
+
+9
+00:00:33.028 --> 00:00:34.372
+and 8 for v SAN.
+
+10
+00:00:34.722 --> 00:00:36.941
+186 in total.
+
+11
+00:00:39.067 --> 00:00:45.232
+Every item now has a priority. 76 are P zero: no secure default, so do these first.
+
+12
+00:00:45.582 --> 00:00:50.745
+28 are P one: important, but a default or a compensating control exists.
+
+13
+00:00:51.095 --> 00:00:55.553
+77 are P two: already secure by default, so you only audit them.
+
+14
+00:00:55.903 --> 00:01:00.383
+And 5 are advanced: P zero grade, but new and operationally sensitive.
+
+15
+00:01:00.733 --> 00:01:05.149
+Items marked upon feature enablement apply only where you use that feature.
+
+16
+00:01:07.267 --> 00:01:12.856
+The baseline is moderate on purpose. The DISA STIG locks accounts after three failures, not five.
+
+17
+00:01:13.206 --> 00:01:19.222
+Both the STIG and PCI D S S expect ninety day password expiry, where the baseline has none.
+
+18
+00:01:19.572 --> 00:01:24.713
+PCI D S S also wants twelve months of logs, three of them immediately available.
+
+19
+00:01:25.063 --> 00:01:27.986
+And the STIG requires the Department of Defense banner.
+
+20
+00:01:28.336 --> 00:01:32.816
+In all, the STIG is stricter on 9 controls and PCI D S S on 9.
+
+21
+00:01:34.933 --> 00:01:38.944
+Locked single sign on accounts now stay locked until an administrator acts.
+
+22
+00:01:39.294 --> 00:01:42.110
+The shell idle timeout moved to nine hundred seconds.
+
+23
+00:01:42.460 --> 00:01:45.724
+The virtual hardware floor rose from eleven to seventeen.
+
+24
+00:01:46.074 --> 00:01:50.255
+Joining hosts to the corporate Active Directory is no longer recommended.
+
+25
+00:01:50.605 --> 00:01:54.765
+And several settings are now secure by default, so they only need an audit.
+
+26
+00:01:56.867 --> 00:02:01.795
+v Sphere seven general support ended on the second of October, twenty twenty five.
+
+27
+00:02:02.145 --> 00:02:09.846
+v Sphere eight is scheduled to end on the eleventh of October, twenty twenty seven. Confirm the date with Broadcom before you cite it.
+
+28
+00:02:11.967 --> 00:02:18.580
+E S X i eight has a separate audit record log. Store it locally, keep it on persistent storage, and forward it.
+
+29
+00:02:18.930 --> 00:02:24.605
+A TLS profile called NIST twenty twenty four allows only strong protocols and ciphers.
+
+30
+00:02:24.955 --> 00:02:30.309
+Secure Boot can be enforced through the T P M, which also encrypts the host configuration.
+
+31
+00:02:30.659 --> 00:02:33.966
+MemEagerZero wipes memory when a VM releases it.
+
+32
+00:02:34.316 --> 00:02:37.836
+And hosts can be told to run only signed, installed binaries.
+
+33
+00:02:39.967 --> 00:02:44.319
+The biggest shift: keep infrastructure logins separate from the corporate directory.
+
+34
+00:02:44.669 --> 00:02:48.615
+Boot from durable devices, never SD cards or USB sticks.
+
+35
+00:02:48.965 --> 00:02:52.528
+Keys stored on hosts are only as safe as the data centre door.
+
+36
+00:02:52.878 --> 00:02:57.593
+And keep management, v Motion, v SAN and storage traffic on protected networks.
+
+37
+00:02:59.700 --> 00:03:02.559
+Turn off Tools discovery features you do not use.
+
+38
+00:03:02.909 --> 00:03:07.069
+Stop deployed VMs from being customised again, but never on templates.
+
+39
+00:03:07.419 --> 00:03:11.088
+Send Tools logs to the system log so they are collected centrally.
+
+40
+00:03:11.438 --> 00:03:15.726
+And use virtual hardware seventeen or newer, without unused devices.
+
+41
+00:03:17.833 --> 00:03:21.183
+The article includes an original, read only audit script.
+
+42
+00:03:21.533 --> 00:03:27.399
+Choose the baseline, STIG, or PCI profile, and it detects which features are in use before scoring.
+
+43
+00:03:27.749 --> 00:03:31.547
+It honours approved exceptions and compares each run with the last one.
+
+44
+00:03:31.897 --> 00:03:35.566
+And it records who ran it, against which build, and writes a full report.
+
+45
+00:03:37.667 --> 00:03:41.421
+Here is real output from a simulated lab with planted findings.
+
+46
+00:03:41.771 --> 00:03:46.593
+Between two runs, two problems were fixed and one regressed, and the script marks each one.
+
+47
+00:03:46.943 --> 00:03:52.468
+Every host and VM gets a weighted score, with failed P zero controls counted separately.
+
+48
+00:03:54.600 --> 00:04:01.021
+Every one of the 186 items, in plain language, with checks and auditor notes, is in the full article.
+
+49
+00:04:01.371 --> 00:04:04.614
+Follow me for more audit references. Appreciated.
