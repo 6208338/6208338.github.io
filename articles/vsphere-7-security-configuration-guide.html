@@ -785,6 +785,7 @@ Foreach ($VMHost in Get-VMHost ) { $ESXCli = Get-EsxCli -VMHost $VMHost $ESXCli.
 <p>The Datacenter CLI (DCLI) is a command-line interface to the vCenter appliance APIs. If unused, disable it in the VAMI to reduce attack surface.</p>
 <div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Enabled</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Access</td></tr></table></div>
 <p class="impact"><strong>Operational impact of changing it:</strong> DCLI access is lost.</p>
+<div class="note"><strong>Auditor note.</strong> Important correction from later VMware guidance: the VAMI toggle labelled &quot;DCLI&quot; was a labelling error and actually enables or disables the DCUI (the appliance console). VMware corrected the label in vSphere 7 Update 3 and removed this control from the vSphere 8 guide. Audit it as &quot;is the vCenter DCUI enabled, and is that intended?&quot;.</div>
 </article>
 <article class="ctl" id="vcenter-7.vami-access-ssh">
 <h3><span class="cn">14</span> <code>vcenter-7.vami-access-ssh</code></h3>
