@@ -26,7 +26,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
 <style>
-  pre { white-space: pre-wrap; word-break: break-word; }
+  pre { white-space: pre-wrap; word-break: break-word; max-width: 100%; }
+  pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
   table td, table th { vertical-align: top; }
   .tbl { overflow-x: auto; margin: 0 0 18px; }
   .badge { display: inline-block; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; padding: 1px 8px; border-radius: 3px; margin-left: 8px; vertical-align: middle; border: 1px solid var(--accent); color: var(--accent); }
@@ -48,6 +49,9 @@
   .dl { display: inline-block; border: 1px solid var(--accent); color: var(--accent); padding: 8px 16px; border-radius: 6px; text-decoration: none; font-family: var(--mono); font-size: .85rem; margin: 4px 10px 10px 0; }
   .dl:hover { background: hsl(43 45% 56% / .1); }
   .follow { margin: 40px 0 10px; padding: 18px 22px; border: 1px solid var(--accent-dim); border-radius: 8px; text-align: center; font-family: var(--serif); font-size: 1.1rem; }
+  main h1 { overflow-wrap: break-word; hyphens: auto; }
+  .ctl .na a, .ctl .note a { overflow-wrap: anywhere; }
+  @media (max-width: 600px) { main h1 { font-size: 1.6rem; } .ctl { padding: 14px 14px 16px; } table.kv th { width: auto; white-space: normal; } }
   @media print { .ctl { break-inside: avoid; } video, nav.top, .viewcount { display: none; } }
 </style>
 </head>
