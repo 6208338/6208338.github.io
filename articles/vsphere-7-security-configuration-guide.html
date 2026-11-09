@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/articles/vsphere-7-security-configuration-guide">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VMware vSphere 7 Security Configuration Guide: All 88 Controls, Explained for Auditors — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Every control in the VMware vSphere Security Configuration Guide 7: ESXi, vCenter Server, virtual machines, in-guest and deprecated. Parameters, desired and default values, actions, PowerCLI, auditor notes, a CSV work paper and a read-only audit script.">
+<meta name="author" content="Ioannis (John) Alexander Konstas">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/articles/vsphere-7-security-configuration-guide">
+<meta property="og:title" content="VMware vSphere 7 Security Configuration Guide: All 88 Controls, Explained for Auditors">
+<meta property="og:description" content="ESXi, vCenter, VM, in-guest and deprecated controls with exact values, PowerCLI and audit notes.">
+<meta property="og:image" content="https://ikonstas70.github.io/articles/vsphere-7-security-configuration-guide-media/vsphere-7-security-configuration-guide-poster.jpg">
+<meta property="og:video" content="https://ikonstas70.github.io/articles/vsphere-7-security-configuration-guide-media/vsphere-7-security-configuration-guide.mp4">
+<meta property="article:author" content="Ioannis (John) Alexander Konstas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VMware vSphere 7 Security Configuration Guide: All 88 Controls">
+<meta name="twitter:description" content="Every SCG 7 control with exact values, PowerCLI and auditor notes.">
+<meta name="twitter:image" content="https://ikonstas70.github.io/articles/vsphere-7-security-configuration-guide-media/vsphere-7-security-configuration-guide-poster.jpg">
+
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+<style>
+  pre { white-space: pre-wrap; word-break: break-word; }
+  table td, table th { vertical-align: top; }
+  .tbl { overflow-x: auto; margin: 0 0 18px; }
+  .badge { display: inline-block; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; padding: 1px 8px; border-radius: 3px; margin-left: 8px; vertical-align: middle; border: 1px solid var(--accent); color: var(--accent); }
+  .toc { border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 4px; padding: 14px 20px; margin: 0 0 28px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc a { text-decoration: none; }
+  .note { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--card); margin: 12px 0 0; font-size: .92rem; }
+  .ctl { border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px 20px; margin: 0 0 22px; background: hsl(0 0% 5%); scroll-margin-top: 16px; }
+  .ctl h3 { margin: 0 0 4px; font-size: 1.05rem; } .ctl h3 code { color: var(--accent); background: none; padding: 0; font-size: 1rem; word-break: break-all; }
+  .ctl .cn { font-family: var(--mono); font-size: .75rem; color: var(--fg-dim); letter-spacing: .12em; }
+  .ctl .cd { font-family: var(--serif); font-size: 1.12rem; margin: 2px 0 10px; color: var(--fg); }
+  .ctl .flags { margin: 0 0 12px; } .flg { display: inline-block; font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; padding: 1px 8px; margin: 0 6px 4px 0; border-radius: 3px; border: 1px solid var(--border); color: hsl(0 0% 40%); text-decoration: line-through; }
+  .flg.on { border-color: var(--accent-dim); color: var(--accent); text-decoration: none; }
+  table.kv { width: 100%; font-size: .9rem; } table.kv th { width: 170px; text-align: left; color: var(--fg-dim); font-weight: 500; white-space: nowrap; }
+  .ctl .lbl { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-dim); margin: 14px 0 4px; }
+  .ctl pre { margin: 0 0 6px; font-size: .82rem; } .ctl .na { font-size: .88rem; color: var(--fg-dim); margin: 0 0 6px; }
+  .ctl .impact { font-size: .93rem; }
+  table.ck { font-size: .82rem; } table.ck code { font-size: .78rem; } tr.grp td { color: var(--accent); font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; font-size: .72rem; padding-top: 14px; }
+  tr.tot td { font-weight: 600; border-top: 1px solid var(--accent-dim); }
+  .dl { display: inline-block; border: 1px solid var(--accent); color: var(--accent); padding: 8px 16px; border-radius: 6px; text-decoration: none; font-family: var(--mono); font-size: .85rem; margin: 4px 10px 10px 0; }
+  .dl:hover { background: hsl(43 45% 56% / .1); }
+  .follow { margin: 40px 0 10px; padding: 18px 22px; border: 1px solid var(--accent-dim); border-radius: 8px; text-align: center; font-family: var(--serif); font-size: 1.1rem; }
+  @media print { .ctl { break-inside: avoid; } video, nav.top, .viewcount { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="/ioannis-portrait.jpg?v=4" alt="Ioannis (John) Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .55);margin:6px 22px 6px 0;">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/" class="active">Articles</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/bitcoin/">Bitcoin</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/ethical-hacking/">Ethical Hacking</a>
+      <a href="/index-az">Index</a>
+      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
+      <a href="/readings">Readings</a>
+      <a href="/search">Search</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/articles/sentinel-platform">SENTINEL</a>
+      <a href="/stack">Stack</a>
+      <a href="/networking/">TCP/IP</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">Virtualization Audit</span>
+    <h1>VMware vSphere 7 Security Configuration Guide: All 88 Controls, Explained for Auditors</h1>
+    <p class="meta">Audit Reference &middot; November 2026 &middot; Ioannis (John) Alexander Konstas &middot; IT Solutions USA, Corp.</p>
+    <p class="meta">Source: VMware vSphere Security Configuration Guide 7 (controls workbook)</p>
+
+    <p class="lead">The vSphere Security Configuration Guide (SCG) is VMware's own baseline for hardening and auditing vSphere. For version 7 the controls come as a workbook. This article walks through every control in that workbook, all 88 of them across the five tabs, so the guide can be used as an audit reference without opening a spreadsheet.</p>
+    <p>For each control you get the exact technical fields from the workbook: the guideline ID, parameter, desired and default values, the action needed, where the setting lives, whether a Host Profile can enforce it, the hardening, site-specific and audit flags, and the PowerCLI assessment and remediation examples. Each also has a plain-language explanation and, where useful, an <strong>auditor note</strong> on evidence, pitfalls, or places where the source contradicts itself. The explanations are mine; the values and commands are the guide's, unchanged.</p>
+
+    <figure style="margin:30px 0 36px">
+      <video controls playsinline preload="none" poster="/articles/vsphere-7-security-configuration-guide-media/vsphere-7-security-configuration-guide-poster.jpg"
+             style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000">
+        <source src="/articles/vsphere-7-security-configuration-guide-media/vsphere-7-security-configuration-guide.mp4" type="video/mp4">
+        <track kind="captions" src="/articles/vsphere-7-security-configuration-guide-media/vsphere-7-security-configuration-guide.vtt" srclang="en" label="English" default>
+      </video>
+      <figcaption style="margin-top:12px;color:hsl(0 0% 62%);font-size:.9rem;text-align:center">
+        Narrated walkthrough: how the guide is organised, how to read each column, and where auditors find the real findings.
+      </figcaption>
+    </figure>
+
+    <p>
+      <a class="dl" href="/articles/vsphere-7-security-configuration-guide-media/vsphere7-scg-audit-workpaper.csv" download>Download the audit work paper (CSV, 88 rows)</a>
+      <a class="dl" href="/articles/vsphere-7-security-configuration-guide-media/Invoke-Scg7Audit.ps1" download>Download the read-only PowerCLI audit script</a>
+    </p>
+
+    <div class="toc">
+      <ol>
+        <li><a href="#about">What the guide is, and what it is not</a></li>
+        <li><a href="#read">How to read each control</a></li>
+        <li><a href="#glance">The guide at a glance</a></li>
+        <li><a href="#today">Using a vSphere 7 baseline in 2026</a></li>
+        <li><a href="#esxi">ESXi host controls (45)</a></li>
+        <li><a href="#vcenter">vCenter Server controls (21)</a></li>
+        <li><a href="#vm">Virtual machine controls (15)</a></li>
+        <li><a href="#guest">In-guest controls (6)</a></li>
+        <li><a href="#deprecated">Deprecated controls (1)</a></li>
+        <li><a href="#checklist">One-page audit checklist</a></li>
+        <li><a href="#script">Read-only PowerCLI audit script</a></li>
+        <li><a href="#source">Inconsistencies in the source</a></li>
+      </ol>
+    </div>
+
+    <h2 id="about">1. What the guide is, and what it is not</h2>
+    <p>Compliance frameworks such as NIST SP 800-53, PCI DSS or CMMC say <em>what</em> must be achieved; implementation guides such as a DISA STIG say exactly <em>how</em>, for a specific audience. The SCG sits between them. It is a baseline of vSphere best practices that explains the trade-offs, and it deliberately has <strong>no scoring, no risk levels and no priorities</strong>. It is not meant to be applied as a straight checklist, because not every entry suits every organisation, and security changes should be tested and rolled out in stages; nested ESXi labs, where snapshots make experiments reversible, are a good place to test.</p>
+    <p>Points to keep in mind when using it:</p>
+    <ul>
+      <li><strong>Scope:</strong> vSphere 7 deployed directly. If vSphere comes inside an engineered product (VMware Cloud Foundation, VMware Cloud, VxRail and similar), that product's own security guidance comes first, because some settings can interfere with it.</li>
+      <li><strong>Appliances:</strong> VMware appliances such as vCenter are qualified in known configurations; altering them, and especially upgrading their virtual hardware outside VMware support guidance, can affect supportability.</li>
+      <li><strong>Code examples:</strong> every PowerCLI line in the workbook starts with <code>#</code> on purpose, so it cannot be pasted and run by accident. The same convention is kept below.</li>
+      <li><strong>Where to start:</strong> patching and updates, disabling SSH, and good authentication practice.</li>
+      <li><strong>Method:</strong> the controls are applied through PowerCLI, the vSphere Client or the Host Client. Only ESXi Secure Boot may need SSH to check, and SSH should be disabled again afterwards.</li>
+    </ul>
+
+    <h2 id="read">2. How to read each control</h2>
+    <p>Each control below shows the workbook's columns. Not every tab has every column: only the ESXi tab says whether a Host Profile can set the value, and the vCenter tab has no PowerCLI columns.</p>
+    <div class="tbl"><table>
+      <tr><th>Column</th><th>Meaning</th></tr>
+      <tr><td>Guideline ID</td><td>Stable identifier, for example <code>esxi-7.lockdown-mode</code>. Use it as the reference in work papers.</td></tr>
+      <tr><td>Description</td><td>One-line statement of the control, as written in the guide.</td></tr>
+      <tr><td>Parameter</td><td>The advanced setting or VMX key, or N/A when the control is a UI setting, a service or a design requirement.</td></tr>
+      <tr><td>Desired / Default</td><td>The value the guide wants, and the value vSphere 7 ships with. "Site-Specific" means your organisation decides the value, and the audit checks that a decision exists and is applied.</td></tr>
+      <tr><td>Action needed</td><td><strong>Add</strong>: the parameter has to be added. <strong>Audit</strong>: check it and fix it if wrong. <strong>Audit or Remove</strong>: the default already meets the guide, so after checking for deviations you can delete the parameter and rely on the default. <strong>Modify</strong>: the setting exists and must be changed.</td></tr>
+      <tr><td>Flags</td><td><strong>Hardening</strong>: changes the security posture beyond the default. <strong>Site-specific</strong>: needs a local decision. <strong>Audit</strong>: mainly a check that the existing (usually default) state has not drifted. In the cards below an active flag is gold; an inactive one is struck through.</td></tr>
+    </table></div>
+
+    <h2 id="glance">3. The guide at a glance</h2>
+    <p>All numbers below are counted directly from the workbook.</p>
+    <div class="tbl"><table><tr><th>Tab</th><th>Controls</th><th>Hardening</th><th>Site-specific</th><th>Audit</th><th>Desired = default</th><th>Host Profile</th></tr><tr><td><a href="#esxi">VMware ESXi</a></td><td>45</td><td>22</td><td>17</td><td>17</td><td>11</td><td>30</td></tr><tr><td><a href="#vcenter">VMware vCenter Server</a></td><td>21</td><td>12</td><td>14</td><td>14</td><td>8</td><td>&ndash;</td></tr><tr><td><a href="#vm">Virtual Machines</a></td><td>15</td><td>5</td><td>3</td><td>10</td><td>8</td><td>&ndash;</td></tr><tr><td><a href="#guest">In-Guest</a></td><td>6</td><td>5</td><td>3</td><td>6</td><td>1</td><td>&ndash;</td></tr><tr><td><a href="#deprecated">Deprecated</a></td><td>1</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="tot"><td>Total</td><td>88</td><td>44</td><td>37</td><td>47</td><td>28</td><td>30</td></tr></table></div>
+    <div class="tbl"><table><tr><th>Action needed</th><th>Controls</th></tr><tr><td>Modify</td><td>32</td></tr><tr><td>Audit</td><td>45</td></tr><tr><td>Add</td><td>2</td></tr><tr><td>Audit or Remove</td><td>8</td></tr><tr><td>Deprecated, Audit &amp; Remove</td><td>1</td></tr><tr class="tot"><td>Total</td><td>88</td></tr></table></div>
+    <div class="callout tip"><strong>Reading the numbers as an auditor.</strong> Controls where the desired value is already the default are quick wins: they only fail if someone changed something, and that change is itself a finding worth asking about. "Modify" and "Add" controls are where an untouched installation fails.</div>
+
+    <h2 id="today">4. Using a vSphere 7 baseline in 2026</h2>
+    <div class="callout warn"><strong>Support status.</strong> VMware vSphere 7.0, both ESXi and vCenter Server, reached End of General Support on 2 October 2025. Under the guide's own controls <a href="#esxi-7.supported"><code>esxi-7.supported</code></a> and <a href="#vcenter-7.supported"><code>vcenter-7.supported</code></a>, any vSphere 7 environment audited today fails, however well patched it is, unless the organisation holds a documented extended-support arrangement. This is exactly the loophole those two controls exist to close.</div>
+    <ul>
+      <li>The rest of the guide is still a sound baseline for vSphere 7 hosts that remain in service, and most controls carry forward to vSphere 8 under the same names. Later guides (vSphere 8 and VMware Cloud Foundation) add priorities and new controls, so audit a vSphere 8 or 9 environment against the matching guide.</li>
+      <li>Links in the source to docs.vmware.com, my.vmware.com and via.vmw.com/scg now redirect to Broadcom. Current locations of the vSphere documentation are mapped in the <a href="/articles/vmware-esxi-audit-reference">VMware ESXi Security Audit Reference</a> on this site.</li>
+      <li>For a later, ESXi-only assessment with priorities, see <a href="/articles/gh-esxi-hardening-45-controls">VMware ESXi Hardening: A 45-Control Security Configuration Assessment</a>.</li>
+    </ul>
+
+<h2 id="esxi">5. ESXi Host Controls <span class="badge">45</span></h2>
+<p>Settings on the hypervisor itself: accounts and passwords, services, lockdown, logging, the standard switch, hardware trust and software integrity. Most are ESXi advanced settings, and almost all can be pushed with Host Profiles.</p>
+<article class="ctl" id="esxi-7.account-auto-unlock-time">
+<h3><span class="cn">01</span> <code>esxi-7.account-auto-unlock-time</code></h3>
+<p class="cd">Automatically unlock a locked account after a specific amount of time.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>After lockout, the account unlocks by itself once this many seconds pass. Lockout slows password guessing, but an attacker can also use it to lock administrators out on purpose; a timed unlock limits that denial-of-service effect. The guide sets 900 seconds (15 minutes) against a default of 120.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Security.AccountUnlockTime</code></td></tr><tr><th>Desired value</th><td>900</td></tr><tr><th>Default value</th><td>120</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Security.AccountUnlockTime</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Security.AccountUnlockTime | Set-AdvancedSetting -Value 900</code></pre>
+<div class="note"><strong>Auditor note.</strong> Treat together with esxi-7.account-lockout and the matching vCenter SSO lockout controls; the guide wants ESXi and SSO to agree.</div>
+</article>
+<article class="ctl" id="esxi-7.account-lockout">
+<h3><span class="cn">02</span> <code>esxi-7.account-lockout</code></h3>
+<p class="cd">Set the count of maximum failed login attempts before the account is locked out.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Sets how many consecutive failed logins lock a local ESXi account. Repeated failures are a brute-force signal, so the guide lowers the threshold from 10 to 3.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Security.AccountLockFailures</code></td></tr><tr><th>Desired value</th><td>3</td></tr><tr><th>Default value</th><td>10</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> A locked account needs an administrator to unlock it, or must wait for the auto-unlock time to pass.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Security.AccountLockFailures</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Security.AccountLockFailures | Set-AdvancedSetting -Value 3</code></pre>
+<div class="note"><strong>Auditor note.</strong> Evidence: Security.AccountLockFailures value per host. Confirm it matches vcenter-7.administration-sso-lockout-policy-max-attempts.</div>
+</article>
+<article class="ctl" id="esxi-7.account-password-history">
+<h3><span class="cn">03</span> <code>esxi-7.account-password-history</code></h3>
+<p class="cd">Do not permit password reuse.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Stops users from cycling back to a recently used password. The guide keeps the last 5 passwords in history (default 0, meaning no history).</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Security.PasswordHistory</code></td></tr><tr><th>Desired value</th><td>5</td></tr><tr><th>Default value</th><td>0</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Security.PasswordHistory</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Security.PasswordHistory | Set-AdvancedSetting -Value 5</code></pre>
+</article>
+<article class="ctl" id="esxi-7.account-password-policies">
+<h3><span class="cn">04</span> <code>esxi-7.account-password-policies</code></h3>
+<p class="cd">Establish a policy for password complexity.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Defines password strength for local ESXi users, including root, through the pam_passwdqc style string in Security.PasswordQualityControl. The value is left to each site. These rules do not govern Active Directory accounts when the host is domain-joined; AD enforces its own policy for those.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Security.PasswordQualityControl</code></td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>&quot;retry=3 min=disabled,disabled,disabled,7,7&quot;</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting -Name Security.PasswordQualityControl</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">Site-Specific. See other entries here for examples.</p>
+<div class="note"><strong>Auditor note.</strong> The default string &quot;retry=3 min=disabled,disabled,disabled,7,7&quot; means one- and two-character-class passwords and passphrases are rejected, and passwords using three or four character classes must be at least 7 characters. Compare the configured string with your written password standard. The source links a docs.vmware.com GUID page that now redirects to Broadcom TechDocs.</div>
+</article>
+<article class="ctl" id="esxi-7.ad-auth-proxy">
+<h3><span class="cn">05</span> <code>esxi-7.ad-auth-proxy</code></h3>
+<p class="cd">Use the Authentication Proxy to protect passwords during Active Directory domain joins.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>When hosts join Active Directory through Host Profiles, the AD join credentials are stored in the profile and sent across the network. The vSphere Authentication Proxy performs the join instead, so domain credentials are neither saved in the profile nor transmitted.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Disabled</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Authentication Services&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-VMHostAuthentication | Select-Object VMHost,Domain,DomainMembershipStatus</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost  | Get-VMHostAuthentication | Set-VMHostAuthentication -Domain $domain -User $username -Password $password -JoinDomain</code></pre>
+<div class="note"><strong>Auditor note.</strong> Only relevant where Host Profiles perform the domain join. The assessment command shown in the source reports domain membership, not whether the proxy was used; confirm the join method from the Host Profile itself.</div>
+</article>
+<article class="ctl" id="esxi-7.ad-enable">
+<h3><span class="cn">06</span> <code>esxi-7.ad-enable</code></h3>
+<p class="cd">Use Active Directory for ESXi user authentication.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Joining hosts to Active Directory removes the need for many local accounts on each host, and brings AD password complexity and reuse rules with it. The source warns that, by default, every member of an AD group named &quot;ESX Admins&quot; receives full administrative rights on every domain-joined host; the group name can be changed per host with Config.HostAgent.plugins.hostsvc.esxAdminsGroup.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Local Authentication</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Authentication Services&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-VMHostAuthentication | Select-Object VMHost,Domain,DomainMembershipStatus</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost  | Get-VMHostAuthentication | Set-VMHostAuthentication -Domain $domain -User $username -Password $password -JoinDomain</code></pre>
+<div class="note"><strong>Auditor note.</strong> High-value audit point: check whether an &quot;ESX Admins&quot; group (or the configured replacement) exists in AD, who is in it, and who can create or modify it. Anyone able to create that group gains host admin.</div>
+</article>
+<article class="ctl" id="esxi-7.cpu-hyperthread-warning">
+<h3><span class="cn">07</span> <code>esxi-7.cpu-hyperthread-warning</code></h3>
+<p class="cd">Warning for potential hyperthreading security vulnerability is suppressed.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>ESXi shows a warning when CPU side-channel vulnerabilities related to hyperthreading are not mitigated. Setting UserVars.SuppressHyperthreadWarning hides that warning, which hides the risk. The guide asks you to confirm that the CPU mitigations in place match the risk your organization has formally accepted.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>UserVars.SuppressHyperthreadWarning</code></td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>0</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.SuppressHyperthreadWarning</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">Site-Specific. See other entries here for examples.</p>
+<div class="note"><strong>Auditor note.</strong> Value 1 means someone dismissed the warning: ask for the risk acceptance that justifies it.</div>
+</article>
+<article class="ctl" id="esxi-7.dcui-timeout">
+<h3><span class="cn">08</span> <code>esxi-7.dcui-timeout</code></h3>
+<p class="cd">Set a timeout to automatically terminate idle DCUI sessions.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Idle Direct Console User Interface (DCUI) sessions are logged out after this many seconds, so a forgotten console login cannot be reused. 600 seconds is already the default; audit that it has not been raised or set to 0.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>UserVars.DcuiTimeOut</code></td></tr><tr><th>Desired value</th><td>600</td></tr><tr><th>Default value</th><td>600</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.DcuiTimeOut</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.DcuiTimeOut | Set-AdvancedSetting -Value 600</code></pre>
+</article>
+<article class="ctl" id="esxi-7.disable-cim">
+<h3><span class="cn">09</span> <code>esxi-7.disable-cim</code></h3>
+<p class="cd">Configure or disable CIM.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>The CIM service (sfcbd-watchdog) exposes hardware health over WBEM. If nothing in the environment uses it, stop it and set its startup policy to off to shrink the attack surface.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>False</td></tr><tr><th>Default value</th><td>Enabled</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Services&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Monitoring and third-party tools that read hardware status over CIM/WBEM may stop working.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;sfcbd-watchdog&#x27; -and $_.Running -eq &#x27;True&#x27;}
+# Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;sfcbd-watchdog&#x27; -and $_.Policy -eq &#x27;On&#x27;}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;sfcbd-watchdog&#x27;} | Set-VMHostService -Policy Off
+# Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;sfcbd-watchdog&#x27;} | Stop-VMHostService</code></pre>
+<div class="note"><strong>Auditor note.</strong> Check both states in the assessment output: Running and Policy. A stopped service with Policy On will start again at reboot.</div>
+</article>
+<article class="ctl" id="esxi-7.disable-mob">
+<h3><span class="cn">10</span> <code>esxi-7.disable-mob</code></h3>
+<p class="cd">Disable Managed Object Browser (MOB).</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>The Managed Object Browser is a web debugging view of the host object model, and it can change configuration as well as read it. It is off by default and is meant for SDK debugging only; audit that nobody has switched it on.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Config.HostAgent.plugins.solo.enableMob</code></td></tr><tr><th>Desired value</th><td>False</td></tr><tr><th>Default value</th><td>False</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Config.HostAgent.plugins.solo.enableMob</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Config.HostAgent.plugins.solo.enableMob | Set-AdvancedSetting -Value False</code></pre>
+</article>
+<article class="ctl" id="esxi-7.disable-slp">
+<h3><span class="cn">11</span> <code>esxi-7.disable-slp</code></h3>
+<p class="cd">Configure or disable SLP.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Service Location Protocol (slpd) advertises host services on the network. Stop it and disable it if unused.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>False</td></tr><tr><th>Default value</th><td>Enabled</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Services&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Monitoring and third-party tools that discover hosts over SLP/WBEM may be affected.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;slpd&#x27; -and $_.Running -eq &#x27;True&#x27;}
+# Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;slpd&#x27; -and $_.Policy -eq &#x27;On&#x27;}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;slpd&#x27;} | Set-VMHostService -Policy Off
+# Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;slpd&#x27;} | Stop-VMHostService</code></pre>
+<div class="note"><strong>Auditor note.</strong> SLP on ESXi has a history of serious remotely exploitable flaws (for example CVE-2021-21974, abused by ransomware in 2023). Treat a running slpd as a significant finding.</div>
+</article>
+<article class="ctl" id="esxi-7.disable-snmp">
+<h3><span class="cn">12</span> <code>esxi-7.disable-snmp</code></h3>
+<p class="cd">Configure or disable SNMP.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>If SNMP is not used for monitoring, the snmpd service should be stopped and disabled. Where it is used, the configuration is site-specific.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Enabled</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Services&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Monitoring and third-party systems relying on SNMP will lose data.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;snmpd&#x27; -and $_.Running -eq &#x27;True&#x27;}
+# Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;snmpd&#x27; -and $_.Policy -eq &#x27;On&#x27;}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;snmpd&#x27;} | Set-VMHostService -Policy Off
+# Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;snmpd&#x27;} | Stop-VMHostService</code></pre>
+<div class="note"><strong>Auditor note.</strong> Where SNMP is required, also check that SNMPv3 with authentication and privacy is used rather than v1/v2c community strings (an auditor addition; the source only covers enable/disable).</div>
+</article>
+<article class="ctl" id="esxi-7.disable-ssh">
+<h3><span class="cn">13</span> <code>esxi-7.disable-ssh</code></h3>
+<p class="cd">Disable SSH.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>ESXi is a purpose-built hypervisor managed through the Host Client, vSphere Client and APIs, not a general multi-user UNIX system. SSH exists for troubleshooting and support, ships stopped and disabled, and enabling it adds risk. Audit that it stays that way.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>SSH service stopped, disabled</td></tr><tr><th>Default value</th><td>SSH service stopped, disabled</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Services&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;TSM-SSH&#x27; -and $_.Running -eq &#x27;True&#x27;}
+# Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;TSM-SSH&#x27; -and $_.Policy -eq &#x27;On&#x27;}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;TSM-SSH&#x27;} | Set-VMHostService -Policy Off
+# Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;TSM-SSH&#x27;} | Stop-VMHostService</code></pre>
+<div class="note"><strong>Auditor note.</strong> The guide treats keeping SSH disabled as a top priority. Only one control (Secure Boot verification) may need SSH briefly; it should be disabled again afterwards.</div>
+</article>
+<article class="ctl" id="esxi-7.firewall-restrict-access">
+<h3><span class="cn">14</span> <code>esxi-7.firewall-restrict-access</code></h3>
+<p class="cd">Configure the ESXi firewall for additional defense-in-depth.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>By default the ESXi firewall accepts connections to enabled services from any IP address. Restrict each enabled service to authorised management networks as a defense-in-depth layer behind network firewalls. Add the rule that keeps your management access open before you add any deny rule.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Connections allowed from any IP address</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Firewall&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> The ESXi firewall is basic; restrictive rules can break legitimate connectivity.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost  | Get-VMHostFirewallException | Where {$_.Enabled -and (-not $_.ExtensionData.AllowedHosts.AllIP)}
+
+# Get-VMHost  | Get-VMHostFirewallException | Where {$_.Enabled -and ($_.ExtensionData.AllowedHosts.AllIP)}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code>Please see documentation for the following cmdlets. 
+
+    Get-VMHostFirewallException
+    Set-VMHostFirewallException
+    Get-VMHostFirewallDefaultPolicy
+    Set-VMHostFirewallDefaultPolicy</code></pre>
+<div class="note"><strong>Auditor note.</strong> The two assessment commands list enabled exceptions that are restricted and those still open to all IPs. Every &quot;AllIP = True&quot; row on an enabled service needs a justification.</div>
+</article>
+<article class="ctl" id="esxi-7.hardware-secure-boot">
+<h3><span class="cn">15</span> <code>esxi-7.hardware-secure-boot</code></h3>
+<p class="cd">Enable UEFI Secure Boot.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>UEFI Secure Boot verifies the boot chain so unsigned or tampered components cannot load. The source suggests running /usr/lib/vmware/secureboot/bin/secureBoot.py -s on a sample host to confirm it is on.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Enabled</td></tr><tr><th>Default value</th><td>Enabled</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>N/A</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Turning Secure Boot on after installation can leave a host unable to boot. Run secureBoot.py -c first to check whether it can be enabled safely.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<div class="note"><strong>Auditor note.</strong> This is the one control that may require SSH; disable SSH again after the check. No PowerCLI or Host Profile method is given.</div>
+</article>
+<article class="ctl" id="esxi-7.hardware-tpm">
+<h3><span class="cn">16</span> <code>esxi-7.hardware-tpm</code></h3>
+<p class="cd">Ensure that a TPM 2.0 is installed and enabled on the host.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>A TPM 2.0 lets ESXi use hardware-rooted features such as attestation, configuration encryption and protection against malware at boot. The guide recommends a TPM 2.0 in every server, enabled in firmware, and calls it an inexpensive part to include in all future hardware purchases.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>TPM 2.0 installed, enabled.</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>N/A</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> With the TPM in use, Quick Boot is disabled, so patching reboots take longer, but every boot goes through attestation.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Evidence: server BIOS/firmware TPM setting and the host&#x27;s attestation status in vCenter. A host with &quot;TPM installed but disabled&quot; fails.</div>
+</article>
+<article class="ctl" id="esxi-7.hardware-updates">
+<h3><span class="cn">17</span> <code>esxi-7.hardware-updates</code></h3>
+<p class="cd">Hardware firmware is up to date.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Server firmware (BIOS, BMC, NICs, HBAs, drives) can carry flaws that affect confidentiality, integrity or availability just like software. Apply current firmware to every component.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>N/A</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Compare hardware firmware versions to latest available versions on vendor support web sites</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Read release notes, test, and roll out in stages.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Evidence: firmware inventory compared with the vendor&#x27;s current releases on the date of the audit.</div>
+</article>
+<article class="ctl" id="esxi-7.iscsi-mutual-chap">
+<h3><span class="cn">18</span> <code>esxi-7.iscsi-mutual-chap</code></h3>
+<p class="cd">Enable bidirectional/mutual CHAP authentication for iSCSI traffic.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Mutual (bidirectional) CHAP makes the host and the iSCSI target authenticate each other, which blocks some impersonation and interception attacks on storage traffic.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Set iSCSI storage adapter authentication to &quot;Use bidirectional CHAP&quot; and supply credentials</code></td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>None</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;Storage&quot; -&gt; Select iSCSI adapter -&gt; Edit Authentication</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-VMHostHba | Where {$_.Type -eq &quot;Iscsi&quot;} | Select VMHost, Device, ChapType, @{N=&quot;CHAPName&quot;;E={$_.AuthenticationProperties.ChapName}}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-VMHostHba | Where {$_.Type -eq &quot;Iscsi&quot;} | Set-VMHostHba # Use desired parameters here</code></pre>
+<div class="note"><strong>Auditor note.</strong> Only applies where software or dependent iSCSI adapters are used. The assessment output should show a bidirectional CHAP type for each iSCSI HBA.</div>
+</article>
+<article class="ctl" id="esxi-7.lockdown-dcui-access">
+<h3><span class="cn">19</span> <code>esxi-7.lockdown-dcui-access</code></h3>
+<p class="cd">Set DCUI.Access to allow trusted users to override lockdown mode.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Normal lockdown mode forces management through vCenter. If a host loses contact with vCenter, administrators could be locked out. DCUI.Access lists highly trusted users who may still log in at the DCUI to recover. It has no effect in strict lockdown, where the DCUI is fully disabled.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>DCUI.Access</code></td></tr><tr><th>Desired value</th><td>Site-Specific (List of Authorized Users)</td></tr><tr><th>Default value</th><td>root</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Add</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting DCUI.Access</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">Site-Specific. See other entries here for examples.</p>
+<div class="note"><strong>Auditor note.</strong> The list should contain named, approved break-glass accounts; review membership like any privileged group.</div>
+</article>
+<article class="ctl" id="esxi-7.lockdown-exception-users">
+<h3><span class="cn">20</span> <code>esxi-7.lockdown-exception-users</code></h3>
+<p class="cd">Audit the users on the Exception Users List.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Accounts on the lockdown Exception Users list keep their privileges when the host is in lockdown mode. Every entry should be valid and necessary.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Null</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Security Profile&quot;</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># (Get-View -Id (Get-VMHost -Name * | Get-View).ConfigManager.HostAccessManager).QueryLockdownExceptions()</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># (Get-View -Id (Get-VMHost -Name * | Get-View).ConfigManager.HostAccessManager).UpdateLockdownExceptions(&#x27;username&#x27;)</code></pre>
+<div class="note"><strong>Auditor note.</strong> Typical legitimate entries are service accounts for backup or monitoring tools. Ask for the owner and justification of each.</div>
+</article>
+<article class="ctl" id="esxi-7.lockdown-mode">
+<h3><span class="cn">21</span> <code>esxi-7.lockdown-mode</code></h3>
+<p class="cd">Enable normal lockdown mode to restrict access to ESXi.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Normal lockdown mode blocks direct logins to the host so that all administration goes through vCenter, where roles, permissions and auditing apply. The guide recommends normal rather than strict mode, because in strict mode a host that loses vCenter cannot be managed at all and may need rebuilding. Two exceptions remain in normal mode: users in DCUI.Access (root by default) can still use the DCUI, and root logins over SSH with authorized keys are not blocked.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Enabled</td></tr><tr><th>Default value</th><td>Disabled</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Security Profile&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Some tasks, such as certain backups and troubleshooting, need direct host access. Disable lockdown temporarily on that host and re-enable it afterwards.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># (Get-VMHost -Name * | Get-View).Config.LockdownMode</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># (Get-View -Id (Get-VMHost -Name * | Get-View).ConfigManager.HostAccessManager).ChangeLockdownMode(&#x27;lockdownNormal&#x27;)</code></pre>
+<div class="note"><strong>Auditor note.</strong> Expected value of the assessment command: lockdownNormal. Also check for root authorized_keys on hosts, since key-based SSH bypasses lockdown.</div>
+</article>
+<article class="ctl" id="esxi-7.logs-level">
+<h3><span class="cn">22</span> <code>esxi-7.logs-level</code></h3>
+<p class="cd">Set the logging informational level.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Log verbosity must be high enough for diagnostics and forensics. &quot;info&quot; is the default and the desired value; audit that it was not lowered.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Config.HostAgent.log.level</code></td></tr><tr><th>Desired value</th><td>Info</td></tr><tr><th>Default value</th><td>Info</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Config.HostAgent.log.level</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Config.HostAgent.log.level | Set-AdvancedSetting -Value Info</code></pre>
+</article>
+<article class="ctl" id="esxi-7.logs-persistent">
+<h3><span class="cn">23</span> <code>esxi-7.logs-persistent</code></h3>
+<p class="cd">Configure persistent logging.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>If the host&#x27;s /scratch points to an in-memory location (/tmp/scratch), logs are kept for about a day and are lost at every reboot, which defeats auditing and investigations. Point Syslog.global.logDir at persistent storage.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Syslog.global.logDir</code></td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>[] /scratch/log</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Syslog.global.logDir</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">Site-Specific. See other entries here for examples.</p>
+<div class="note"><strong>Auditor note.</strong> A logDir under /tmp or on a ramdisk fails. The value is site-specific (a datastore path).</div>
+</article>
+<article class="ctl" id="esxi-7.logs-remote">
+<h3><span class="cn">24</span> <code>esxi-7.logs-remote</code></h3>
+<p class="cd">Configure remote logging.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Sending ESXi logs to a central log server keeps them safe from tampering on the host, allows correlation across many hosts (for example coordinated attacks) and gives a long-term audit record.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Syslog.global.logHost</code></td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Null</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Add</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Syslog.global.logHost</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">Site-Specific. See other entries here for examples.</p>
+<div class="note"><strong>Auditor note.</strong> Evidence: Syslog.global.logHost per host plus proof that the collector actually receives events (a sample search in the SIEM).</div>
+</article>
+<article class="ctl" id="esxi-7.network-bpdu">
+<h3><span class="cn">25</span> <code>esxi-7.network-bpdu</code></h3>
+<p class="cd">Block guest OS BPDU transmissions.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Physical switch ports facing ESXi often run PortFast with BPDU Guard. If a VM sends a BPDU, the switch can shut the uplink, and that can cascade across all of the host&#x27;s uplinks. Net.BlockGuestBPDU = 1 makes ESXi drop BPDUs sent by guests. Confirm first that no VM legitimately sends BPDUs; if such VMs exist and the filter is on, also reject forged transmits on their port group to guard against loops.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Net.BlockGuestBPDU</code></td></tr><tr><th>Desired value</th><td>1</td></tr><tr><th>Default value</th><td>0</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Net.BlockGuestBPDU</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Net.BlockGuestBPDU | Set-AdvancedSetting -Value 1</code></pre>
+</article>
+<article class="ctl" id="esxi-7.network-dvfilter">
+<h3><span class="cn">26</span> <code>esxi-7.network-dvfilter</code></h3>
+<p class="cd">Audit use of dvfilter network APIs.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Net.DVFilterBindIpAddress points the dvfilter network API at an IP address. Products such as NSX use this API; if you do not use one, the setting must be empty, because a compromised system at that address could gain access to other VMs&#x27; network traffic.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Net.DVFilterBindIpAddress</code></td></tr><tr><th>Desired value</th><td>Null</td></tr><tr><th>Default value</th><td>Null</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Clearing it where a product legitimately uses it will disrupt networking.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Net.DVFilterBindIpAddress</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Net.DVFilterBindIpAddress | Set-AdvancedSetting -Value Null</code></pre>
+<div class="note"><strong>Auditor note.</strong> The source&#x27;s remediation example sets the value to the word Null; in practice the requirement is an empty value.</div>
+</article>
+<article class="ctl" id="esxi-7.network-isolation-hardware-management">
+<h3><span class="cn">27</span> <code>esxi-7.network-isolation-hardware-management</code></h3>
+<p class="cd">Ensure hardware management controller interfaces are isolated on their own network segment and protected with perimeter access controls.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Out-of-band hardware management controllers (iDRAC, iLO, XCC, CIMC and similar) belong on a dedicated management segment with no workloads, reachable only by authorised vSphere administrators from authorised workstations through perimeter controls.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>N/A</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>N/A</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Every access restriction costs some convenience, but it limits an attacker&#x27;s lateral movement.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Evidence: VLAN/IP plan and firewall rules for the BMC network; test from a non-admin segment that the BMC is unreachable.</div>
+</article>
+<article class="ctl" id="esxi-7.network-isolation-management">
+<h3><span class="cn">28</span> <code>esxi-7.network-isolation-management</code></h3>
+<p class="cd">Ensure ESXi management interfaces are isolated on their own network segment.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>VMkernel interfaces used for ESXi management belong on a segment dedicated to virtualization management, free of workloads and unrelated systems, and reachable only by authorised administrators from authorised workstations.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>N/A</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>N/A</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Every access restriction costs some convenience, but it limits an attacker&#x27;s lateral movement.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+</article>
+<article class="ctl" id="esxi-7.network-isolation-vmotion">
+<h3><span class="cn">29</span> <code>esxi-7.network-isolation-vmotion</code></h3>
+<p class="cd">Ensure vMotion interfaces are isolated on their own network segment and protected with perimeter access controls.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>vMotion VMkernel interfaces belong on their own segment, with access limited to the other hosts in the cluster. vMotion carries live VM memory.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>N/A</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>N/A</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Every access restriction costs some convenience, but it limits an attacker&#x27;s lateral movement.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Pair with vm-7.vmotion-encrypted: isolation and encryption are complementary.</div>
+</article>
+<article class="ctl" id="esxi-7.network-isolation-vsan">
+<h3><span class="cn">30</span> <code>esxi-7.network-isolation-vsan</code></h3>
+<p class="cd">Ensure vSAN interfaces are isolated on their own network segment and protected with perimeter access controls.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>vSAN VMkernel interfaces belong on their own segment, with access limited to the other hosts in the cluster.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>N/A</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>N/A</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Every access restriction costs some convenience, but it limits an attacker&#x27;s lateral movement.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+</article>
+<article class="ctl" id="esxi-7.network-out-of-band-management">
+<h3><span class="cn">31</span> <code>esxi-7.network-out-of-band-management</code></h3>
+<p class="cd">Audit use of server hardware out-of-band management network interfaces.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Some server management controllers can present a virtual network interface to ESXi (for example a USB NIC from the BMC). That creates a path around network firewalls and IDS/IPS and can expose system consoles. Turn it off unless there is a clear, maintained need.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Disabled</td></tr><tr><th>Default value</th><td>Enabled</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Hardware-Specific</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Hardware-specific setting in the BMC/BIOS; no PowerCLI method is given. Look for unexpected vusb or BMC NICs in the host&#x27;s network adapters.</div>
+</article>
+<article class="ctl" id="esxi-7.network-reject-forged-transmit-standardswitch">
+<h3><span class="cn">32</span> <code>esxi-7.network-reject-forged-transmit-standardswitch</code></h3>
+<p class="cd">Ensure that the “Forged Transmits” policy is set to reject on both the vSphere Standard Switch and on its port groups.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>With Forged Transmits set to Accept, ESXi does not compare a frame&#x27;s source MAC with the VM adapter&#x27;s effective MAC, so a guest can impersonate other devices. With Reject, frames whose source MAC does not match are dropped. Set it on each vSphere Standard Switch and make sure port groups inherit it.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Reject</td></tr><tr><th>Default value</th><td>Accept</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; ESXi Host -&gt; Configure -&gt; Virtual Switches -&gt; Edit -&gt; Security</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Some workloads legitimately need this behaviour and will break with Reject.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VirtualSwitch | Get-SecurityPolicy
+# Get-VirtualPortGroup | Get-SecurityPolicy</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VirtualSwitch | Get-SecurityPolicy | Set-SecurityPolicy -ForgedTransmits $false 
+# Get-VirtualPortGroup | Get-SecurityPolicy | Set-SecurityPolicy -ForgedTransmitsInherited $true</code></pre>
+<div class="note"><strong>Auditor note.</strong> The remediation example sets the switch to reject and sets port groups to inherit; an override at port-group level defeats the switch setting, so check both.</div>
+</article>
+<article class="ctl" id="esxi-7.network-reject-mac-changes-standardswitch">
+<h3><span class="cn">33</span> <code>esxi-7.network-reject-mac-changes-standardswitch</code></h3>
+<p class="cd">Ensure that the “MAC Address Changes” policy is set to reject on both the vSphere Standard Switch and on its port groups.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>With MAC Address Changes set to Reject, a guest cannot change its effective MAC address and start receiving traffic meant for another adapter. Set it on each standard switch and its port groups; port-group settings can override the switch.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Reject</td></tr><tr><th>Default value</th><td>Accept</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; ESXi Host -&gt; Configure -&gt; Virtual Switches -&gt; Edit -&gt; Security</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Applications that need to change or share MACs break: the source names Microsoft clustering (NLB-style shared MACs), layer-2 bridges and software licensed to a specific MAC. Make exceptions only on the port groups those systems use.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VirtualSwitch | Get-SecurityPolicy
+# Get-VirtualPortGroup | Get-SecurityPolicy</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VirtualSwitch | Get-SecurityPolicy | Set-SecurityPolicy -MacChanges $false
+# Get-VirtualPortGroup | Get-SecurityPolicy | Set-SecurityPolicy -MacChangesInherited $true</code></pre>
+</article>
+<article class="ctl" id="esxi-7.network-reject-promiscuous-mode-standardswitch">
+<h3><span class="cn">34</span> <code>esxi-7.network-reject-promiscuous-mode-standardswitch</code></h3>
+<p class="cd">Ensure that the “Promiscuous Mode” policy is set to reject on both the vSphere Standard Switch and on its port groups.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Promiscuous mode lets a VM read all traffic on its switch or port group. It is rejected by default and should stay that way, except on port groups serving security or monitoring tools that genuinely need to see all traffic.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Reject</td></tr><tr><th>Default value</th><td>Reject</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; ESXi Host -&gt; Configure -&gt; Virtual Switches -&gt; Edit -&gt; Security</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Some workloads legitimately need this behaviour.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VirtualSwitch | Get-SecurityPolicy
+# Get-VirtualPortGroup | Get-SecurityPolicy</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VirtualSwitch | Get-SecurityPolicy | Set-SecurityPolicy -AllowPromiscuous $false
+# Get-VirtualPortGroup | Get-SecurityPolicy | Set-SecurityPolicy -AllowPromiscuousInherited $true</code></pre>
+<div class="note"><strong>Auditor note.</strong> Source inconsistency: this standard-switch control reuses the distributed-switch text (it talks about dvPortgroups). For a vSphere Standard Switch the setting exists at both switch and port-group level, as the assessment commands show.</div>
+</article>
+<article class="ctl" id="esxi-7.shell-disable">
+<h3><span class="cn">35</span> <code>esxi-7.shell-disable</code></h3>
+<p class="cd">Disable ESXi Shell.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>The ESXi Shell, like SSH, is a troubleshooting interface that ships stopped and disabled. Enabling it adds risk; audit that it stays off.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>ESXi Shell service stopped, disabled</td></tr><tr><th>Default value</th><td>ESXi Shell service stopped, disabled</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Services&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;TSM&#x27; -and $_.Running -eq &#x27;True&#x27;}
+# Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;TSM&#x27; -and $_.Policy -eq &#x27;On&#x27;}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;TSM&#x27;} | Set-VMHostService -Policy Off
+# Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;TSM&#x27;} | Stop-VMHostService</code></pre>
+</article>
+<article class="ctl" id="esxi-7.shell-interactive-timeout">
+<h3><span class="cn">36</span> <code>esxi-7.shell-interactive-timeout</code></h3>
+<p class="cd">Set a timeout to automatically terminate idle ESXi Shell and SSH sessions.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Logs out idle ESXi Shell and SSH sessions after this many seconds so a forgotten session cannot be picked up by someone else. The default of 0 means sessions never time out; the guide sets 600.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>UserVars.ESXiShellInteractiveTimeOut</code></td></tr><tr><th>Desired value</th><td>600</td></tr><tr><th>Default value</th><td>0</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.ESXiShellInteractiveTimeOut</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.ESXiShellInteractiveTimeOut | Set-AdvancedSetting -Value 600</code></pre>
+</article>
+<article class="ctl" id="esxi-7.shell-timeout">
+<h3><span class="cn">37</span> <code>esxi-7.shell-timeout</code></h3>
+<p class="cd">Set a timeout to limit how long the ESXi Shell and SSH services are allowed to run.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Sets how long the ESXi Shell and SSH services stay available after being started. Once the window ends, the services stop, so they cannot be left running by mistake. The default of 0 means no limit; the guide sets 600 seconds.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>UserVars.ESXiShellTimeOut</code></td></tr><tr><th>Desired value</th><td>600</td></tr><tr><th>Default value</th><td>0</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.ESXiShellTimeOut</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.ESXiShellTimeOut | Set-AdvancedSetting -Value 600</code></pre>
+<div class="note"><strong>Auditor note.</strong> Do not confuse this with the interactive (idle) timeout: this one limits how long the service is available after being enabled.</div>
+</article>
+<article class="ctl" id="esxi-7.shell-warning">
+<h3><span class="cn">38</span> <code>esxi-7.shell-warning</code></h3>
+<p class="cd">Warning for support and troubleshooting interfaces is suppressed.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>ESXi warns in the client when SSH or the Shell is enabled. UserVars.SuppressShellWarning = 1 hides that warning and the risk with it; it should stay 0.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>UserVars.SuppressShellWarning</code></td></tr><tr><th>Desired value</th><td>0</td></tr><tr><th>Default value</th><td>0</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.SuppressShellWarning</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.SuppressShellWarning | Set-AdvancedSetting -Value 0</code></pre>
+</article>
+<article class="ctl" id="esxi-7.supported">
+<h3><span class="cn">39</span> <code>esxi-7.supported</code></h3>
+<p class="cd">ESXi is a version with active maintenance by VMware.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Run an ESXi release that has not reached End of General Support. This closes a compliance loophole: an end-of-life product can look &quot;fully patched&quot; simply because no more patches are released.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>N/A</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Compare ESXi build numbers to latest available version on my.vmware.com</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Select-Object Name,Version,Build</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Status today: VMware vSphere 7.0 (ESXi and vCenter) reached End of General Support on 2 October 2025. Any ESXi 7.x host therefore fails this control as of this article, regardless of patch level, unless the organisation holds a documented extended-support arrangement.</div>
+</article>
+<article class="ctl" id="esxi-7.timekeeping">
+<h3><span class="cn">40</span> <code>esxi-7.timekeeping</code></h3>
+<p class="cd">Configure NTP or PTP.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Cryptography, log correlation, cluster operations and forensics all depend on accurate time. Configure NTP (or PTP). For NTP, the guide recommends at least four sources and warns that two sources is worse than one: with two, a disagreement cannot be resolved.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Null</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Time Configuration&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Select Name, @{N=&quot;NTPSetting&quot;;E={$_ | Get-VMHostNtpServer}}
+# Get-VMHostService -VMHost * | Where-Object {$_.Key -eq &#x27;ntpd&#x27;}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># $ntpServers = &quot;0.pool.ntp.org&quot;, &quot;1.pool.ntp.org&quot;, &quot;2.pool.ntp.org&quot;, &quot;3.pool.ntp.org&quot;
+# Get-VMHost | Add-VmHostNtpServer $NTPServers
+# Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;ntpd&#x27;} | Set-VMHostService -Policy On
+# Get-VMHostService -VMHost * | where {$_.Key -eq &#x27;ntpd&#x27;} | Start-VMHostService</code></pre>
+<div class="note"><strong>Auditor note.</strong> The example NTP servers in the source (pool.ntp.org) are illustrations only. Check that ntpd is running with policy On and that sources are internal/authorised.</div>
+</article>
+<article class="ctl" id="esxi-7.tls-protocols">
+<h3><span class="cn">41</span> <code>esxi-7.tls-protocols</code></h3>
+<p class="cd">Ensure that deprecated SSL/TLS protocols are disabled.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>ESXi 7 ships with only TLS 1.2 enabled. UserVars.ESXiVPsDisabledProtocols lists the protocols turned off (sslv3, tlsv1, tlsv1.1); audit that none of them was re-enabled.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>UserVars.ESXiVPsDisabledProtocols</code></td></tr><tr><th>Desired value</th><td>sslv3,tlsv1,tlsv1.1</td></tr><tr><th>Default value</th><td>sslv3,tlsv1,tlsv1.1</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.ESXiVPsDisabledProtocols</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting UserVars.ESXiVPsDisabledProtocols | Set-AdvancedSetting -Value sslv3,tlsv1,tlsv1.1</code></pre>
+</article>
+<article class="ctl" id="esxi-7.transparent-page-sharing">
+<h3><span class="cn">42</span> <code>esxi-7.transparent-page-sharing</code></h3>
+<p class="cd">Restrict transparent page sharing to VMs configured with sched.mem.pshare.salt.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Transparent Page Sharing saves memory by merging identical pages between VMs, but under tightly controlled conditions it has been shown to leak data between neighbouring VMs. Mem.ShareForceSalting = 2 (the default) means only VMs given the same sched.mem.pshare.salt value can share pages with each other. Large memory pages on modern CPUs make TPS largely inactive anyway.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Mem.ShareForceSalting</code></td></tr><tr><th>Desired value</th><td>2</td></tr><tr><th>Default value</th><td>2</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Mem.ShareForceSalting</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting Mem.ShareForceSalting | Set-AdvancedSetting -Value 2</code></pre>
+<div class="note"><strong>Auditor note.</strong> Read together with vm-7.transparentpagesharing-inter-vm-enabled.</div>
+</article>
+<article class="ctl" id="esxi-7.updates">
+<h3><span class="cn">43</span> <code>esxi-7.updates</code></h3>
+<p class="cd">ESXi is up to date.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Keep ESXi patched; attackers exploit known vulnerabilities to gain access or escalate privileges. When updating, patch vCenter Server first, then ESXi.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>N/A</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>Compare ESXi build numbers to latest available version on my.vmware.com</td></tr><tr><th>Host Profile</th><td>NO</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Read release notes, test, and roll out in stages.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Select-Object Name,Version,Build</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Evidence: build numbers per host (Get-VMHost | Select Name,Version,Build) compared with the latest build available on the audit date.</div>
+</article>
+<article class="ctl" id="esxi-7.vib-acceptance-level-supported">
+<h3><span class="cn">44</span> <code>esxi-7.vib-acceptance-level-supported</code></h3>
+<p class="cd">Verify Image Profile and VIB Acceptance Levels.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>The host acceptance level controls which VIBs (software packages) may be installed: VMwareCertified, VMwareAccepted, PartnerSupported, CommunitySupported. CommunitySupported packages are unsigned and untested by VMware or a partner, and the guide calls them dangerous. The desired state is PartnerSupported or higher.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>PartnerSupported or Higher</td></tr><tr><th>Default value</th><td>PartnerSupported</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Security Profile&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Some third-party tools need a particular acceptance level.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># List the Software AcceptanceLevel for each host
+Foreach ($VMHost in Get-VMHost ) { $ESXCli = Get-EsxCli -VMHost $VMHost $VMHost | Select Name, @{N=&quot;AcceptanceLevel&quot;;E={$ESXCli.software.acceptance.get()}}}
+# List only the vibs which are not at &quot;VMwareCertified&quot; or &quot;VMwareAccepted&quot; or &quot;PartnerSupported&quot; acceptance level
+Foreach ($VMHost in Get-VMHost ) { $ESXCli = Get-EsxCli -VMHost $VMHost $ESXCli.software.vib.list() | Where { ($_.AcceptanceLevel -ne &quot;VMwareCertified&quot;) -and ($_.AcceptanceLevel -ne &quot;VMwareAccepted&quot;) -and ($_.AcceptanceLevel -ne &quot;PartnerSupported&quot;) }}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># $ESXCli = Get-EsxCli -VMHost $VMHost
+# $ESXCli.software.acceptance.Set(&quot;VMwareCertified&quot;)}</code></pre>
+<div class="note"><strong>Auditor note.</strong> Source inconsistency: the default (PartnerSupported) already meets the desired value &quot;PartnerSupported or Higher&quot;, yet the sheet says &quot;not default / Modify&quot;, and the remediation example sets VMwareCertified. For audit purposes: fail any host at CommunitySupported and any installed CommunitySupported VIB. The second assessment script lists such VIBs.</div>
+</article>
+<article class="ctl" id="esxi-7.vib-trusted-binaries">
+<h3><span class="cn">45</span> <code>esxi-7.vib-trusted-binaries</code></h3>
+<p class="cd">Only run binaries delivered via VIB.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>VMkernel.Boot.execInstalledOnly = True lets ESXi run only binaries that came from a properly installed VIB. That makes it much harder for an intruder to run their own tools (a common ransomware technique on ESXi) and more likely they are detected.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>VMkernel.Boot.execInstalledOnly</code></td></tr><tr><th>Desired value</th><td>True</td></tr><tr><th>Default value</th><td>False</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>Host -&gt; &quot;Configure&quot; tab -&gt; &quot;System&quot; group -&gt; &quot;Advanced System Settings&quot;</td></tr><tr><th>Host Profile</th><td>YES</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Third-party tools installed outside VIBs may stop working.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting VMkernel.Boot.execInstalledOnly</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VMHost | Get-AdvancedSetting VMkernel.Boot.execInstalledOnly | Set-AdvancedSetting -Value True</code></pre>
+<div class="note"><strong>Auditor note.</strong> This is a boot option; it takes effect after a reboot. Check both the configured value and that the host has rebooted since.</div>
+</article><h2 id="vcenter">6. vCenter Server Controls <span class="badge">21</span></h2>
+<p>The vCenter appliance (through its management interface, the VAMI), vCenter Single Sign-On, and features delivered through vCenter such as the vSphere Distributed Switch.</p>
+<article class="ctl" id="vcenter-7.administration-sso-lockout-policy-max-attempts">
+<h3><span class="cn">01</span> <code>vcenter-7.administration-sso-lockout-policy-max-attempts</code></h3>
+<p class="cd">Configure vSphere SSO lockout policy max attempts to match ESXi.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Number of failed logins before a vCenter Single Sign-On account is locked. The guide sets 3, down from the default of 5, to match ESXi. Regulations may require a different number; whatever is chosen should be the same on SSO and ESXi.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>3</td></tr><tr><th>Default value</th><td>5</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; Administration -&gt; Single Sign On -&gt; Configuration</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+</article>
+<article class="ctl" id="vcenter-7.administration-sso-lockout-policy-unlock-time">
+<h3><span class="cn">02</span> <code>vcenter-7.administration-sso-lockout-policy-unlock-time</code></h3>
+<p class="cd">Configure vSphere SSO lockout policy unlock time to match ESXi.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Time before a locked SSO account unlocks automatically: 900 seconds, up from the default of 300, matching esxi-7.account-auto-unlock-time.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>900</td></tr><tr><th>Default value</th><td>300</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; Administration -&gt; Single Sign On -&gt; Configuration</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+</article>
+<article class="ctl" id="vcenter-7.administration-sso-password-policy">
+<h3><span class="cn">03</span> <code>vcenter-7.administration-sso-password-policy</code></h3>
+<p class="cd">Ensure vSphere SSO domain password policies are correct for your site.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Set the SSO domain password policy (expiry, complexity, reuse) to your regulatory requirements. Expiry should be enabled with an acceptable period, and the policy should match ESXi&#x27;s.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Various</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; Administration -&gt; Single Sign On -&gt; Configuration</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Evidence: screenshot of Administration &gt; Single Sign On &gt; Configuration &gt; Local Accounts policy, compared with the written standard.</div>
+</article>
+<article class="ctl" id="vcenter-7.network-isolation-management">
+<h3><span class="cn">04</span> <code>vcenter-7.network-isolation-management</code></h3>
+<p class="cd">Ensure vCenter Server management interfaces are isolated on their own network segment or as part of an isolated ESXi management network.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>vCenter management interfaces belong on a segment dedicated to virtualization management, either their own or shared with ESXi management, free of workloads and reachable only by authorised administrators from authorised workstations. The source notes both designs exist: separate segments for better monitoring, or a shared segment to avoid firewall mistakes breaking vCenter-to-host communication. Either can be right if chosen deliberately.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>N/A</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Every access restriction costs some convenience, but it limits an attacker&#x27;s lateral movement.</p>
+</article>
+<article class="ctl" id="vcenter-7.network-reject-forged-transmit-dvportgroup">
+<h3><span class="cn">05</span> <code>vcenter-7.network-reject-forged-transmit-dvportgroup</code></h3>
+<p class="cd">Ensure that the “Forged Transmits” policy is set to reject.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Same protection as the standard-switch control, for vSphere Distributed Switches: with Reject, frames whose source MAC differs from the adapter&#x27;s effective MAC are dropped. Reject is already the default on distributed switches; audit for exceptions. The source supplies PowerCLI in the discussion text: Get-VDSwitch | Get-VDSecurityPolicy | Set-VDSecurityPolicy -ForgedTransmits $false, and the same for non-uplink port groups (Get-VDPortgroup | ?{$_.IsUplink -eq $false}).</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Reject</td></tr><tr><th>Default value</th><td>Reject</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; Networking -&gt; Select a Port Group -&gt; Configure -&gt; Policies</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Some workloads legitimately need this behaviour.</p>
+</article>
+<article class="ctl" id="vcenter-7.network-reject-mac-changes-dvportgroup">
+<h3><span class="cn">06</span> <code>vcenter-7.network-reject-mac-changes-dvportgroup</code></h3>
+<p class="cd">Ensure that the “MAC Address Changes” policy is set to reject.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Distributed-switch equivalent of the MAC Address Changes control. Reject is the default; audit for overrides. The source gives: Get-VDSwitch | Get-VDSecurityPolicy | Set-VDSecurityPolicy -MacChanges $false, and the same through Get-VDPortgroup.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Reject</td></tr><tr><th>Default value</th><td>Reject</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; Networking -&gt; Select a Port Group -&gt; Configure -&gt; Policies</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Applications that change or share MACs (clustering, layer-2 bridging, MAC-locked licences) need a port-group exception.</p>
+</article>
+<article class="ctl" id="vcenter-7.network-reject-promiscuous-mode-dvportgroup">
+<h3><span class="cn">07</span> <code>vcenter-7.network-reject-promiscuous-mode-dvportgroup</code></h3>
+<p class="cd">Ensure that the “Promiscuous Mode” policy is set to reject.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>On distributed switches, promiscuous mode can only be enabled per port group, and would let every VM on that port group read all of its traffic. Reject is the default; exceptions should exist only for security or monitoring appliances. The source gives: Get-VDSwitch | Get-VDSecurityPolicy | Set-VDSecurityPolicy -AllowPromiscuous $false, and the same through Get-VDPortgroup.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Reject</td></tr><tr><th>Default value</th><td>Reject</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; Networking -&gt; Select a Port Group -&gt; Configure -&gt; Policies</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Some workloads legitimately need this behaviour.</p>
+</article>
+<article class="ctl" id="vcenter-7.network-restrict-discovery-protocol">
+<h3><span class="cn">08</span> <code>vcenter-7.network-restrict-discovery-protocol</code></h3>
+<p class="cd">Ensure that participation in CDP or LLDP is intentional.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>A distributed switch can listen for, advertise, or both, CDP or LLDP. It helps with mapping and troubleshooting, but whatever it advertises also helps an attacker understand the environment. Make sure participation is deliberate.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Disabled</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; Networking -&gt; Select a Distributed Switch -&gt; Configure -&gt; Settings -&gt; Properties</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Default is disabled. If enabled, ask whether &quot;Listen&quot; alone would meet the need rather than &quot;Advertise&quot;/&quot;Both&quot;.</div>
+</article>
+<article class="ctl" id="vcenter-7.network-restrict-netflow-usage">
+<h3><span class="cn">09</span> <code>vcenter-7.network-restrict-netflow-usage</code></h3>
+<p class="cd">Ensure that NetFlow traffic is being sent to authorized collectors.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>A distributed switch can export NetFlow data about traffic it carries. Exports are unencrypted and reveal network layout and traffic patterns, so they should go only to authorised collectors. Default is no collector configured.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>NULL</td></tr><tr><th>Default value</th><td>NULL</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; Networking -&gt; Select a Distributed Switch -&gt; Configure -&gt; Settings -&gt; NetFlow</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+</article>
+<article class="ctl" id="vcenter-7.network-restrict-port-level-overrides">
+<h3><span class="cn">10</span> <code>vcenter-7.network-restrict-port-level-overrides</code></h3>
+<p class="cd">Ensure that VMs do not have port security settings that allows them to operate outside policy.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Port-level overrides let an individual VM port use different security settings from its port group. They are off by default; when enabled, use them only where authorised and monitor them, otherwise a VM with looser settings can quietly be used to get broader access.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>FALSE</td></tr><tr><th>Default value</th><td>FALSE</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; Networking -&gt; Select a Port Group -&gt; Configure -&gt; Properties</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+</article>
+<article class="ctl" id="vcenter-7.network-restrict-port-mirroring">
+<h3><span class="cn">11</span> <code>vcenter-7.network-restrict-port-mirroring</code></h3>
+<p class="cd">Ensure that port mirroring is being used legitimately.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Port mirroring copies traffic from one port to another for observation. Default is no sessions; every configured session should have a legitimate, approved purpose.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>NULL</td></tr><tr><th>Default value</th><td>NULL</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>vSphere Client -&gt; Networking -&gt; Select a Distributed Switch -&gt; Configure -&gt; Settings -&gt; Port Mirroring</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<div class="note"><strong>Auditor note.</strong> A mirroring session sending traffic to an unexpected VM is a classic data-interception setup; list every session, its source and destination.</div>
+</article>
+<article class="ctl" id="vcenter-7.supported">
+<h3><span class="cn">12</span> <code>vcenter-7.supported</code></h3>
+<p class="cd">vCenter Server is a version with active maintenance by VMware.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Run a vCenter Server release that has not reached End of General Support. This closes the same &quot;fully patched but end-of-life&quot; loophole as the ESXi control.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>N/A</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Update</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Status today: vCenter Server 7.0 reached End of General Support on 2 October 2025, so every vCenter 7 instance fails this control as of this article unless extended support is documented.</div>
+</article>
+<article class="ctl" id="vcenter-7.vami-access-dcli">
+<h3><span class="cn">13</span> <code>vcenter-7.vami-access-dcli</code></h3>
+<p class="cd">Limit access to vCenter Server by restricting DCLI.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>The Datacenter CLI (DCLI) is a command-line interface to the vCenter appliance APIs. If unused, disable it in the VAMI to reduce attack surface.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Enabled</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Access</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> DCLI access is lost.</p>
+</article>
+<article class="ctl" id="vcenter-7.vami-access-ssh">
+<h3><span class="cn">14</span> <code>vcenter-7.vami-access-ssh</code></h3>
+<p class="cd">Limit access to vCenter Server by restricting SSH.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>vCenter is an appliance managed through the VAMI, vSphere Client and APIs; SSH is for troubleshooting and should be enabled only when needed. Exception: vCenter High Availability relies on SSH between its nodes and needs it enabled.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Site-Specific</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Access</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None unless vCenter HA is in use.</p>
+</article>
+<article class="ctl" id="vcenter-7.vami-administration-password-expiration">
+<h3><span class="cn">15</span> <code>vcenter-7.vami-administration-password-expiration</code></h3>
+<p class="cd">Ensure password expiration for the root user is correct for your site.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Enable expiry for the appliance root password with a period that fits your requirements (the default is no expiry).</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Yes, Site-Specific</td></tr><tr><th>Default value</th><td>No</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Administration</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> If the root password expires before it is changed, a recovery procedure is required.</p>
+<div class="note"><strong>Auditor note.</strong> Pair with a process (calendar reminder or PAM vault rotation) so expiry does not cause an outage.</div>
+</article>
+<article class="ctl" id="vcenter-7.vami-backup">
+<h3><span class="cn">16</span> <code>vcenter-7.vami-backup</code></h3>
+<p class="cd">Configure File-Based Backup and Recovery.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Configure vCenter file-based backup so the appliance and its configuration can be restored with the installer. It is a key part of protecting the environment.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>NULL</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Backup</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Evidence: schedule, target location (off the vCenter itself), encryption password custody, and a dated successful backup; ideally a restore test.</div>
+</article>
+<article class="ctl" id="vcenter-7.vami-firewall">
+<h3><span class="cn">17</span> <code>vcenter-7.vami-firewall</code></h3>
+<p class="cd">Configure the vCenter Server firewall for additional defense-in-depth.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>The appliance has its own firewall that can add a layer behind network firewalls. Add accept rules for administrator workstations before adding any deny rule.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>NULL</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Firewall</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> The firewall is basic and can break connectivity if rules are wrong.</p>
+</article>
+<article class="ctl" id="vcenter-7.vami-networking-settings">
+<h3><span class="cn">18</span> <code>vcenter-7.vami-networking-settings</code></h3>
+<p class="cd">Remove unnecessary NICs.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Every extra NIC on vCenter is a potential bridge between networks or a way around network access controls. vCenter ships with one NIC; any additional NIC must be necessary.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>One NIC</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Networking</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+</article>
+<article class="ctl" id="vcenter-7.vami-syslog">
+<h3><span class="cn">19</span> <code>vcenter-7.vami-syslog</code></h3>
+<p class="cd">Configure remote logging.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg">Audit</span></div>
+<p>Forward vCenter appliance logs to a central log server for tamper resistance, correlation across systems and long-term records.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>NULL</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Syslog</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+</article>
+<article class="ctl" id="vcenter-7.vami-time">
+<h3><span class="cn">20</span> <code>vcenter-7.vami-time</code></h3>
+<p class="cd">Configure vCenter Server timekeeping.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Time sources were set during installation; audit that they are correct. The same NTP guidance applies as for ESXi: at least four sources, and never exactly two.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Site-Specific</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Time</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+</article>
+<article class="ctl" id="vcenter-7.vami-updates">
+<h3><span class="cn">21</span> <code>vcenter-7.vami-updates</code></h3>
+<p class="cd">vCenter Server is up to date.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Keep vCenter patched. Update vCenter Server before ESXi.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>N/A</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VAMI -&gt; Update</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Read release notes, test, and roll out in stages.</p>
+</article><h2 id="vm">7. Virtual Machine Controls <span class="badge">15</span></h2>
+<p>Settings applied to a VM from the outside, mostly advanced (VMX) parameters. Many already match the desired state by default; for those the action is &quot;Audit or Remove&quot;.</p>
+<article class="ctl" id="vm-7.disable-console-copy">
+<h3><span class="cn">01</span> <code>vm-7.disable-console-copy</code></h3>
+<p class="cd">Explicitly disable copy/paste operations.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Copy from the VM console is already disabled by default. Setting isolation.tools.copy.disable = TRUE explicitly lets audit tools confirm the state. A VM passes if the parameter is absent or set to TRUE.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>isolation.tools.copy.disable</code></td></tr><tr><th>Desired value</th><td>TRUE</td></tr><tr><th>Default value</th><td>TRUE</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit or Remove</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting isolation.tools.copy.disable</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting isolation.tools.copy.disable | Set-AdvancedSetting -Value TRUE</code></pre>
+<div class="note"><strong>Auditor note.</strong> Fail only if the value is FALSE. &quot;Audit or Remove&quot; means you may delete the parameter to rely on the default.</div>
+</article>
+<article class="ctl" id="vm-7.disable-console-paste">
+<h3><span class="cn">02</span> <code>vm-7.disable-console-paste</code></h3>
+<p class="cd">Explicitly disable copy/paste operations.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Same as the copy control, for pasting into the VM console. A VM passes if isolation.tools.paste.disable is absent or TRUE.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>isolation.tools.paste.disable</code></td></tr><tr><th>Desired value</th><td>TRUE</td></tr><tr><th>Default value</th><td>TRUE</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit or Remove</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting isolation.tools.paste.disable</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting isolation.tools.paste.disable | Set-AdvancedSetting -Value TRUE</code></pre>
+<div class="note"><strong>Auditor note.</strong> The source gives this control the same description text as the copy control; the parameter is the difference.</div>
+</article>
+<article class="ctl" id="vm-7.disable-disk-shrinking-shrink">
+<h3><span class="cn">03</span> <code>vm-7.disable-disk-shrinking-shrink</code></h3>
+<p class="cd">Disable virtual disk shrinking.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Repeated virtual disk shrinking can make a disk unavailable, and some shrink capability is available to non-administrators inside the guest. It is disabled by default; a VM passes if isolation.tools.diskShrink.disable is absent or TRUE.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>isolation.tools.diskShrink.disable</code></td></tr><tr><th>Desired value</th><td>TRUE</td></tr><tr><th>Default value</th><td>TRUE</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit or Remove</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting isolation.tools.diskShrink.disable</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting isolation.tools.diskShrink.disable | Set-AdvancedSetting -Value TRUE</code></pre>
+</article>
+<article class="ctl" id="vm-7.disable-disk-shrinking-wiper">
+<h3><span class="cn">04</span> <code>vm-7.disable-disk-shrinking-wiper</code></h3>
+<p class="cd">Disable virtual disk wiping.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Disables the guest-initiated disk wiper used before shrinking. Disabled by default; a VM passes if isolation.tools.diskWiper.disable is absent or TRUE.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>isolation.tools.diskWiper.disable</code></td></tr><tr><th>Desired value</th><td>TRUE</td></tr><tr><th>Default value</th><td>TRUE</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit or Remove</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting isolation.tools.diskWiper.disable</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting isolation.tools.diskWiper.disable | Set-AdvancedSetting -Value TRUE</code></pre>
+<div class="note"><strong>Auditor note.</strong> The source reuses the shrink control&#x27;s discussion text word for word here.</div>
+</article>
+<article class="ctl" id="vm-7.disable-non-essential-3d-features">
+<h3><span class="cn">05</span> <code>vm-7.disable-non-essential-3d-features</code></h3>
+<p class="cd">Disable 3D features if not needed.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Servers and desktops that do not run 3D applications should not have 3D graphics enabled. It is off by default; a VM passes if mks.enable3d is absent or FALSE.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>mks.enable3d</code></td></tr><tr><th>Desired value</th><td>FALSE</td></tr><tr><th>Default value</th><td>FALSE</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit or Remove</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; Video Card</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting mks.enable3d</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting mks.enable3d | Set-AdvancedSetting -Value FALSE</code></pre>
+</article>
+<article class="ctl" id="vm-7.limit-console-connections">
+<h3><span class="cn">06</span> <code>vm-7.limit-console-connections</code></h3>
+<p class="cd">Limit the number of console connections.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Several users can attach to the same VM console at once and watch what happens. RemoteDisplay.maxConnections = 1 (default 40) prevents that.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>RemoteDisplay.maxConnections</code></td></tr><tr><th>Desired value</th><td>1</td></tr><tr><th>Default value</th><td>40</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;VMware Remote Console Options&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> The console can be blocked when someone is already connected or a disconnected session lingers.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting RemoteDisplay.maxConnections</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting RemoteDisplay.maxConnections | Set-AdvancedSetting -Value 1</code></pre>
+</article>
+<article class="ctl" id="vm-7.limit-setinfo-size">
+<h3><span class="cn">07</span> <code>vm-7.limit-setinfo-size</code></h3>
+<p class="cd">Limit informational messages from the VM to the VMX file.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Guests can write name-value information into the VMX file. The file is capped at 1 MB (1048576 bytes) by default even when the parameter is absent; without a cap a guest could fill the datastore. Passes if absent or 1048576.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>tools.setInfo.sizeLimit</code></td></tr><tr><th>Desired value</th><td>1048576</td></tr><tr><th>Default value</th><td>1048576</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit or Remove</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting tools.setInfo.sizeLimit</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting tools.setInfo.sizeLimit | Set-AdvancedSetting -Value 1048576</code></pre>
+</article>
+<article class="ctl" id="vm-7.log-retention">
+<h3><span class="cn">08</span> <code>vm-7.log-retention</code></h3>
+<p class="cd">Limit the number of retained VM diagnostic logs.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Keep 10 old VM diagnostic log files (default 6), the value VMware documentation recommends to balance datastore space with troubleshooting history.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>log.keepOld</code></td></tr><tr><th>Desired value</th><td>10</td></tr><tr><th>Default value</th><td>6</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting log.keepOld</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting log.keepOld | Set-AdvancedSetting -Value 10</code></pre>
+</article>
+<article class="ctl" id="vm-7.log-rotation-size">
+<h3><span class="cn">09</span> <code>vm-7.log-rotation-size</code></h3>
+<p class="cd">Limit the size of VM diagnostic logs.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>VM logs are rotated only on power state changes or vMotion by default, with no size cap, so long-running VMs can build very large logs. Set log.rotateSize to 2048000.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>log.rotateSize</code></td></tr><tr><th>Desired value</th><td>2048000</td></tr><tr><th>Default value</th><td>0</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting log.rotateSize</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting log.rotateSize | Set-AdvancedSetting -Value 2048000</code></pre>
+<div class="note"><strong>Auditor note.</strong> Source inconsistency: the note says &quot;no lower than 2 MB (measured in KB)&quot;, but log.rotateSize is in bytes; 2048000 bytes is about 2 MB. Use 2048000 as written.</div>
+</article>
+<article class="ctl" id="vm-7.pci-passthrough">
+<h3><span class="cn">10</span> <code>vm-7.pci-passthrough</code></h3>
+<p class="cd">Limit PCI/PCIe passthrough functionality.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>DirectPath I/O passthrough gives a VM direct access to physical hardware. It defeats vMotion, DRS and HA for that VM and can give an attacker more privileged access to the host hardware and system bus. Allow it only for VMs that truly need it, with compensating controls in the guest.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>pciPassthru.*</code></td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>FALSE</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting -Name &quot;pciPassthru*.present&quot; | Select Entity, Name, Value</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<div class="note"><strong>Auditor note.</strong> The assessment lists every pciPassthru*.present entry; each should map to an approved request.</div>
+</article>
+<article class="ctl" id="vm-7.restrict-host-info">
+<h3><span class="cn">11</span> <code>vm-7.restrict-host-info</code></h3>
+<p class="cd">Do not send host information to guests.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>tools.guestlib.enableHostInfo would let the guest read detailed information about the physical host, which can help an attacker plan an attack on the host. Off by default; passes if absent or FALSE.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>tools.guestlib.enableHostInfo</code></td></tr><tr><th>Desired value</th><td>FALSE</td></tr><tr><th>Default value</th><td>FALSE</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit or Remove</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> With it off, host performance data is not visible from inside the guest, which can be useful when troubleshooting.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting tools.guestlib.enableHostInfo</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting tools.guestlib.enableHostInfo | Set-AdvancedSetting -Value FALSE</code></pre>
+</article>
+<article class="ctl" id="vm-7.transparentpagesharing-inter-vm-enabled">
+<h3><span class="cn">12</span> <code>vm-7.transparentpagesharing-inter-vm-enabled</code></h3>
+<p class="cd">Check for enablement of salted VMs that are sharing memory pages</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>A VM with no sched.mem.pshare.salt cannot share memory pages with other VMs, which is the most secure setting. A salt value groups VMs that are allowed to share pages with each other. Audit any VMs that have a salt and confirm the grouping is intended.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>sched.mem.pshare.salt</code></td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Null</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit or Remove</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting sched.mem.pshare.salt</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">Site-Specific. See other entries here for examples.</p>
+</article>
+<article class="ctl" id="vm-7.verify-network-filter">
+<h3><span class="cn">13</span> <code>vm-7.verify-network-filter</code></h3>
+<p class="cd">Control access to VMs through the dvfilter network APIs.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>VMX entries such as ethernet0.filter1.name = dv-filter1 attach a dvfilter data-path module to a VM network adapter. An attacker could misuse that API, so only VMs protected by a product that uses dvfilter should have such entries, and their filter names must be correct. Audit-only.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>ethernetX.filterX.name = filtername</code></td></tr><tr><th>Desired value</th><td>Null unless using dvfilter</td></tr><tr><th>Default value</th><td>Null</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot; If a VM is not supposed to be protected by a product using the dvfilter API, ensure that the following is not present in its VMX file: ethernet0.filter1.name = dv-filter1where “ethernet0” is the network adaptor interface of the virtual machine that is to be protected, “filter1” is the number of the filter that is being used, and “dv-filter1” is the name of the particular data path kernel module that is protecting the VM. If the VM is supposed to be protected, ensure that the name of the data path kernel is set correctly.</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Removing entries breaks the tools that rely on dvfilter.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting -Name  &quot;ethernet*.filter*.name*&quot; | Select Entity, Name, Value</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+</article>
+<article class="ctl" id="vm-7.vmotion-encrypted">
+<h3><span class="cn">14</span> <code>vm-7.vmotion-encrypted</code></h3>
+<p class="cd">Encrypt VMs during vMotion.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>By default vMotion encryption is &quot;Opportunistic&quot;: encrypted if both ends support it, otherwise sent in clear. &quot;Required&quot; stops the migration when encryption is not possible, so VM memory is never moved unencrypted.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Configuration Setting</code></td></tr><tr><th>Desired value</th><td>Required</td></tr><tr><th>Default value</th><td>Opportunistic</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Encryption&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">PowerCLI: N/A in the source.</p>
+<div class="note"><strong>Auditor note.</strong> Set per VM in VM Options &gt; Encryption; no PowerCLI command is given in the source.</div>
+</article>
+<article class="ctl" id="vm-7.vmrc-lock">
+<h3><span class="cn">15</span> <code>vm-7.vmrc-lock</code></h3>
+<p class="cd">Lock the VM guest session when the remote console is disconnected.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg">Audit</span></div>
+<p>Locks the guest OS session when the last remote console connection disconnects, so a session left logged in cannot be picked up by the next console user.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>tools.guest.desktop.autolock</code></td></tr><tr><th>Desired value</th><td>TRUE</td></tr><tr><th>Default value</th><td>FALSE</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Modify</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;VMware Remote Console Options&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting tools.guest.desktop.autolock</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting tools.guest.desktop.autolock | Set-AdvancedSetting -Value TRUE</code></pre>
+</article><h2 id="guest">8. In-Guest Controls <span class="badge">6</span></h2>
+<p>Controls that need coordination with the guest operating system: virtual hardware, guest Secure Boot and VMware Tools behaviour.</p>
+<article class="ctl" id="guest-7.remove-unnecessary-devices">
+<h3><span class="cn">01</span> <code>guest-7.remove-unnecessary-devices</code></h3>
+<p class="cd">Remove unnecessary virtual hardware devices from the VM.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Every connected virtual device is a possible attack path: through vulnerable drivers, by bringing software in, or by taking data out. Remove serial and parallel ports, USB controllers, sound cards and similar devices that are not needed, often left over from migrations off VMware Workstation or Fusion. Connect CD/DVD drives only during installation.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>Various</code></td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>Present</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">Site-Specific. See other entries here for examples.</p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">Site-Specific. See other entries here for examples.</p>
+<div class="note"><strong>Auditor note.</strong> The source gives no single parameter; review each VM&#x27;s hardware list. Floppy, serial, parallel, USB and connected CD/DVD are the usual findings.</div>
+</article>
+<article class="ctl" id="guest-7.secure-boot">
+<h3><span class="cn">02</span> <code>guest-7.secure-boot</code></h3>
+<p class="cd">Enable secure boot for guest OSes to prevent/detect malware.</p>
+<div class="flags"><span class="flg">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Guest UEFI Secure Boot checks the firmware, boot loader, drivers and kernel with public-key signatures and refuses to boot an untrusted chain. Nearly every modern supported guest OS supports it.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>TRUE</td></tr><tr><th>Default value</th><td>TRUE</td></tr><tr><th>Desired = default?</th><td>Yes</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Enabling it after the OS is installed can involve more than ticking the box; follow the guest OS vendor&#x27;s procedure.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><p class="na">Source points to: <a href="https://github.com/vmware/PowerCLI-Example-Scripts/blob/master/Scripts/SecureBoot.ps1">https://github.com/vmware/PowerCLI-Example-Scripts/blob/master/Scripts/SecureBoot.ps1</a></p>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">Source points to: <a href="https://github.com/vmware/PowerCLI-Example-Scripts/blob/master/Scripts/SecureBoot.ps1">https://github.com/vmware/PowerCLI-Example-Scripts/blob/master/Scripts/SecureBoot.ps1</a></p>
+<div class="note"><strong>Auditor note.</strong> The source points to VMware&#x27;s SecureBoot.ps1 example script (PowerCLI-Example-Scripts on GitHub) for both checking and setting.</div>
+</article>
+<article class="ctl" id="guest-7.tools-disable-appinfo">
+<h3><span class="cn">03</span> <code>guest-7.tools-disable-appinfo</code></h3>
+<p class="cd">Disable Appinfo information gathering.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>VMware Tools Appinfo reports running processes and their versions to vSphere. Monitoring tools such as vRealize Operations use it, and it can show patch status, but it also tells anyone with vSphere access which exploits might work inside the VM.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>appinfo disabled</code></td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>NULL</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>N/A</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Disabling it stops application discovery data. If monitoring depends on it, the guide notes the monitoring value often outweighs this risk.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># VMwareToolboxCmd.exe config get appinfo disabled</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># VMwareToolboxCmd.exe config set appinfo disabled true</code></pre>
+<div class="note"><strong>Auditor note.</strong> Checked inside the guest with VMwareToolboxCmd config get appinfo disabled; site-specific.</div>
+</article>
+<article class="ctl" id="guest-7.tools-prevent-recustomization">
+<h3><span class="cn">04</span> <code>guest-7.tools-prevent-recustomization</code></h3>
+<p class="cd">Deployed VMs that are not intended to be templates should be prevented from being recustomized.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg on">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Guest customization at deployment can run scripts and commands inside the VM. An adversary with vSphere access could clone a VM and re-customize it to get at its data. Once a VM is deployed (and is not a template), turn customization off with deployPkg enable-customization false; it can be switched back if needed.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>deployPkg enable-customization</code></td></tr><tr><th>Desired value</th><td>Site-Specific</td></tr><tr><th>Default value</th><td>NULL</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>N/A</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Clones of that VM can no longer be customized, so never set it on templates.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># VMwareToolboxCmd.exe config get deployPkg enable-customization</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># VMwareToolboxCmd.exe config set deployPkg enable-customization false</code></pre>
+</article>
+<article class="ctl" id="guest-7.tools-updates">
+<h3><span class="cn">05</span> <code>guest-7.tools-updates</code></h3>
+<p class="cd">Ensure that VMware Tools are updated.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>VMware Tools handles graceful shutdown, lifecycle management, paravirtual drivers and template customization, and like any software it must be kept current. Run a supported Tools version for each guest OS, whether it comes with the Linux distribution (open-vm-tools) or is installed on Windows.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>N/A</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VM -&gt; VMware Tools status</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> None stated in the source.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Select-Object -Property Name,@{Name=&#x27;ToolsVersion&#x27;;Expression={$_.Guest.ToolsVersion}}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><p class="na">Site-Specific. Multiple ways to update VMware Tools. Drivers for vmxnet3 and pvscsi are also available via Windows Update, please ensure you are importing them into tools such as WSUS.</p>
+<div class="note"><strong>Auditor note.</strong> The source notes vmxnet3 and pvscsi drivers are also available through Windows Update; make sure WSUS or your patch tool imports them.</div>
+</article>
+<article class="ctl" id="guest-7.virtual-hardware">
+<h3><span class="cn">06</span> <code>guest-7.virtual-hardware</code></h3>
+<p class="cd">Ensure that all virtual machine hardware is version 11 or newer.</p>
+<div class="flags"><span class="flg on">Hardening</span><span class="flg">Site-specific</span><span class="flg on">Audit</span></div>
+<p>Virtual hardware version 9 is the minimum for hypervisor-assisted guest mitigation of Spectre variant 2 (CVE-2017-5715). Version 11 or later is strongly recommended because it exposes PCID/INVPCID, which reduces the performance cost of Meltdown (CVE-2017-5754) mitigations.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td>N/A</td></tr><tr><th>Desired value</th><td>vmx-11 or newer</td></tr><tr><th>Default value</th><td>N/A</td></tr><tr><th>Desired = default?</th><td>No</td></tr><tr><th>Action needed</th><td>Audit</td></tr><tr><th>Where to set it</th><td>VM -&gt; VMware Hardware Compatibility status</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> Upgrading changes device versions inside the guest, which rarely causes problems. Test first; snapshots record the hardware version, so you can roll back.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># (Get-VM | Get-View) | Select-Object -Property Name,@{Name=&#x27;HW Version&#x27;;Expression={$_.Config.Version}}</code></pre>
+<p class="lbl">Remediation example (PowerCLI, as given in the source)</p><pre><code># Set-VM -VM $vm -HardwareVersion vmx-18</code></pre>
+<div class="note"><strong>Auditor note.</strong> Desired: vmx-11 or newer. The remediation example uses vmx-18 (the vSphere 7.0 U1 level). The guide warns not to upgrade the virtual hardware of VMware appliances such as vCenter except under VMware support guidance.</div>
+</article><h2 id="deprecated">9. Deprecated Controls <span class="badge">1</span></h2>
+<p>Guidance removed from the active set because it was superseded by defaults, got in the way of operations, or no longer reflects best practice. Kept for reference so older checklists can be reconciled.</p>
+<article class="ctl" id="vm-7.enable-vga-only-mode">
+<h3><span class="cn">01</span> <code>vm-7.enable-vga-only-mode</code></h3>
+<p class="cd">Disable all but VGA mode on specific virtual machines.</p>
+<p>svga.vgaOnly = TRUE limited a VM to basic VGA graphics. It is now deprecated: modern guest OSes use richer graphics modes while booting, so restricting them causes friction and hides diagnostics, for very little security return. Disabling 3D when it is not needed (vm-7.disable-non-essential-3d-features) still has merit.</p>
+<div class="tbl"><table class="kv"><tr><th>Parameter</th><td><code>svga.vgaOnly</code></td></tr><tr><th>Default value</th><td>FALSE</td></tr><tr><th>Action needed</th><td>Deprecated, Audit &amp; Remove</td></tr><tr><th>Where to set it</th><td>VM -&gt; &quot;Edit Settings&quot; -&gt; &quot;VM Options&quot; -&gt; &quot;Advanced&quot; -&gt; &quot;Edit Configuration&quot;</td></tr></table></div>
+<p class="impact"><strong>Operational impact of changing it:</strong> With TRUE, only a character-cell console is available, and mks.enable3d no longer has any effect.</p>
+<p class="lbl">Assess (PowerCLI, as given in the source)</p><pre><code># Get-VM | Get-AdvancedSetting svga.vgaOnly</code></pre>
+<div class="note"><strong>Auditor note.</strong> Action: &quot;Deprecated, Audit &amp; Remove&quot;. Find VMs still carrying svga.vgaOnly and remove the setting. Change it with the VM powered off, because changing it while running can cause configuration and snapshot inconsistencies.</div>
+</article>
+
+    <h2 id="checklist">10. One-page audit checklist</h2>
+    <p>All 88 controls in workbook order. Click an ID to jump to its full entry. The <a href="/articles/vsphere-7-security-configuration-guide-media/vsphere7-scg-audit-workpaper.csv" download>CSV work paper</a> carries the same rows plus PowerCLI, flags, my notes and empty Result, Evidence and Comments columns for fieldwork.</p>
+    <div class="tbl"><table class="ck"><tr><th>Guideline ID</th><th>Parameter</th><th>Desired</th><th>Default</th><th>Action</th></tr><tr class="grp"><td colspan="5">VMware ESXi</td></tr><tr><td><a href="#esxi-7.account-auto-unlock-time"><code>esxi-7.account-auto-unlock-time</code></a></td><td>Security.AccountUnlockTime</td><td>900</td><td>120</td><td>Modify</td></tr><tr><td><a href="#esxi-7.account-lockout"><code>esxi-7.account-lockout</code></a></td><td>Security.AccountLockFailures</td><td>3</td><td>10</td><td>Modify</td></tr><tr><td><a href="#esxi-7.account-password-history"><code>esxi-7.account-password-history</code></a></td><td>Security.PasswordHistory</td><td>5</td><td>0</td><td>Modify</td></tr><tr><td><a href="#esxi-7.account-password-policies"><code>esxi-7.account-password-policies</code></a></td><td>Security.PasswordQualityControl</td><td>Site-Specific</td><td>&quot;retry=3 min=disabled,disabled,disabled,7,7&quot;</td><td>Modify</td></tr><tr><td><a href="#esxi-7.ad-auth-proxy"><code>esxi-7.ad-auth-proxy</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Disabled</td><td>Audit</td></tr><tr><td><a href="#esxi-7.ad-enable"><code>esxi-7.ad-enable</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Local Authentication</td><td>Audit</td></tr><tr><td><a href="#esxi-7.cpu-hyperthread-warning"><code>esxi-7.cpu-hyperthread-warning</code></a></td><td>UserVars.SuppressHyperthreadWarning</td><td>Site-Specific</td><td>0</td><td>Audit</td></tr><tr><td><a href="#esxi-7.dcui-timeout"><code>esxi-7.dcui-timeout</code></a></td><td>UserVars.DcuiTimeOut</td><td>600</td><td>600</td><td>Audit</td></tr><tr><td><a href="#esxi-7.disable-cim"><code>esxi-7.disable-cim</code></a></td><td>&ndash;</td><td>False</td><td>Enabled</td><td>Modify</td></tr><tr><td><a href="#esxi-7.disable-mob"><code>esxi-7.disable-mob</code></a></td><td>Config.HostAgent.plugins.solo.enableMob</td><td>False</td><td>False</td><td>Audit</td></tr><tr><td><a href="#esxi-7.disable-slp"><code>esxi-7.disable-slp</code></a></td><td>&ndash;</td><td>False</td><td>Enabled</td><td>Modify</td></tr><tr><td><a href="#esxi-7.disable-snmp"><code>esxi-7.disable-snmp</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Enabled</td><td>Modify</td></tr><tr><td><a href="#esxi-7.disable-ssh"><code>esxi-7.disable-ssh</code></a></td><td>&ndash;</td><td>SSH service stopped, disabled</td><td>SSH service stopped, disabled</td><td>Audit</td></tr><tr><td><a href="#esxi-7.firewall-restrict-access"><code>esxi-7.firewall-restrict-access</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Connections allowed from any IP address</td><td>Modify</td></tr><tr><td><a href="#esxi-7.hardware-secure-boot"><code>esxi-7.hardware-secure-boot</code></a></td><td>&ndash;</td><td>Enabled</td><td>Enabled</td><td>Audit</td></tr><tr><td><a href="#esxi-7.hardware-tpm"><code>esxi-7.hardware-tpm</code></a></td><td>&ndash;</td><td>TPM 2.0 installed, enabled.</td><td>N/A</td><td>Modify</td></tr><tr><td><a href="#esxi-7.hardware-updates"><code>esxi-7.hardware-updates</code></a></td><td>&ndash;</td><td>N/A</td><td>N/A</td><td>Audit</td></tr><tr><td><a href="#esxi-7.iscsi-mutual-chap"><code>esxi-7.iscsi-mutual-chap</code></a></td><td>Set iSCSI storage adapter authentication to &quot;Use bidirectional CHAP&quot; and supply credentials</td><td>Site-Specific</td><td>None</td><td>Audit</td></tr><tr><td><a href="#esxi-7.lockdown-dcui-access"><code>esxi-7.lockdown-dcui-access</code></a></td><td>DCUI.Access</td><td>Site-Specific (List of Authorized Users)</td><td>root</td><td>Add</td></tr><tr><td><a href="#esxi-7.lockdown-exception-users"><code>esxi-7.lockdown-exception-users</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Null</td><td>Audit</td></tr><tr><td><a href="#esxi-7.lockdown-mode"><code>esxi-7.lockdown-mode</code></a></td><td>&ndash;</td><td>Enabled</td><td>Disabled</td><td>Modify</td></tr><tr><td><a href="#esxi-7.logs-level"><code>esxi-7.logs-level</code></a></td><td>Config.HostAgent.log.level</td><td>Info</td><td>Info</td><td>Audit</td></tr><tr><td><a href="#esxi-7.logs-persistent"><code>esxi-7.logs-persistent</code></a></td><td>Syslog.global.logDir</td><td>Site-Specific</td><td>[] /scratch/log</td><td>Modify</td></tr><tr><td><a href="#esxi-7.logs-remote"><code>esxi-7.logs-remote</code></a></td><td>Syslog.global.logHost</td><td>Site-Specific</td><td>Null</td><td>Add</td></tr><tr><td><a href="#esxi-7.network-bpdu"><code>esxi-7.network-bpdu</code></a></td><td>Net.BlockGuestBPDU</td><td>1</td><td>0</td><td>Modify</td></tr><tr><td><a href="#esxi-7.network-dvfilter"><code>esxi-7.network-dvfilter</code></a></td><td>Net.DVFilterBindIpAddress</td><td>Null</td><td>Null</td><td>Audit</td></tr><tr><td><a href="#esxi-7.network-isolation-hardware-management"><code>esxi-7.network-isolation-hardware-management</code></a></td><td>&ndash;</td><td>N/A</td><td>N/A</td><td>Audit</td></tr><tr><td><a href="#esxi-7.network-isolation-management"><code>esxi-7.network-isolation-management</code></a></td><td>&ndash;</td><td>N/A</td><td>N/A</td><td>Audit</td></tr><tr><td><a href="#esxi-7.network-isolation-vmotion"><code>esxi-7.network-isolation-vmotion</code></a></td><td>&ndash;</td><td>N/A</td><td>N/A</td><td>Audit</td></tr><tr><td><a href="#esxi-7.network-isolation-vsan"><code>esxi-7.network-isolation-vsan</code></a></td><td>&ndash;</td><td>N/A</td><td>N/A</td><td>Audit</td></tr><tr><td><a href="#esxi-7.network-out-of-band-management"><code>esxi-7.network-out-of-band-management</code></a></td><td>&ndash;</td><td>Disabled</td><td>Enabled</td><td>Modify</td></tr><tr><td><a href="#esxi-7.network-reject-forged-transmit-standardswitch"><code>esxi-7.network-reject-forged-transmit-standardswitch</code></a></td><td>&ndash;</td><td>Reject</td><td>Accept</td><td>Modify</td></tr><tr><td><a href="#esxi-7.network-reject-mac-changes-standardswitch"><code>esxi-7.network-reject-mac-changes-standardswitch</code></a></td><td>&ndash;</td><td>Reject</td><td>Accept</td><td>Modify</td></tr><tr><td><a href="#esxi-7.network-reject-promiscuous-mode-standardswitch"><code>esxi-7.network-reject-promiscuous-mode-standardswitch</code></a></td><td>&ndash;</td><td>Reject</td><td>Reject</td><td>Audit</td></tr><tr><td><a href="#esxi-7.shell-disable"><code>esxi-7.shell-disable</code></a></td><td>&ndash;</td><td>ESXi Shell service stopped, disabled</td><td>ESXi Shell service stopped, disabled</td><td>Audit</td></tr><tr><td><a href="#esxi-7.shell-interactive-timeout"><code>esxi-7.shell-interactive-timeout</code></a></td><td>UserVars.ESXiShellInteractiveTimeOut</td><td>600</td><td>0</td><td>Modify</td></tr><tr><td><a href="#esxi-7.shell-timeout"><code>esxi-7.shell-timeout</code></a></td><td>UserVars.ESXiShellTimeOut</td><td>600</td><td>0</td><td>Modify</td></tr><tr><td><a href="#esxi-7.shell-warning"><code>esxi-7.shell-warning</code></a></td><td>UserVars.SuppressShellWarning</td><td>0</td><td>0</td><td>Audit</td></tr><tr><td><a href="#esxi-7.supported"><code>esxi-7.supported</code></a></td><td>&ndash;</td><td>N/A</td><td>N/A</td><td>Audit</td></tr><tr><td><a href="#esxi-7.timekeeping"><code>esxi-7.timekeeping</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Null</td><td>Modify</td></tr><tr><td><a href="#esxi-7.tls-protocols"><code>esxi-7.tls-protocols</code></a></td><td>UserVars.ESXiVPsDisabledProtocols</td><td>sslv3,tlsv1,tlsv1.1</td><td>sslv3,tlsv1,tlsv1.1</td><td>Audit</td></tr><tr><td><a href="#esxi-7.transparent-page-sharing"><code>esxi-7.transparent-page-sharing</code></a></td><td>Mem.ShareForceSalting</td><td>2</td><td>2</td><td>Audit</td></tr><tr><td><a href="#esxi-7.updates"><code>esxi-7.updates</code></a></td><td>&ndash;</td><td>N/A</td><td>N/A</td><td>Audit</td></tr><tr><td><a href="#esxi-7.vib-acceptance-level-supported"><code>esxi-7.vib-acceptance-level-supported</code></a></td><td>&ndash;</td><td>PartnerSupported or Higher</td><td>PartnerSupported</td><td>Modify</td></tr><tr><td><a href="#esxi-7.vib-trusted-binaries"><code>esxi-7.vib-trusted-binaries</code></a></td><td>VMkernel.Boot.execInstalledOnly</td><td>True</td><td>False</td><td>Modify</td></tr><tr class="grp"><td colspan="5">VMware vCenter Server</td></tr><tr><td><a href="#vcenter-7.administration-sso-lockout-policy-max-attempts"><code>vcenter-7.administration-sso-lockout-policy-max-attempts</code></a></td><td>&ndash;</td><td>3</td><td>5</td><td>Modify</td></tr><tr><td><a href="#vcenter-7.administration-sso-lockout-policy-unlock-time"><code>vcenter-7.administration-sso-lockout-policy-unlock-time</code></a></td><td>&ndash;</td><td>900</td><td>300</td><td>Modify</td></tr><tr><td><a href="#vcenter-7.administration-sso-password-policy"><code>vcenter-7.administration-sso-password-policy</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Various</td><td>Modify</td></tr><tr><td><a href="#vcenter-7.network-isolation-management"><code>vcenter-7.network-isolation-management</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>N/A</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.network-reject-forged-transmit-dvportgroup"><code>vcenter-7.network-reject-forged-transmit-dvportgroup</code></a></td><td>&ndash;</td><td>Reject</td><td>Reject</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.network-reject-mac-changes-dvportgroup"><code>vcenter-7.network-reject-mac-changes-dvportgroup</code></a></td><td>&ndash;</td><td>Reject</td><td>Reject</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.network-reject-promiscuous-mode-dvportgroup"><code>vcenter-7.network-reject-promiscuous-mode-dvportgroup</code></a></td><td>&ndash;</td><td>Reject</td><td>Reject</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.network-restrict-discovery-protocol"><code>vcenter-7.network-restrict-discovery-protocol</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Disabled</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.network-restrict-netflow-usage"><code>vcenter-7.network-restrict-netflow-usage</code></a></td><td>&ndash;</td><td>NULL</td><td>NULL</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.network-restrict-port-level-overrides"><code>vcenter-7.network-restrict-port-level-overrides</code></a></td><td>&ndash;</td><td>FALSE</td><td>FALSE</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.network-restrict-port-mirroring"><code>vcenter-7.network-restrict-port-mirroring</code></a></td><td>&ndash;</td><td>NULL</td><td>NULL</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.supported"><code>vcenter-7.supported</code></a></td><td>&ndash;</td><td>N/A</td><td>N/A</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.vami-access-dcli"><code>vcenter-7.vami-access-dcli</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Enabled</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.vami-access-ssh"><code>vcenter-7.vami-access-ssh</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Site-Specific</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.vami-administration-password-expiration"><code>vcenter-7.vami-administration-password-expiration</code></a></td><td>&ndash;</td><td>Yes, Site-Specific</td><td>No</td><td>Modify</td></tr><tr><td><a href="#vcenter-7.vami-backup"><code>vcenter-7.vami-backup</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>NULL</td><td>Modify</td></tr><tr><td><a href="#vcenter-7.vami-firewall"><code>vcenter-7.vami-firewall</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>NULL</td><td>Modify</td></tr><tr><td><a href="#vcenter-7.vami-networking-settings"><code>vcenter-7.vami-networking-settings</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>One NIC</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.vami-syslog"><code>vcenter-7.vami-syslog</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>NULL</td><td>Modify</td></tr><tr><td><a href="#vcenter-7.vami-time"><code>vcenter-7.vami-time</code></a></td><td>&ndash;</td><td>Site-Specific</td><td>Site-Specific</td><td>Audit</td></tr><tr><td><a href="#vcenter-7.vami-updates"><code>vcenter-7.vami-updates</code></a></td><td>&ndash;</td><td>N/A</td><td>N/A</td><td>Audit</td></tr><tr class="grp"><td colspan="5">Virtual Machines</td></tr><tr><td><a href="#vm-7.disable-console-copy"><code>vm-7.disable-console-copy</code></a></td><td>isolation.tools.copy.disable</td><td>TRUE</td><td>TRUE</td><td>Audit or Remove</td></tr><tr><td><a href="#vm-7.disable-console-paste"><code>vm-7.disable-console-paste</code></a></td><td>isolation.tools.paste.disable</td><td>TRUE</td><td>TRUE</td><td>Audit or Remove</td></tr><tr><td><a href="#vm-7.disable-disk-shrinking-shrink"><code>vm-7.disable-disk-shrinking-shrink</code></a></td><td>isolation.tools.diskShrink.disable</td><td>TRUE</td><td>TRUE</td><td>Audit or Remove</td></tr><tr><td><a href="#vm-7.disable-disk-shrinking-wiper"><code>vm-7.disable-disk-shrinking-wiper</code></a></td><td>isolation.tools.diskWiper.disable</td><td>TRUE</td><td>TRUE</td><td>Audit or Remove</td></tr><tr><td><a href="#vm-7.disable-non-essential-3d-features"><code>vm-7.disable-non-essential-3d-features</code></a></td><td>mks.enable3d</td><td>FALSE</td><td>FALSE</td><td>Audit or Remove</td></tr><tr><td><a href="#vm-7.limit-console-connections"><code>vm-7.limit-console-connections</code></a></td><td>RemoteDisplay.maxConnections</td><td>1</td><td>40</td><td>Modify</td></tr><tr><td><a href="#vm-7.limit-setinfo-size"><code>vm-7.limit-setinfo-size</code></a></td><td>tools.setInfo.sizeLimit</td><td>1048576</td><td>1048576</td><td>Audit or Remove</td></tr><tr><td><a href="#vm-7.log-retention"><code>vm-7.log-retention</code></a></td><td>log.keepOld</td><td>10</td><td>6</td><td>Modify</td></tr><tr><td><a href="#vm-7.log-rotation-size"><code>vm-7.log-rotation-size</code></a></td><td>log.rotateSize</td><td>2048000</td><td>0</td><td>Modify</td></tr><tr><td><a href="#vm-7.pci-passthrough"><code>vm-7.pci-passthrough</code></a></td><td>pciPassthru.*</td><td>Site-Specific</td><td>FALSE</td><td>Audit</td></tr><tr><td><a href="#vm-7.restrict-host-info"><code>vm-7.restrict-host-info</code></a></td><td>tools.guestlib.enableHostInfo</td><td>FALSE</td><td>FALSE</td><td>Audit or Remove</td></tr><tr><td><a href="#vm-7.transparentpagesharing-inter-vm-enabled"><code>vm-7.transparentpagesharing-inter-vm-enabled</code></a></td><td>sched.mem.pshare.salt</td><td>Site-Specific</td><td>Null</td><td>Audit or Remove</td></tr><tr><td><a href="#vm-7.verify-network-filter"><code>vm-7.verify-network-filter</code></a></td><td>ethernetX.filterX.name = filtername</td><td>Null unless using dvfilter</td><td>Null</td><td>Audit</td></tr><tr><td><a href="#vm-7.vmotion-encrypted"><code>vm-7.vmotion-encrypted</code></a></td><td>Configuration Setting</td><td>Required</td><td>Opportunistic</td><td>Modify</td></tr><tr><td><a href="#vm-7.vmrc-lock"><code>vm-7.vmrc-lock</code></a></td><td>tools.guest.desktop.autolock</td><td>TRUE</td><td>FALSE</td><td>Modify</td></tr><tr class="grp"><td colspan="5">In-Guest</td></tr><tr><td><a href="#guest-7.remove-unnecessary-devices"><code>guest-7.remove-unnecessary-devices</code></a></td><td>Various</td><td>Site-Specific</td><td>Present</td><td>Audit</td></tr><tr><td><a href="#guest-7.secure-boot"><code>guest-7.secure-boot</code></a></td><td>&ndash;</td><td>TRUE</td><td>TRUE</td><td>Audit</td></tr><tr><td><a href="#guest-7.tools-disable-appinfo"><code>guest-7.tools-disable-appinfo</code></a></td><td>appinfo disabled</td><td>Site-Specific</td><td>NULL</td><td>Audit</td></tr><tr><td><a href="#guest-7.tools-prevent-recustomization"><code>guest-7.tools-prevent-recustomization</code></a></td><td>deployPkg enable-customization</td><td>Site-Specific</td><td>NULL</td><td>Audit</td></tr><tr><td><a href="#guest-7.tools-updates"><code>guest-7.tools-updates</code></a></td><td>&ndash;</td><td>N/A</td><td>N/A</td><td>Audit</td></tr><tr><td><a href="#guest-7.virtual-hardware"><code>guest-7.virtual-hardware</code></a></td><td>&ndash;</td><td>vmx-11 or newer</td><td>N/A</td><td>Audit</td></tr><tr class="grp"><td colspan="5">Deprecated</td></tr><tr><td><a href="#vm-7.enable-vga-only-mode"><code>vm-7.enable-vga-only-mode</code></a></td><td>svga.vgaOnly</td><td>&ndash;</td><td>FALSE</td><td>Deprecated, Audit &amp; Remove</td></tr></table></div>
+
+    <h2 id="script">11. Read-only PowerCLI audit script</h2>
+    <p>The workbook's PowerCLI lines are per-control examples. For fieldwork it helps to collect everything at once. The script below only <strong>reads</strong> configuration; it never calls a Set- cmdlet. It scores the controls that have a fixed desired value, marks site-specific ones as Review, lists the controls that need documents, the VAMI, firmware or the guest OS as Manual, and writes everything to a CSV. It references all 88 guideline IDs. Connect with <code>Connect-VIServer</code> first, run it with a read-only account, and try it in a lab before production.</p>
+<pre><code>&lt;#
+.SYNOPSIS
+  Read-only audit of the automatable controls in the VMware vSphere Security Configuration Guide 7. Makes NO changes: it only reads settings and writes a CSV.
+.DESCRIPTION
+  Covers ESXi advanced settings, ESXi services, lockdown mode, standard-switch security policy,
+  VIB acceptance level, VM advanced settings and VM hardware / Tools versions.
+  Controls that need documents, firmware checks or the VAMI are reported as &quot;Manual&quot;.
+  Run after: Connect-VIServer &lt;vcenter&gt;
+.NOTES
+  (c) 2026 Ioannis Alexander Konstas. MIT License. Test in a lab first. Not affiliated with VMware or Broadcom.
+#&gt;
+[CmdletBinding()]
+param([string]$OutFile = &quot;.\scg7-audit-$(Get-Date -Format yyyyMMdd-HHmm).csv&quot;)
+
+$results = New-Object System.Collections.Generic.List[object]
+function Add-Result($Id, $Object, $Setting, $Expected, $Actual, $Result) {
+  $results.Add([pscustomobject]@{ GuidelineId = $Id; Object = $Object; Setting = $Setting
+                                   Expected = $Expected; Actual = &quot;$Actual&quot;; Result = $Result })
+}
+
+# ---- ESXi advanced settings with a fixed desired value (from the guide)
+$esxiAdv = @(
+  @{Id=&#x27;esxi-7.account-auto-unlock-time&#x27;;   Name=&#x27;Security.AccountUnlockTime&#x27;;            Want=&#x27;900&#x27;}
+  @{Id=&#x27;esxi-7.account-lockout&#x27;;            Name=&#x27;Security.AccountLockFailures&#x27;;          Want=&#x27;3&#x27;}
+  @{Id=&#x27;esxi-7.account-password-history&#x27;;   Name=&#x27;Security.PasswordHistory&#x27;;              Want=&#x27;5&#x27;}
+  @{Id=&#x27;esxi-7.dcui-timeout&#x27;;               Name=&#x27;UserVars.DcuiTimeOut&#x27;;                  Want=&#x27;600&#x27;}
+  @{Id=&#x27;esxi-7.disable-mob&#x27;;                Name=&#x27;Config.HostAgent.plugins.solo.enableMob&#x27;; Want=&#x27;False&#x27;}
+  @{Id=&#x27;esxi-7.logs-level&#x27;;                 Name=&#x27;Config.HostAgent.log.level&#x27;;            Want=&#x27;info&#x27;}
+  @{Id=&#x27;esxi-7.network-bpdu&#x27;;               Name=&#x27;Net.BlockGuestBPDU&#x27;;                    Want=&#x27;1&#x27;}
+  @{Id=&#x27;esxi-7.network-dvfilter&#x27;;           Name=&#x27;Net.DVFilterBindIpAddress&#x27;;             Want=&#x27;&#x27;}
+  @{Id=&#x27;esxi-7.shell-interactive-timeout&#x27;;  Name=&#x27;UserVars.ESXiShellInteractiveTimeOut&#x27;;  Want=&#x27;600&#x27;}
+  @{Id=&#x27;esxi-7.shell-timeout&#x27;;              Name=&#x27;UserVars.ESXiShellTimeOut&#x27;;             Want=&#x27;600&#x27;}
+  @{Id=&#x27;esxi-7.shell-warning&#x27;;              Name=&#x27;UserVars.SuppressShellWarning&#x27;;         Want=&#x27;0&#x27;}
+  @{Id=&#x27;esxi-7.tls-protocols&#x27;;              Name=&#x27;UserVars.ESXiVPsDisabledProtocols&#x27;;     Want=&#x27;sslv3,tlsv1,tlsv1.1&#x27;}
+  @{Id=&#x27;esxi-7.transparent-page-sharing&#x27;;   Name=&#x27;Mem.ShareForceSalting&#x27;;                 Want=&#x27;2&#x27;}
+  @{Id=&#x27;esxi-7.vib-trusted-binaries&#x27;;       Name=&#x27;VMkernel.Boot.execInstalledOnly&#x27;;       Want=&#x27;True&#x27;}
+)
+# Site-specific values: reported for review, not scored
+$esxiReview = @(
+  @{Id=&#x27;esxi-7.account-password-policies&#x27;;  Name=&#x27;Security.PasswordQualityControl&#x27;}
+  @{Id=&#x27;esxi-7.cpu-hyperthread-warning&#x27;;    Name=&#x27;UserVars.SuppressHyperthreadWarning&#x27;}
+  @{Id=&#x27;esxi-7.lockdown-dcui-access&#x27;;       Name=&#x27;DCUI.Access&#x27;}
+  @{Id=&#x27;esxi-7.logs-persistent&#x27;;            Name=&#x27;Syslog.global.logDir&#x27;}
+  @{Id=&#x27;esxi-7.logs-remote&#x27;;                Name=&#x27;Syslog.global.logHost&#x27;}
+)
+# Services that the guide wants stopped with startup policy Off (snmpd is site-specific: Review)
+$svcOff = @{ &#x27;esxi-7.disable-ssh&#x27;=&#x27;TSM-SSH&#x27;; &#x27;esxi-7.shell-disable&#x27;=&#x27;TSM&#x27;; &#x27;esxi-7.disable-slp&#x27;=&#x27;slpd&#x27;; &#x27;esxi-7.disable-cim&#x27;=&#x27;sfcbd-watchdog&#x27; }
+
+foreach ($h in Get-VMHost) {
+  foreach ($c in $esxiAdv) {
+    $v = (Get-AdvancedSetting -Entity $h -Name $c.Name -ErrorAction SilentlyContinue).Value
+    $ok = (&quot;$v&quot;.Trim().ToLower() -replace &#x27;\s&#x27;,&#x27;&#x27;) -eq ($c.Want.ToLower() -replace &#x27;\s&#x27;,&#x27;&#x27;)
+    Add-Result $c.Id $h.Name $c.Name $c.Want $v ($(if ($ok) {&#x27;Pass&#x27;} else {&#x27;Fail&#x27;}))
+  }
+  foreach ($c in $esxiReview) {
+    $v = (Get-AdvancedSetting -Entity $h -Name $c.Name -ErrorAction SilentlyContinue).Value
+    $r = &#x27;Review&#x27;
+    if ($c.Id -eq &#x27;esxi-7.cpu-hyperthread-warning&#x27; -and &quot;$v&quot; -eq &#x27;1&#x27;) { $r = &#x27;Review (warning suppressed: ask for risk acceptance)&#x27; }
+    if ($c.Id -eq &#x27;esxi-7.logs-remote&#x27; -and [string]::IsNullOrWhiteSpace(&quot;$v&quot;)) { $r = &#x27;Fail (no remote log host)&#x27; }
+    if ($c.Id -eq &#x27;esxi-7.logs-persistent&#x27; -and &quot;$v&quot; -match &#x27;/tmp|scratch/log$&#x27;) { $r = &#x27;Review (confirm /scratch is persistent)&#x27; }
+    Add-Result $c.Id $h.Name $c.Name &#x27;Site-specific&#x27; $v $r
+  }
+  $svcs = Get-VMHostService -VMHost $h
+  foreach ($k in $svcOff.Keys) {
+    $s = $svcs | Where-Object Key -eq $svcOff[$k]
+    $ok = $s -and -not $s.Running -and $s.Policy -eq &#x27;off&#x27;
+    Add-Result $k $h.Name &quot;service $($svcOff[$k])&quot; &#x27;Stopped, Policy off&#x27; &quot;Running=$($s.Running) Policy=$($s.Policy)&quot; ($(if ($ok) {&#x27;Pass&#x27;} else {&#x27;Fail&#x27;}))
+  }
+  $s = $svcs | Where-Object Key -eq &#x27;snmpd&#x27;
+  Add-Result &#x27;esxi-7.disable-snmp&#x27; $h.Name &#x27;service snmpd&#x27; &#x27;Site-specific (off if unused)&#x27; &quot;Running=$($s.Running) Policy=$($s.Policy)&quot; &#x27;Review&#x27;
+  $ntp = $svcs | Where-Object Key -eq &#x27;ntpd&#x27;
+  $srv = @(Get-VMHostNtpServer -VMHost $h)
+  $r = if ($ntp.Running -and $ntp.Policy -eq &#x27;on&#x27; -and $srv.Count -ne 2 -and $srv.Count -ge 1) { if ($srv.Count -ge 4) {&#x27;Pass&#x27;} else {&#x27;Review (guide recommends 4+)&#x27;} } else { &#x27;Fail&#x27; }
+  Add-Result &#x27;esxi-7.timekeeping&#x27; $h.Name &#x27;NTP&#x27; &#x27;4+ sources, never 2; ntpd running, policy on&#x27; &quot;$($srv -join &#x27;, &#x27;) | Running=$($ntp.Running) Policy=$($ntp.Policy)&quot; $r
+
+  $mode = ($h | Get-View).Config.LockdownMode
+  Add-Result &#x27;esxi-7.lockdown-mode&#x27; $h.Name &#x27;LockdownMode&#x27; &#x27;lockdownNormal&#x27; $mode ($(if ($mode -eq &#x27;lockdownNormal&#x27;) {&#x27;Pass&#x27;} else {&#x27;Fail&#x27;}))
+  $hav = Get-View -Id ($h | Get-View).ConfigManager.HostAccessManager
+  Add-Result &#x27;esxi-7.lockdown-exception-users&#x27; $h.Name &#x27;Exception users&#x27; &#x27;Valid and necessary&#x27; (($hav.QueryLockdownExceptions()) -join &#x27;, &#x27;) &#x27;Review&#x27;
+
+  $esxcli = Get-EsxCli -VMHost $h -V2
+  $lvl = $esxcli.software.acceptance.get.Invoke()
+  Add-Result &#x27;esxi-7.vib-acceptance-level-supported&#x27; $h.Name &#x27;Host acceptance level&#x27; &#x27;PartnerSupported or higher&#x27; $lvl ($(if ($lvl -eq &#x27;CommunitySupported&#x27;) {&#x27;Fail&#x27;} else {&#x27;Pass&#x27;}))
+  $bad = $esxcli.software.vib.list.Invoke() | Where-Object { $_.AcceptanceLevel -notin &#x27;VMwareCertified&#x27;,&#x27;VMwareAccepted&#x27;,&#x27;PartnerSupported&#x27; }
+  Add-Result &#x27;esxi-7.vib-acceptance-level-supported&#x27; $h.Name &#x27;Installed VIBs below PartnerSupported&#x27; &#x27;None&#x27; (($bad | ForEach-Object Name) -join &#x27;, &#x27;) ($(if ($bad) {&#x27;Fail&#x27;} else {&#x27;Pass&#x27;}))
+
+  foreach ($fw in Get-VMHostFirewallException -VMHost $h | Where-Object Enabled) {
+    if ($fw.ExtensionData.AllowedHosts.AllIP) { Add-Result &#x27;esxi-7.firewall-restrict-access&#x27; $h.Name &quot;firewall $($fw.Name)&quot; &#x27;Restricted to management networks&#x27; &#x27;AllIP&#x27; &#x27;Review&#x27; }
+  }
+  foreach ($vs in Get-VirtualSwitch -VMHost $h -Standard) {
+    $p = $vs | Get-SecurityPolicy
+    Add-Result &#x27;esxi-7.network-reject-forged-transmit-standardswitch&#x27; $h.Name &quot;vSwitch $($vs.Name)&quot; &#x27;Reject&#x27; $(if ($p.ForgedTransmits) {&#x27;Accept&#x27;} else {&#x27;Reject&#x27;}) ($(if ($p.ForgedTransmits) {&#x27;Fail&#x27;} else {&#x27;Pass&#x27;}))
+    Add-Result &#x27;esxi-7.network-reject-mac-changes-standardswitch&#x27;       $h.Name &quot;vSwitch $($vs.Name)&quot; &#x27;Reject&#x27; $(if ($p.MacChanges) {&#x27;Accept&#x27;} else {&#x27;Reject&#x27;}) ($(if ($p.MacChanges) {&#x27;Fail&#x27;} else {&#x27;Pass&#x27;}))
+    Add-Result &#x27;esxi-7.network-reject-promiscuous-mode-standardswitch&#x27;  $h.Name &quot;vSwitch $($vs.Name)&quot; &#x27;Reject&#x27; $(if ($p.AllowPromiscuous) {&#x27;Accept&#x27;} else {&#x27;Reject&#x27;}) ($(if ($p.AllowPromiscuous) {&#x27;Fail&#x27;} else {&#x27;Pass&#x27;}))
+  }
+  foreach ($pg in Get-VirtualPortGroup -VMHost $h -Standard) {
+    $p = $pg | Get-SecurityPolicy
+    $over = @(); if (-not $p.ForgedTransmitsInherited) { $over += &#x27;ForgedTransmits&#x27; }; if (-not $p.MacChangesInherited) { $over += &#x27;MacChanges&#x27; }; if (-not $p.AllowPromiscuousInherited) { $over += &#x27;Promiscuous&#x27; }
+    if ($over) { Add-Result &#x27;esxi-7.network-reject-*-standardswitch&#x27; $h.Name &quot;port group $($pg.Name)&quot; &#x27;Inherit from switch&#x27; (&quot;overrides: &quot; + ($over -join &#x27;, &#x27;)) &#x27;Review&#x27; }
+  }
+  Add-Result &#x27;esxi-7.updates / esxi-7.supported&#x27; $h.Name &#x27;Version / build&#x27; &#x27;Current and in general support&#x27; &quot;$($h.Version) build $($h.Build)&quot; &#x27;Review (vSphere 7 general support ended 2 Oct 2025)&#x27;
+}
+
+# ---- VM advanced settings. Absent = default; &quot;AbsentOk&quot; means the default already meets the guide.
+$vmAdv = @(
+  @{Id=&#x27;vm-7.disable-console-copy&#x27;;            Name=&#x27;isolation.tools.copy.disable&#x27;;       Want=&#x27;TRUE&#x27;;    AbsentOk=$true}
+  @{Id=&#x27;vm-7.disable-console-paste&#x27;;           Name=&#x27;isolation.tools.paste.disable&#x27;;      Want=&#x27;TRUE&#x27;;    AbsentOk=$true}
+  @{Id=&#x27;vm-7.disable-disk-shrinking-shrink&#x27;;   Name=&#x27;isolation.tools.diskShrink.disable&#x27;; Want=&#x27;TRUE&#x27;;    AbsentOk=$true}
+  @{Id=&#x27;vm-7.disable-disk-shrinking-wiper&#x27;;    Name=&#x27;isolation.tools.diskWiper.disable&#x27;;  Want=&#x27;TRUE&#x27;;    AbsentOk=$true}
+  @{Id=&#x27;vm-7.disable-non-essential-3d-features&#x27;; Name=&#x27;mks.enable3d&#x27;;                     Want=&#x27;FALSE&#x27;;   AbsentOk=$true}
+  @{Id=&#x27;vm-7.limit-setinfo-size&#x27;;              Name=&#x27;tools.setInfo.sizeLimit&#x27;;            Want=&#x27;1048576&#x27;; AbsentOk=$true}
+  @{Id=&#x27;vm-7.restrict-host-info&#x27;;              Name=&#x27;tools.guestlib.enableHostInfo&#x27;;      Want=&#x27;FALSE&#x27;;   AbsentOk=$true}
+  @{Id=&#x27;vm-7.limit-console-connections&#x27;;       Name=&#x27;RemoteDisplay.maxConnections&#x27;;       Want=&#x27;1&#x27;;       AbsentOk=$false}
+  @{Id=&#x27;vm-7.log-retention&#x27;;                   Name=&#x27;log.keepOld&#x27;;                        Want=&#x27;10&#x27;;      AbsentOk=$false}
+  @{Id=&#x27;vm-7.log-rotation-size&#x27;;               Name=&#x27;log.rotateSize&#x27;;                     Want=&#x27;2048000&#x27;; AbsentOk=$false}
+  @{Id=&#x27;vm-7.vmrc-lock&#x27;;                       Name=&#x27;tools.guest.desktop.autolock&#x27;;       Want=&#x27;TRUE&#x27;;    AbsentOk=$false}
+)
+foreach ($vm in Get-VM) {
+  $all = Get-AdvancedSetting -Entity $vm
+  foreach ($c in $vmAdv) {
+    $s = $all | Where-Object Name -eq $c.Name
+    if (-not $s) { $r = if ($c.AbsentOk) {&#x27;Pass (default)&#x27;} else {&#x27;Fail (not set)&#x27;}; Add-Result $c.Id $vm.Name $c.Name $c.Want &#x27;&lt;absent&gt;&#x27; $r; continue }
+    Add-Result $c.Id $vm.Name $c.Name $c.Want $s.Value ($(if (&quot;$($s.Value)&quot;.ToUpper() -eq $c.Want.ToUpper()) {&#x27;Pass&#x27;} else {&#x27;Fail&#x27;}))
+  }
+  foreach ($s in $all | Where-Object { $_.Name -like &#x27;pciPassthru*.present&#x27; -and &quot;$($_.Value)&quot; -eq &#x27;TRUE&#x27; }) { Add-Result &#x27;vm-7.pci-passthrough&#x27; $vm.Name $s.Name &#x27;Approved need only&#x27; $s.Value &#x27;Review&#x27; }
+  foreach ($s in $all | Where-Object Name -like &#x27;ethernet*.filter*.name*&#x27;) { Add-Result &#x27;vm-7.verify-network-filter&#x27; $vm.Name $s.Name &#x27;Only with dvfilter product&#x27; $s.Value &#x27;Review&#x27; }
+  foreach ($s in $all | Where-Object Name -eq &#x27;sched.mem.pshare.salt&#x27;) { Add-Result &#x27;vm-7.transparentpagesharing-inter-vm-enabled&#x27; $vm.Name $s.Name &#x27;Intended grouping only&#x27; $s.Value &#x27;Review&#x27; }
+  foreach ($s in $all | Where-Object Name -eq &#x27;svga.vgaOnly&#x27;) { Add-Result &#x27;vm-7.enable-vga-only-mode (deprecated)&#x27; $vm.Name $s.Name &#x27;Remove&#x27; $s.Value &#x27;Review (remove with VM powered off)&#x27; }
+  $mig = $vm.ExtensionData.Config.MigrateEncryption
+  Add-Result &#x27;vm-7.vmotion-encrypted&#x27; $vm.Name &#x27;MigrateEncryption&#x27; &#x27;required&#x27; $mig ($(if ($mig -eq &#x27;required&#x27;) {&#x27;Pass&#x27;} else {&#x27;Fail&#x27;}))
+  $hw = $vm.ExtensionData.Config.Version; $n = [int]($hw -replace &#x27;\D&#x27;,&#x27;&#x27;)
+  Add-Result &#x27;guest-7.virtual-hardware&#x27; $vm.Name &#x27;Hardware version&#x27; &#x27;vmx-11 or newer&#x27; $hw ($(if ($n -ge 11) {&#x27;Pass&#x27;} else {&#x27;Fail&#x27;}))
+  Add-Result &#x27;guest-7.tools-updates&#x27; $vm.Name &#x27;VMware Tools&#x27; &#x27;Current / supported&#x27; &quot;$($vm.Guest.ToolsVersion) $($vm.ExtensionData.Guest.ToolsVersionStatus2)&quot; &#x27;Review&#x27;
+}
+
+# ---- Controls that need documents, the VAMI, BMC/firmware or the guest OS
+$manual = &#x27;esxi-7.ad-auth-proxy&#x27;,&#x27;esxi-7.ad-enable&#x27;,&#x27;esxi-7.hardware-secure-boot&#x27;,&#x27;esxi-7.hardware-tpm&#x27;,&#x27;esxi-7.hardware-updates&#x27;,
+  &#x27;esxi-7.iscsi-mutual-chap&#x27;,&#x27;esxi-7.network-isolation-hardware-management&#x27;,&#x27;esxi-7.network-isolation-management&#x27;,
+  &#x27;esxi-7.network-isolation-vmotion&#x27;,&#x27;esxi-7.network-isolation-vsan&#x27;,&#x27;esxi-7.network-out-of-band-management&#x27;,
+  &#x27;vcenter-7.administration-sso-lockout-policy-max-attempts&#x27;,&#x27;vcenter-7.administration-sso-lockout-policy-unlock-time&#x27;,
+  &#x27;vcenter-7.administration-sso-password-policy&#x27;,&#x27;vcenter-7.network-isolation-management&#x27;,&#x27;vcenter-7.network-reject-forged-transmit-dvportgroup&#x27;,
+  &#x27;vcenter-7.network-reject-mac-changes-dvportgroup&#x27;,&#x27;vcenter-7.network-reject-promiscuous-mode-dvportgroup&#x27;,&#x27;vcenter-7.network-restrict-discovery-protocol&#x27;,
+  &#x27;vcenter-7.network-restrict-netflow-usage&#x27;,&#x27;vcenter-7.network-restrict-port-level-overrides&#x27;,&#x27;vcenter-7.network-restrict-port-mirroring&#x27;,
+  &#x27;vcenter-7.supported&#x27;,&#x27;vcenter-7.vami-access-dcli&#x27;,&#x27;vcenter-7.vami-access-ssh&#x27;,&#x27;vcenter-7.vami-administration-password-expiration&#x27;,
+  &#x27;vcenter-7.vami-backup&#x27;,&#x27;vcenter-7.vami-firewall&#x27;,&#x27;vcenter-7.vami-networking-settings&#x27;,&#x27;vcenter-7.vami-syslog&#x27;,&#x27;vcenter-7.vami-time&#x27;,&#x27;vcenter-7.vami-updates&#x27;,
+  &#x27;guest-7.remove-unnecessary-devices&#x27;,&#x27;guest-7.secure-boot&#x27;,&#x27;guest-7.tools-disable-appinfo&#x27;,&#x27;guest-7.tools-prevent-recustomization&#x27;
+foreach ($m in $manual) { Add-Result $m &#x27;-&#x27; &#x27;-&#x27; &#x27;See article&#x27; &#x27;&#x27; &#x27;Manual&#x27; }
+
+$results | Export-Csv -NoTypeInformation -Path $OutFile
+$results | Group-Object Result | Sort-Object Name | Format-Table Name, Count -AutoSize
+Write-Host &quot;Written: $OutFile&quot;
+</code></pre>
+    <p class="meta" style="text-transform:none;letter-spacing:0">Script: MIT License. Syntax-checked with the PowerShell parser; not run here against a live vCenter. Results need professional judgement, especially for site-specific controls.</p>
+
+    <h2 id="source">12. Inconsistencies in the source</h2>
+    <p>The workbook has a few internal contradictions. None changes the security intent, but each can cause arguments during an audit, so here they are with how this article treats them:</p>
+    <ul><li><a href="#esxi-7.network-dvfilter"><code>esxi-7.network-dvfilter</code></a>: The source&#x27;s remediation example sets the value to the word Null; in practice the requirement is an empty value.</li><li><a href="#esxi-7.network-reject-promiscuous-mode-standardswitch"><code>esxi-7.network-reject-promiscuous-mode-standardswitch</code></a>: Source inconsistency: this standard-switch control reuses the distributed-switch text (it talks about dvPortgroups). For a vSphere Standard Switch the setting exists at both switch and port-group level, as the assessment commands show.</li><li><a href="#esxi-7.vib-acceptance-level-supported"><code>esxi-7.vib-acceptance-level-supported</code></a>: Source inconsistency: the default (PartnerSupported) already meets the desired value &quot;PartnerSupported or Higher&quot;, yet the sheet says &quot;not default / Modify&quot;, and the remediation example sets VMwareCertified. For audit purposes: fail any host at CommunitySupported and any installed CommunitySupported VIB. The second assessment script lists such VIBs.</li><li><a href="#vm-7.disable-console-paste"><code>vm-7.disable-console-paste</code></a>: The source gives this control the same description text as the copy control; the parameter is the difference.</li><li><a href="#vm-7.disable-disk-shrinking-wiper"><code>vm-7.disable-disk-shrinking-wiper</code></a>: The source reuses the shrink control&#x27;s discussion text word for word here.</li><li><a href="#vm-7.log-rotation-size"><code>vm-7.log-rotation-size</code></a>: Source inconsistency: the note says &quot;no lower than 2 MB (measured in KB)&quot;, but log.rotateSize is in bytes; 2048000 bytes is about 2 MB. Use 2048000 as written.</li></ul>
+
+    <h2>References</h2>
+    <ul>
+      <li>VMware, <em>Security Configuration Guide for VMware vSphere 7</em>, controls workbook. Source of every value and command on this page.</li>
+      <li><a href="https://github.com/vmware/PowerCLI-Example-Scripts">VMware PowerCLI Example Scripts</a> (SecureBoot.ps1 is referenced by <code>guest-7.secure-boot</code>)</li>
+      <li><a href="/articles/gh-vsphere7-security-config-guide">VMware vSphere 7 Security Configuration Guide: A Practitioner's Overview (structure and methodology, this site)</a></li>
+      <li><a href="/articles/vmware-esxi-audit-reference">VMware ESXi Security Audit Reference: where the vSphere docs live now (this site)</a></li>
+      <li><a href="/articles/gh-esxi-hardening-45-controls">VMware ESXi Hardening: A 45-Control Security Configuration Assessment (this site)</a></li>
+      <li><a href="/articles/storage-quorum-iscsi-isolation">Your Storage Is One Bad Expansion Away From Collapse (iSCSI, CHAP and isolation, this site)</a></li>
+    </ul>
+
+    <div class="follow">Follow me on <a href="https://github.com/ikonstas70">GitHub</a> and <a href="https://www.youtube.com/@ITSolutionsUSA">YouTube</a> for more audit references. Appreciated.</div>
+
+    <p><a href="/">&#8592; All articles</a></p>
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis (John) Konstas; compiled and finalized with AI assistance.</p>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Configuration values, guideline IDs and PowerCLI examples are quoted from the VMware vSphere Security Configuration Guide 7 for reference; explanations are original. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+<div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>
+<script>
+(function(){
+  var el=document.getElementById("vc-num");
+  fetch("/api/views?slug=vsphere-7-security-configuration-guide",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(d){ if(d&&typeof d.count==="number") el.textContent=d.count.toLocaleString(); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

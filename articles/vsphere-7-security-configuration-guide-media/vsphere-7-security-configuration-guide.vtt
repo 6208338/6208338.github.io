@@ -1,0 +1,257 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.308
+The v Sphere seven Security Configuration Guide, explained for auditors.
+
+2
+00:00:05.658 --> 00:00:10.885
+All eighty eight controls, for E S X i, v Center Server, virtual machines and the guest.
+
+3
+00:00:13.000 --> 00:00:17.480
+Compliance frameworks such as NIST eight hundred fifty three tell you what to achieve.
+
+4
+00:00:17.830 --> 00:00:25.659
+The Security Configuration Guide sits in the middle. It is a baseline that explains the trade offs, with no scores and no priorities.
+
+5
+00:00:26.009 --> 00:00:29.977
+Implementation guides such as a DISA STIG tell you exactly how.
+
+6
+00:00:30.327 --> 00:00:36.151
+So use it to make decisions, not as a straight checklist, and test every change before it reaches production.
+
+7
+00:00:38.267 --> 00:00:42.896
+The workbook has five tabs. Forty five controls for E S X i hosts.
+
+8
+00:00:43.246 --> 00:00:46.553
+Twenty one for v Center Server and the distributed switch.
+
+9
+00:00:46.903 --> 00:00:48.993
+Fifteen for virtual machine settings.
+
+10
+00:00:49.343 --> 00:00:51.007
+Six in-guest controls.
+
+11
+00:00:51.357 --> 00:00:54.152
+And one deprecated control, kept for reference.
+
+12
+00:00:54.502 --> 00:00:56.038
+Eighty eight in total.
+
+13
+00:00:58.167 --> 00:01:02.732
+Every control has a stable guideline I D. Use it in your work papers.
+
+14
+00:01:03.082 --> 00:01:06.495
+Then the parameter, here Security dot Account Lock Failures.
+
+15
+00:01:06.845 --> 00:01:09.683
+The desired value is three. The default is ten.
+
+16
+00:01:10.033 --> 00:01:13.595
+So the action needed is Modify: an untouched host fails.
+
+17
+00:01:13.945 --> 00:01:16.185
+You also get where to set it in the client,
+
+18
+00:01:16.535 --> 00:01:22.850
+and a PowerCLI line to assess it. Every example starts with a hash, so nothing runs by accident.
+
+19
+00:01:24.967 --> 00:01:29.084
+Forty five controls are Audit: check the state, fix it if it drifted.
+
+20
+00:01:29.434 --> 00:01:33.082
+Thirty two are Modify. These fail on a default installation.
+
+21
+00:01:33.432 --> 00:01:38.104
+Eight are Audit or Remove: the default is already right, so you may delete the setting.
+
+22
+00:01:38.454 --> 00:01:39.542
+Two are Add,
+
+23
+00:01:39.892 --> 00:01:43.177
+and one is the deprecated setting, to find and remove.
+
+24
+00:01:45.300 --> 00:01:47.476
+One fact matters before anything else.
+
+25
+00:01:47.826 --> 00:01:53.138
+v Sphere seven reached end of general support on the second of October, twenty twenty five.
+
+26
+00:01:53.488 --> 00:01:59.995
+So the two supported controls, for E S X i and for v Center, fail on any v Sphere seven environment today.
+
+27
+00:02:00.345 --> 00:02:06.190
+Fully patched is not enough when no more patches are coming. That is exactly why these controls exist.
+
+28
+00:02:08.300 --> 00:02:16.193
+Accounts first. Three failed logins lock an account, and it unlocks after nine hundred seconds, on hosts and in single sign on alike.
+
+29
+00:02:16.543 --> 00:02:21.173
+Keep five passwords of history, and match complexity and expiry to your policy.
+
+30
+00:02:21.523 --> 00:02:27.389
+Join hosts to Active Directory, and use the authentication proxy when Host Profiles do the join.
+
+31
+00:02:27.739 --> 00:02:33.585
+And check the E S X Admins group. Every member becomes a full administrator on every joined host.
+
+32
+00:02:35.700 --> 00:02:42.761
+S S H and the E S X i Shell stay stopped and disabled, with their warnings visible and six hundred second timeouts.
+
+33
+00:02:43.111 --> 00:02:45.330
+The managed object browser stays off.
+
+34
+00:02:45.680 --> 00:02:52.869
+S L P, C I M and S N M P are stopped when unused. S L P in particular has been a ransomware entry point.
+
+35
+00:02:53.219 --> 00:02:57.059
+The host firewall limits every enabled service to management networks.
+
+36
+00:02:57.409 --> 00:02:59.948
+And only T L S one point two is allowed.
+
+37
+00:03:02.067 --> 00:03:07.443
+Normal lockdown mode forces management through v Center. Strict mode can strand a host.
+
+38
+00:03:07.793 --> 00:03:12.870
+D C U I access lists named break glass users, and the exception list is reviewed.
+
+39
+00:03:13.220 --> 00:03:18.105
+Exec installed only makes the host run nothing but software from installed packages.
+
+40
+00:03:18.455 --> 00:03:21.527
+The acceptance level stays at partner supported or higher.
+
+41
+00:03:21.877 --> 00:03:26.933
+And the hardware brings Secure Boot, an enabled T P M two point oh, and current firmware.
+
+42
+00:03:29.033 --> 00:03:34.217
+On every switch, forged transmits, MAC changes and promiscuous mode are rejected.
+
+43
+00:03:34.567 --> 00:03:37.703
+Guest B P D U blocking protects the physical uplinks.
+
+44
+00:03:38.053 --> 00:03:43.003
+Management, v Motion, v SAN and hardware management each live on their own segment.
+
+45
+00:03:43.353 --> 00:03:50.158
+And on the distributed switch, mirroring, NetFlow, discovery protocols and port overrides exist only when intended.
+
+46
+00:03:52.267 --> 00:03:56.704
+Logs must survive a reboot, so the log directory sits on persistent storage.
+
+47
+00:03:57.054 --> 00:04:01.107
+They are also sent to a central log server, from hosts and from v Center.
+
+48
+00:04:01.457 --> 00:04:05.788
+Time comes from four or more N T P sources. Never exactly two.
+
+49
+00:04:06.138 --> 00:04:10.383
+And v Center file based backup is configured, and proven by a restore.
+
+50
+00:04:12.500 --> 00:04:14.953
+v Motion encryption is set to required.
+
+51
+00:04:15.303 --> 00:04:19.549
+Only one console connection, and the guest locks when the console disconnects.
+
+52
+00:04:19.899 --> 00:04:23.525
+Most other settings already match the default, so absent passes.
+
+53
+00:04:23.875 --> 00:04:28.654
+Virtual hardware eleven or newer, no unneeded devices, and guest Secure Boot.
+
+54
+00:04:29.004 --> 00:04:31.052
+And VMware Tools stays current.
+
+55
+00:04:33.167 --> 00:04:36.367
+The article includes a read only PowerCLI script.
+
+56
+00:04:36.717 --> 00:04:42.562
+It reads host settings, services, lockdown, switch policy, packages and virtual machine settings.
+
+57
+00:04:42.912 --> 00:04:48.565
+It writes one CSV with pass, fail, review or manual for each check, and never changes anything.
+
+58
+00:04:48.915 --> 00:04:54.227
+There is also a CSV work paper with every control and empty result and evidence columns.
+
+59
+00:04:56.333 --> 00:04:59.853
+The workbook has a few contradictions worth settling before fieldwork.
+
+60
+00:05:00.203 --> 00:05:05.473
+The acceptance level default already meets the desired value, yet the control says modify.
+
+61
+00:05:05.823 --> 00:05:10.025
+The standard switch promiscuous control reuses distributed switch text.
+
+62
+00:05:10.375 --> 00:05:14.215
+And the log size note says kilobytes, while the value is really in bytes.
+
+63
+00:05:16.333 --> 00:05:21.368
+Every control, with exact values, PowerCLI and auditor notes, is in the full article.
+
+64
+00:05:21.718 --> 00:05:24.961
+Follow me for more audit references. Appreciated.
