@@ -82,7 +82,7 @@
   <main>
     <span class="tag">Virtualization Security &amp; Performance</span>
     <h1>vSphere 9 Secure-and-Fast Baseline: 194 Controls to Harden ESX 9.0 Without Slowing It Down</h1>
-    <p class="meta">Original Baseline &middot; November 2026 &middot; Ioannis Konstas &middot; IT Solutions USA, Corp.</p>
+    <p class="meta">Original Baseline &middot; November 2026 &middot; Ioannis Konstas</p>
     <p class="meta">ESX, vCenter and vSAN 9.0 &middot; Mapped to NIST SP 800-53 &middot; NIST SP 800-125A &middot; DISA STIG &middot; PCI DSS 4.0.1</p>
 
     <p class="lead">Hardening guides tell you what to lock down. Performance guides tell you what to tune. Nobody puts the two side by side, so teams either skip controls they fear will slow things down, or apply them and pay a cost they never measured. This baseline answers both questions at once for vSphere and ESX 9.0.</p>
@@ -2331,7 +2331,7 @@ Connect-CisServer vc01.example.com         # optional: appliance checks
   Connect-VIServer vc01.example.com
   .\Invoke-SecureFast9Audit.ps1 -Framework STIG -ExceptionsFile .\exceptions.csv -PreviousResults .\last\results.csv
 .NOTES
-  (c) 2026 Ioannis Konstas, IT Solutions USA, Corp. MIT License. Not affiliated with VMware or Broadcom.
+  (c) 2026 Ioannis Konstas. MIT License. Not affiliated with VMware or Broadcom.
   Test in a lab first and run it with a read-only vSphere role. Results support, and do not replace, auditor judgement.
 #&gt;
 [CmdletBinding()]
@@ -2997,7 +2997,7 @@ Write-Host &quot;Report written to $OutDir (results.csv, scores.csv, evidence.js
     <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis Konstas; compiled and finalized with AI assistance.</p>
   </main>
   <footer class="site">
-    <p>&copy; 2026 Ioannis Konstas, IT Solutions USA, Corp. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Control IDs, settings, values, priorities and DISA STIG, PCI DSS and Secure Controls Framework IDs are taken from the VMware Cloud Foundation 9.0 Security Configuration Guide; performance facts from VMware&#8217;s Performance Best Practices for vSphere 9.1. Control numbers, wording, performance ratings, NIST mappings, commands and scripts are original. NIST publications are works of the US Government. Source: VMware vSphere Security Configuration &amp; Hardening Guide, published by Broadcom at <a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">github.com/vmware/vcf-security-and-compliance-guidelines</a>. Copyright &copy; CA, Inc. All rights reserved. Used under the guide&#8217;s license, provided &#8220;as is&#8221; without warranty of any kind. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Control IDs, settings, values, priorities and DISA STIG, PCI DSS and Secure Controls Framework IDs are taken from the VMware Cloud Foundation 9.0 Security Configuration Guide; performance facts from VMware&#8217;s Performance Best Practices for vSphere 9.1. Control numbers, wording, performance ratings, NIST mappings, commands and scripts are original. NIST publications are works of the US Government. Source: VMware vSphere Security Configuration &amp; Hardening Guide, published by Broadcom at <a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">github.com/vmware/vcf-security-and-compliance-guidelines</a>. Copyright &copy; CA, Inc. All rights reserved. Used under the guide&#8217;s license, provided &#8220;as is&#8221; without warranty of any kind. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
   </footer>
 </div>
 <div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>
