@@ -3,46 +3,6 @@
   <url><loc>https://ikonstas70.github.io/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://ikonstas70.github.io/about</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/bgp-security</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/01-mpls-core-ldp/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/02-mpls-vpn-corp/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/03-mpls-vpn-bgp-pece/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/04-mpls-internet-access/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/05-mpls-ospf-shamlink/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/06-dmvpn-west-phase3/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/07-dmvpn-east-phase3/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/08-dmvpn-eigrp-summarization/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/09-bgp-route-reflection/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/10-bgp-confederation/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/11-bgp-communities/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/12-bgp-prefix-filtering/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/13-ospf-area-design/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/14-ospfv3-ipv6/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/15-eigrp-named-mode/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/16-mpls-traffic-eng/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/17-multicast-pim-sm/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/18-qos-dmvpn/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/19-ipv6-mpls-6pe/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-advanced-lab/labs/20-full-integration/lab</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-1-network-infrastructure/01-switched-campus/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-1-network-infrastructure/02-eigrp-named-mode/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-1-network-infrastructure/03-ospf-multiarea/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-1-network-infrastructure/04-bgp-policies/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-1-network-infrastructure/05-multicast-pim/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-2-sdi/14-sd-access/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-2-sdi/15-sd-wan/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-3-transport/06-mpls-ldp-l3vpn/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-3-transport/07-dmvpn-phase3/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-3-transport/08-flexvpn/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-4-security-services/09-switch-security/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-4-security-services/10-device-security/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-4-security-services/11-qos-mqc/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-4-security-services/12-network-services/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-4-security-services/13-network-optimization/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-5-automation/16-eem-guest-shell/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-5-automation/17-netconf-restconf/lab</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/ccie-enterprise-lab/labs/domain-5-automation/18-api-programmability/lab</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/cisco-ios-path-selection</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/cisco-ios-recovery</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/ddos-taxonomy</loc><lastmod>2026-11-08</lastmod></url>
@@ -51,32 +11,19 @@
   <url><loc>https://ikonstas70.github.io/articles/email-domain-security-free-plan</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/firewall-architectures</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/floating-static-routes</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-a2billing-voip-billing-engine-architecture-agi-int</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-acl-analytics-excel-reference</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-acl-name-standardization-manual</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-active-directory-management</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-ad-administrator-500-break-glass</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-aes-galois-fields-reference</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-asterisk-pbx-architecture-channel-drivers-dialplan</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-asterisk22-kamailio-a2billing-docker-integration</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-buffer-overflow-memory-safety-reference</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-carrier-grade-sip-infrastructure-10-vm-open-source</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-cisco-call-home-disable</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-cisco-csr1000v-serial-to-api</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-cisco-uc500-cme-lab-unified-communications-manager</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-discrete-logarithm-cryptosystems</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-docker-voip-stack-boot-sequencing-health-checks-an</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-esxi-cpu-temperature-monitor</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-esxi-hardening-45-controls</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-esxi-recovery-playbook</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-extended-euclidean-euler-theorem-cryptology</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-factoring-algorithms-cascade</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-firewall-operations-traffic</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-galois-fields-aes</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-gnfs-energy-efficiency-review</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-ibm-powerha-vs-journal-based-replication</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-infosec-fundamentals</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-kamailio-sip-server-proxy-load-balancer-and-sessio</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-layered-security-stack</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-network-jitter-bandwidth-reference</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-nexus-1000v-port-channels</loc><lastmod>2026-11-08</lastmod></url>
@@ -84,18 +31,12 @@
   <url><loc>https://ikonstas70.github.io/articles/gh-pentest-professional-reference</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-powercli-esxi-shutdown-rewrite</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-powershell-ad-reference</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-quadratic-sieve-factorization</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-rtpengine-media-proxy-for-voip-nat-traversal-trans</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-sd-wan-lab-blueprint-cisco-csr1000v-v17-03-03</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-ss7-signaling-system-technical-reference</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-stir-shaken-fcc-mandated-call-authentication-for-v</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-velocloud-sd-wan-hardening</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-vmware-infrastructure-architecture</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/gh-voice-vlan-design-poe-switch-configuration-and-cis</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/gh-vsphere7-security-config-guide</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/m365-domain-readd-mail-recovery</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/mailblock-safe-email</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/modular-arithmetic-equivalence-classes</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/network-automation-api</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/osi-tcpip-model</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/overview-of-cryptology</loc><lastmod>2026-11-08</lastmod></url>
@@ -117,7 +58,6 @@
   <url><loc>https://ikonstas70.github.io/articles/vsphere-7-security-configuration-guide</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/articles/why-26-factorial-equals-2-to-the-88</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/awareness/</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/awareness/digital-home</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/awareness/executives</loc><lastmod>2026-11-08</lastmod></url>
@@ -160,18 +100,6 @@
   <url><loc>https://ikonstas70.github.io/ccie-ospf/ospf-microloops-transient-convergence.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://ikonstas70.github.io/ccie-ospf/ospf-type5-lsa-external-reachability.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://ikonstas70.github.io/ccie-ospf/ospf-vs-bgp-summarization.html</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/classical-ml</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/data-wrangling</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/deep-learning</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/llms</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/mlops</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/monte-carlo-simulation</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/python-stack</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/security-analytics</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/statistics</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/the-field</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://ikonstas70.github.io/data-science/visualization</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/dmarc/</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/ethical-hacking/</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://ikonstas70.github.io/ikonstas70/</loc><lastmod>2026-11-02</lastmod></url>
