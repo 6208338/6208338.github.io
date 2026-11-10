@@ -22,6 +22,7 @@
   (c) 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. MIT License. Not affiliated with VMware or Broadcom.
   Test in a lab first and run it with a read-only vSphere role. Results support, and do not replace, auditor judgement.
 #>
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidGlobalVars', '', Justification = 'PowerCLI exposes the active connections only as $global:DefaultVIServer and $global:DefaultCisServers')]
 [CmdletBinding()]
 param(
   [ValidateSet('Baseline')][string]$Framework = 'Baseline',
@@ -351,7 +352,7 @@ function Get-PF([bool]$ok) { if ($ok) { 'Pass' } else { 'Fail' } }
 $vc = $global:DefaultVIServer
 $hosts = if ($Cluster) { Get-Cluster -Name $Cluster | Get-VMHost } else { Get-VMHost }
 $vms = if ($SkipVMs) { @() } elseif ($Cluster) { Get-Cluster -Name $Cluster | Get-VM } else { Get-VM }
-Write-Host ("Auditing {0} host(s), {1} VM(s) on {2} with profile {3}" -f @($hosts).Count, @($vms).Count, $vc.Name, $Framework)
+Write-Information -InformationAction Continue ("Auditing {0} host(s), {1} VM(s) on {2} with profile {3}" -f @($hosts).Count, @($vms).Count, $vc.Name, $Framework)
 
 # ---------------------------------------------------------------- ESXi hosts
 foreach ($h in $hosts) {
@@ -390,15 +391,14 @@ foreach ($h in $hosts) {
     $acc = $esx.system.account.list.Invoke()
     $d = ($acc | Where-Object UserID -eq 'dcui').Shellaccess
     Add-Result 'esx-9.disable-accounts-dcui' $n 'ESXi' 'dcui shell access' 'false' $d (Get-PF (Test-Value $d 'false' 'eq'))
-    $vp = ($acc | Where-Object UserID -eq 'vpxuser').Shellaccess
     $k = $esx.system.settings.kernel.list.Invoke()
     $hw = ($k | Where-Object Name -eq 'disableHwrng').Configured; $es = ($k | Where-Object Name -eq 'entropySources').Configured
     Add-Result 'esx-9.entropy' $n 'ESXi' 'disableHwrng / entropySources' 'FALSE / 0' "$hw / $es" (Get-PF ((Test-Value $hw 'false' 'eq') -and (Test-Value $es '0' 'eq')))
     $sl = $esx.system.syslog.config.get.Invoke()
     Add-Result 'esx-9.log-persistent' $n 'ESXi' 'local log output' 'persistent location' "$($sl.LocalLogOutput) (persistent=$($sl.LocalLogOutputIsPersistent))" (Get-PF (Test-Value $sl.LocalLogOutputIsPersistent 'true' 'eq'))
     Add-Result 'esx-9.log-audit-persistent' $n 'ESXi' 'audit record directory' 'persistent location' "$($adv['Syslog.global.auditRecord.storageDirectory'])" $(if (Test-Value $sl.LocalLogOutputIsPersistent 'true' 'eq') { 'Review' } else { 'Fail' }) 'Confirm the directory is on persistent storage'
-    try { $lf = $esx.system.syslog.config.logfilter.get.Invoke().LogFilteringEnabled; Add-Result 'esx-9.log-filter' $n 'ESXi' 'log filtering' 'false' $lf (Get-PF (Test-Value $lf 'false' 'eq')) } catch { }
-    try { $tp = $esx.system.tls.server.get.Invoke().Profile; Add-Result 'esx-9.tls-ciphers' $n 'ESXi' 'TLS server profile' 'NIST_2024' $tp (Get-PF (Test-Value $tp 'NIST_2024' 'eq')) } catch { }
+    try { $lf = $esx.system.syslog.config.logfilter.get.Invoke().LogFilteringEnabled; Add-Result 'esx-9.log-filter' $n 'ESXi' 'log filtering' 'false' $lf (Get-PF (Test-Value $lf 'false' 'eq')) } catch { Add-Result 'esx-9.log-filter' $n 'ESXi' 'log filtering' 'readable' $_.Exception.Message 'Review' 'Could not be read automatically: check by hand' }
+    try { $tp = $esx.system.tls.server.get.Invoke().Profile; Add-Result 'esx-9.tls-ciphers' $n 'ESXi' 'TLS server profile' 'NIST_2024' $tp (Get-PF (Test-Value $tp 'NIST_2024' 'eq')) } catch { Add-Result 'esx-9.tls-ciphers' $n 'ESXi' 'TLS server profile' 'readable' $_.Exception.Message 'Review' 'Could not be read automatically: check by hand' }
     $lvl = $esx.software.acceptance.get.Invoke()
     Add-Result 'esx-9.vib-acceptance-level-supported' $n 'ESXi' 'image acceptance level' 'PartnerSupported or higher' $lvl (Get-PF ($lvl -ne 'CommunitySupported'))
     $community = $esx.software.vib.list.Invoke() | Where-Object AcceptanceLevel -eq 'CommunitySupported' | ForEach-Object Name
@@ -410,7 +410,7 @@ foreach ($h in $hosts) {
     if ($tpm) {
       Add-Result 'esx-9.tpm-configuration' $n 'ESXi' 'configuration encryption mode' 'TPM' $enc.Mode (Get-PF (Test-Value $enc.Mode 'TPM' 'eq'))
       Add-Result 'esx-9.secureboot-enforcement' $n 'ESXi' 'require Secure Boot' 'true' $enc.RequireSecureBoot (Get-PF (Test-Value $enc.RequireSecureBoot 'true' 'eq'))
-      try { $kp = $esx.system.security.keypersistence.get.Invoke().Enabled; Add-Result 'esx-9.key-persistence' $n 'ESXi' 'key persistence' 'false' $kp (Get-PF (Test-Value $kp 'false' 'eq')) } catch { }
+      try { $kp = $esx.system.security.keypersistence.get.Invoke().Enabled; Add-Result 'esx-9.key-persistence' $n 'ESXi' 'key persistence' 'false' $kp (Get-PF (Test-Value $kp 'false' 'eq')) } catch { Add-Result 'esx-9.key-persistence' $n 'ESXi' 'key persistence' 'readable' $_.Exception.Message 'Review' 'Could not be read automatically: check by hand' }
     } else {
       foreach ($id in 'esx-9.tpm-configuration', 'esx-9.secureboot-enforcement', 'esx-9.key-persistence') { Add-Result $id $n 'ESXi' 'TPM feature' 'TPM 2.0 present' 'no TPM' 'N/A' 'No TPM: see esx-9.hardware-tpm' }
     }
@@ -479,19 +479,19 @@ if (Get-Command Get-SsoLockoutPolicy -ErrorAction SilentlyContinue) {
     Test-Setting @{ Id = 'vcenter-9.password-history'; Name = 'ProhibitedPreviousPasswordsCount'; Base = '5'; Cmp = 'ge' } $vn 'vCenter' $pp.ProhibitedPreviousPasswordsCount
     Add-Result 'vcenter-9.password-complexity' $vn 'vCenter' 'password length' 'minimum 15, maximum 64' "min $($pp.MinLength), max $($pp.MaxLength)" (Get-PF ($pp.MinLength -ge 15 -and $pp.MaxLength -ge 64))
     $ssoDone = $true
-  } catch { }
+  } catch { Write-Verbose "SSO policy could not be read: $($_.Exception.Message)" }
 }
 if (-not $ssoDone) { foreach ($id in $ssoIds) { Add-Result $id $vn 'vCenter' 'SSO policy' 'see article' 'SSO admin connection not available' 'Manual' 'Run Connect-SsoAdminServer to automate' } }
 
 # Appliance (VAMI) settings (needs Connect-CisServer)
 $cisIds = 'vcenter-9.ssh', 'vcenter-9.vami-password-max-age', 'vcenter-9.vami-firewall-restrict-access', 'vcenter-9.log-forwarding', 'vcenter-9.time'
 if ($global:DefaultCisServers) {
-  function Get-Cis($svc) { try { Get-CisService -Name $svc -ErrorAction Stop } catch { $null } }
-  $s = Get-Cis 'com.vmware.appliance.access.ssh'; if ($s) { $v = $s.get(); Add-Result 'vcenter-9.ssh' $vn 'vCenter' 'appliance SSH' 'off (VCF needs it on)' $v (Get-PF (-not $v)) }
-  $s = Get-Cis 'com.vmware.appliance.local_accounts.policy'; if ($s) { $v = $s.get().max_days; Add-Result 'vcenter-9.vami-password-max-age' $vn 'vCenter' 'root password max days' 'no forced expiry (baseline); 90 under STIG/PCI' $v $(if ($Framework -ne 'Baseline') { Get-PF ([int]$v -gt 0 -and [int]$v -le 90) } else { 'Review' }) }
-  $s = Get-Cis 'com.vmware.appliance.networking.firewall.inbound'; if ($s) { $v = @($s.get()); Add-Result 'vcenter-9.vami-firewall-restrict-access' $vn 'vCenter' 'inbound firewall rules' 'authorised networks only' $v.Count $(if ($v.Count) { 'Review' } else { 'Fail' }) }
-  $s = Get-Cis 'com.vmware.appliance.logging.forwarding'; if ($s) { $v = @($s.get()); Add-Result 'vcenter-9.log-forwarding' $vn 'vCenter' 'log forwarding targets' 'site log server' (($v | ForEach-Object hostname) -join ', ') (Get-PF ($v.Count -gt 0)) }
-  $s = Get-Cis 'com.vmware.appliance.ntp'; if ($s) { $v = @($s.get()); Add-Result 'vcenter-9.time' $vn 'vCenter' 'NTP sources' '4 or more, never exactly 2' ($v -join ', ') $(if ($v.Count -ge 4) { 'Pass' } elseif ($v.Count -in 0, 2) { 'Fail' } else { 'Review' }) }
+  function Get-CisSvc($svc) { try { Get-CisService -Name $svc -ErrorAction Stop } catch { $null } }
+  $s = Get-CisSvc 'com.vmware.appliance.access.ssh'; if ($s) { $v = $s.get(); Add-Result 'vcenter-9.ssh' $vn 'vCenter' 'appliance SSH' 'off (VCF needs it on)' $v (Get-PF (-not $v)) }
+  $s = Get-CisSvc 'com.vmware.appliance.local_accounts.policy'; if ($s) { $v = $s.get().max_days; Add-Result 'vcenter-9.vami-password-max-age' $vn 'vCenter' 'root password max days' 'no forced expiry (baseline); 90 under STIG/PCI' $v $(if ($Framework -ne 'Baseline') { Get-PF ([int]$v -gt 0 -and [int]$v -le 90) } else { 'Review' }) }
+  $s = Get-CisSvc 'com.vmware.appliance.networking.firewall.inbound'; if ($s) { $v = @($s.get()); Add-Result 'vcenter-9.vami-firewall-restrict-access' $vn 'vCenter' 'inbound firewall rules' 'authorised networks only' $v.Count $(if ($v.Count) { 'Review' } else { 'Fail' }) }
+  $s = Get-CisSvc 'com.vmware.appliance.logging.forwarding'; if ($s) { $v = @($s.get()); Add-Result 'vcenter-9.log-forwarding' $vn 'vCenter' 'log forwarding targets' 'site log server' (($v | ForEach-Object hostname) -join ', ') (Get-PF ($v.Count -gt 0)) }
+  $s = Get-CisSvc 'com.vmware.appliance.ntp'; if ($s) { $v = @($s.get()); Add-Result 'vcenter-9.time' $vn 'vCenter' 'NTP sources' '4 or more, never exactly 2' ($v -join ', ') $(if ($v.Count -ge 4) { 'Pass' } elseif ($v.Count -in 0, 2) { 'Fail' } else { 'Review' }) }
 } else { foreach ($id in $cisIds) { Add-Result $id $vn 'vCenter' 'appliance API' 'see article' 'CIS connection not available' 'Manual' 'Run Connect-CisServer to automate' } }
 
 # Distributed switches: only when they exist
@@ -641,4 +641,4 @@ ConvertTo-Html -Title 'vSphere hardening audit' -Head "<style>$css</style>" -Bod
   "<h2>Failures by priority</h2>$fl<h2>All results</h2>$all") | Set-Content -Path (Join-Path $OutDir 'report.html')
 
 $Results | Group-Object Status | Sort-Object Name | Format-Table Name, Count -AutoSize
-Write-Host "Report written to $OutDir (results.csv, scores.csv, evidence.json, report.html)"
+Write-Information -InformationAction Continue "Report written to $OutDir (results.csv, scores.csv, evidence.json, report.html)"
