@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/audit/projects/audit-monitoring-toolkit">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit and Monitoring Script Toolkit — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Shell and Python scripts for macOS and network auditing, web-server and intrusion monitoring, and OpenSSH hardening regression tests.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/audit/projects/audit-monitoring-toolkit">
+<meta property="og:title" content="Audit and Monitoring Script Toolkit">
+<meta property="og:description" content="Shell and Python scripts for macOS and network auditing, web-server and intrusion monitoring, and OpenSSH hardening regression tests.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/" class="active">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">Security engineering project</span>
+    <h1>Audit and Monitoring Script Toolkit</h1>
+    <p class="meta">Security engineering &middot; Audit scripts &middot; Ioannis Konstas</p>
+
+    <p class="lead" style="font-size:1.05rem">Shell and Python scripts for macOS and network auditing, web-server and intrusion monitoring, and OpenSSH hardening regression tests.</p>
+    <h2>System and network auditing</h2>
+    <table><tr><th>Script</th><th>What it does</th></tr><tr><td>mac_audit</td><td>Audits macOS security settings and configuration.</td></tr><tr><td>network_audit</td><td>Audits network configuration and reports open services and exposure.</td></tr><tr><td>generate_pdf_reports</td><td>Turns raw audit output into formatted PDF security reports.</td></tr><tr><td>ipv6_privacy_fix</td><td>Corrects IPv6 privacy address settings so hardware-based identifiers are not persistent.</td></tr></table>
+    <h2>Web server and intrusion monitoring</h2>
+    <table><tr><th>Script</th><th>What it does</th></tr><tr><td>apache_post_attack_monitor</td><td>Checks Apache SSL logs every five minutes and counts POST requests per IP address and URL.</td></tr><tr><td>apache_access_log_monitor</td><td>Follows the Apache access log live and shows each request with IP, method, OS, device and URL.</td></tr><tr><td>apache_log_ip_grep</td><td>Looks up an IP prefix in the Apache log and shows hit counts and the URLs reached.</td></tr><tr><td>ripe_whois_ip_lookup</td><td>Queries RIPE NCC WHOIS for an address and shows network name, country and access counts.</td></tr><tr><td>ossec_log_monitor</td><td>Follows OSSEC logs and alerts together, in a compact view or a detailed history.</td></tr></table>
+    <h2>SSH hardening regression tests</h2>
+    <p>The toolkit includes the OpenSSH regression test suites from the OpenBSD project (public domain), collected here and used to verify hardening settings. They cover AllowUsers / DenyUsers combinations, host key rotation, public key type restrictions, session rekeying, port forwarding and SCP behavior.</p>
+    <p style="color:var(--fg-dim);font-size:.9rem">Provided for education, research and authorized testing only.</p>
+
+    <div style="margin:30px 0 8px"><a href="/audit/">&#8592; Audit &amp; Compliance</a></div>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+</body>
+</html>
