@@ -55,7 +55,7 @@ ACTUAL_IP=$(curl -s --max-time 5 https://api.ipify.org || echo "unavailable")</c
 <p>The route-repair problem deserves its own sentence, because it is the hardest kind of failure to diagnose: nothing errors. Packets to the VPN server's internal address are routed into the wrong tunnel and dropped, so SSH and DNS through the tunnel just stop. <code>netstat -rn</code> shows it in one line once you know to look.</p>
 
 <h2 id="sessions">5. Lab sessions: ten consoles, one window</h2>
-<p>CCIE practice means many router consoles open at once. Two session tools open every console in one go: one builds a detached <code>tmux</code> session with a window per device, the other drives iTerm2 through AppleScript to open a tab per device. The same idea grew into the <a href="/articles/csr-cloud-lab">CSR Cloud Lab</a> console.</p>
+<p>CCIE practice means many router consoles open at once. Two session tools open every console in one go: one builds a detached <code>tmux</code> session with a window per device, the other drives iTerm2 through AppleScript to open a tab per device. The same idea grew into the CSR Cloud Lab console.</p>
 
 <h2 id="controls">Controls covered</h2>
 <ul>
