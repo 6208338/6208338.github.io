@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.364
+Part seven. The electron.
+
+2
+00:00:02.714 --> 00:00:10.714
+What the four components mean, how spin appears on its own, why the electron's magnet is twice as strong as expected, and the hydrogen atom.
+
+3
+00:00:12.833 --> 00:00:21.815
+For an electron at rest, there is no momentum, and the Dirac equation reduces to: i times the time derivative of psi equals m gamma zero psi.
+
+4
+00:00:22.165 --> 00:00:30.229
+Because gamma zero is diagonal, the four components separate. The top two oscillate with energy plus m: the rest energy, m c squared.
+
+5
+00:00:30.579 --> 00:00:36.424
+The bottom two oscillate with energy minus m: negative energy. We will face those in part eight.
+
+6
+00:00:36.774 --> 00:00:47.206
+So the top two describe an electron with spin up and spin down. The doubling, from two components to four, comes from the negative energy solutions, which turned out to describe the positron.
+
+7
+00:00:49.333 --> 00:00:56.139
+In Schrödinger's theory without forces, orbital angular momentum, L, is conserved. In Dirac's theory, it is not.
+
+8
+00:00:56.489 --> 00:01:02.782
+What is conserved is L plus one half sigma, where sigma is the Pauli matrices, repeated in both blocks.
+
+9
+00:01:03.132 --> 00:01:15.783
+The extra piece is an intrinsic angular momentum of exactly one half, in units of h bar. Spin one half was not put in by hand. It appeared, because relativity and first-order time evolution demand it.
+
+10
+00:01:17.900 --> 00:01:25.281
+Add an electromagnetic field to the Dirac equation in the simplest way: shift the momentum by the charge times the vector potential.
+
+11
+00:01:25.631 --> 00:01:32.607
+At low speeds, the equation turns into Pauli's equation, with no extra assumptions, and with a magnetic term for the spin.
+
+12
+00:01:32.957 --> 00:01:43.091
+The strength of that spin magnet, the g factor, comes out as exactly two. A classical spinning charge would give one. Experiment said two, and the Dirac equation explained it.
+
+13
+00:01:43.441 --> 00:01:47.601
+This was one of the most striking successes of 1928.
+
+14
+00:01:49.733 --> 00:01:56.987
+Nature is subtler still. Precise measurements found g slightly larger than two: about two point zero zero two three two.
+
+15
+00:01:57.337 --> 00:02:07.321
+In 1948, Julian Schwinger explained the difference with quantum electrodynamics. The first correction is the fine structure constant divided by two pi.
+
+16
+00:02:07.671 --> 00:02:18.081
+Today the electron's g factor is measured to about a tenth of a part per trillion, and theory agrees at roughly the level of a part in a trillion: one of the most precise tests in all of science.
+
+17
+00:02:18.431 --> 00:02:23.679
+Dirac's g of two is the starting point. The tiny difference is the quantum vacuum at work.
+
+18
+00:02:25.800 --> 00:02:35.997
+The hydrogen atom can be solved exactly with the Dirac equation. It was done in 1928 by Charles Galton Darwin and by Walter Gordon, independently.
+
+19
+00:02:36.347 --> 00:02:46.161
+The energy depends on the principal number n, and on the total angular momentum j, through the fine structure constant alpha, about one over one hundred and thirty seven.
+
+20
+00:02:46.511 --> 00:02:52.825
+Levels with the same n split slightly according to j. This is the fine structure, and it matches the measurements.
+
+21
+00:02:53.175 --> 00:03:06.338
+To be fair, this exact formula had already been found in 1916 by Arnold Sommerfeld, using the old quantum theory with relativistic orbits. The Dirac equation explained why it was right, with spin included.
+
+22
+00:03:08.467 --> 00:03:14.483
+Dirac's formula predicts that the two S one half and two P one half levels have exactly the same energy.
+
+23
+00:03:14.833 --> 00:03:22.257
+In 1947, Willis Lamb and Robert Retherford measured a tiny difference, about one thousand and fifty eight megahertz.
+
+24
+00:03:22.607 --> 00:03:33.295
+Explaining it required quantum electrodynamics, the theory that grew out of Dirac's work. The Dirac equation is not the last word, but it is the foundation the last word was built on.
+
+25
+00:03:35.400 --> 00:03:45.960
+In heavy atoms, the inner electrons move at a large fraction of the speed of light: roughly Z times alpha. In gold, with atomic number seventy nine, that is more than half the speed of light.
+
+26
+00:03:46.310 --> 00:03:57.553
+Relativistic effects, described by the Dirac equation, pull gold's outer s orbital inward and shrink the energy gap that sets its colour. Without relativity, gold would look silvery, like silver.
+
+27
+00:03:57.903 --> 00:04:07.204
+Relativity also explains much of why mercury is liquid at room temperature: calculations show it lowers mercury's melting point by roughly a hundred degrees.
+
+28
+00:04:07.554 --> 00:04:11.885
+Chemists who study heavy elements use the Dirac equation as an everyday tool.
+
+29
+00:04:14.000 --> 00:04:17.051
+Next, part eight: negative energy and antimatter.

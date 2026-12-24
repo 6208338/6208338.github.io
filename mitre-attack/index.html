@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/mitre-attack/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | MITRE ATT&amp;CK Threat Intelligence | Ioannis (John) Konstas</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="description" content="MITRE ATT&amp;CK threat intelligence reference: tactics, techniques, threat groups, malware and mitigations.">
+<meta name="author" content="Ioannis (John) Alexander Konstas">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ioannis (John) Konstas">
+<meta property="og:title" content="Overview — MITRE ATT&amp;CK Threat Intelligence">
+<meta property="og:description" content="MITRE ATT&amp;CK threat intelligence reference: tactics, techniques, threat groups, malware and mitigations.">
+<meta property="og:url" content="https://ikonstas70.github.io/mitre-attack/">
+<meta property="og:image" content="https://ikonstas70.github.io/mitre-attack/share.jpg">
+<meta property="og:image:secure_url" content="https://ikonstas70.github.io/mitre-attack/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Close-up of an integrated circuit beside source code — MITRE ATT&amp;CK Threat Intelligence">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Overview — MITRE ATT&amp;CK Threat Intelligence">
+<meta name="twitter:description" content="MITRE ATT&amp;CK threat intelligence reference: tactics, techniques, threat groups, malware and mitigations.">
+<meta name="twitter:image" content="https://ikonstas70.github.io/mitre-attack/share.jpg">
+<link rel="stylesheet" href="/mitre-attack/style.css">
+<style>
+  .series-head { text-align: center; margin: 8px 0 36px; }
+  .series-head h1 { font-size: 2.4rem; margin-bottom: 12px; }
+  .series-head h1 em { color: var(--accent); font-style: italic; }
+  .part { display: flex; align-items: baseline; gap: 14px; margin: 40px 0 14px; }
+  .part .num { font-family: var(--serif); color: var(--accent); font-size: 0.9rem; letter-spacing: 0.2em; }
+  .part h2 { margin: 0; font-size: 1.0rem; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--sans); color: var(--fg-dim); font-weight: 500; }
+  .part::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .chapter { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0 10px; text-decoration: none; }
+  .chapter .idx { font-family: var(--serif); font-size: 1.7rem; color: var(--accent-dim); }
+  details.item { border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: var(--card); }
+  details.item summary { cursor: pointer; }
+  details.item summary b { color: var(--accent); font-family: var(--mono); font-size: .85rem; margin-right: 6px; }
+  .meta { color: var(--fg-dim); font-size: .82rem; }
+  .chips a { display: inline-block; margin: 2px 4px 2px 0; padding: 1px 7px; border: 1px solid var(--border); border-radius: 10px; font-size: .78rem; text-decoration: none; }
+  .filter { width: 100%; padding: 10px 12px; margin: 6px 0 14px; background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 8px; font-size: .95rem; }
+  .notice { color: var(--fg-dim); font-size: .75rem; margin-top: 10px; }
+  ul.why, ol.why { margin: 0; padding-left: 1.2em; line-height: 1.65; }
+  ul.why li, ol.why li { margin: 6px 0; }
+  ul.why b, ol.why b { color: var(--fg); }
+  
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/mitre-attack/">MITRE ATT&amp;CK<em>.</em></a>
+    <div class="tagline">Threat Intelligence &middot; Adversary Tactics, Techniques &amp; Groups</div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a class="active" href="/mitre-attack/">Overview</a>
+      <a href="/mitre-attack/tactics.html">Tactics</a>
+      <a href="/mitre-attack/techniques.html">Techniques</a>
+      <a href="/mitre-attack/groups.html">Groups</a>
+      <a href="/mitre-attack/software.html">Software</a>
+      <a href="/mitre-attack/mitigations.html">Mitigations</a>
+      <a href="https://ikonstas70.github.io/">Home &#8593;</a>
+    </nav>
+  </header>
+  <main>
+<img class="hero-banner" src="/mitre-attack/banner.jpg" width="1400" height="280" alt="Close-up of an integrated circuit beside source code">
+<div class="series-head"><h1>MITRE ATT&amp;CK <em>Threat Intelligence</em></h1><p class="section-intro">A navigable reference to the MITRE ATT&amp;CK&reg; Enterprise knowledge base: how adversaries operate, who they are, the tools they use and how to defend against them. Every entry links to its MITRE page.</p></div>
+<figure class="video" style="margin:0 0 32px"><video controls preload="none" playsinline poster="/mitre-attack/media/mitre-main.jpg" style="width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#000"><source src="/mitre-attack/media/mitre-main.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/mitre-attack/media/mitre-main.vtt" default></video><figcaption class="meta" style="margin-top:8px">MITRE ATT&amp;CK explained: how real attackers operate, in eight illustrated scenes. Narrated (synthetic voice), with captions.</figcaption></figure>
+<div class="part"><span class="num">I</span><h2>What It Is</h2></div><div class="card"><p><b>MITRE ATT&amp;CK&reg;</b> is a free, global knowledge base of how real attackers operate, built by the non-profit MITRE Corporation from public reports of actual intrusions. It catalogs their <b>goals</b> (tactics), their <b>methods</b> (techniques), <b>who</b> uses them (threat groups), <b>what</b> they use (malware and tools), and <b>how to stop</b> them (mitigations). This site presents that knowledge base in one cross-linked, searchable place.</p></div><div class="part"><span class="num">II</span><h2>Why It Matters</h2></div><div class="card"><ul class="why"><li><b>Attackers repeat themselves.</b> The same few hundred techniques appear in breach after breach. Know them, and defense stops being guesswork.</li><li><b>One shared language.</b> “T1566 Phishing” means the same thing to your analyst, your vendor and your auditor.</li><li><b>Spend where it counts.</b> See which techniques most groups use, and which defenses stop the most of them.</li></ul></div><div class="part"><span class="num">III</span><h2>Who It’s For</h2></div><div class="card"><ul class="why"><li><b>Security analysts &amp; threat hunters</b> — turn an alert into “which technique, which group, what next.”</li><li><b>IT &amp; network engineers</b> — find the controls (MFA, segmentation, patching) that block the most attacks.</li><li><b>Managers, CISOs &amp; business owners</b> — understand who attacks organizations like yours, and why the basics matter.</li><li><b>Auditors &amp; compliance teams</b> — tie controls to real adversary behavior in risk assessments.</li><li><b>Students &amp; certification candidates</b> — CISSP, CCIE Security, Security+: study how real attacks work.</li></ul></div><div class="part"><span class="num">IV</span><h2>How to Use It</h2></div><div class="card"><ol class="why"><li><b>Got an alert?</b> Open <a href="/mitre-attack/techniques.html">Techniques</a> and type its ID (e.g. T1110).</li><li><b>Researching a threat actor?</b> Open <a href="/mitre-attack/groups.html">Groups</a> and search any name or alias.</li><li><b>Planning defenses?</b> Start with <a href="#defend-first">Defend First</a> below, then <a href="/mitre-attack/mitigations.html">Mitigations</a>.</li></ol></div>
+<div class="part"><span class="num">V</span><h2>Explore</h2></div>
+<a class="card chapter" href="/mitre-attack/tactics.html"><span class="idx">01</span><div><h3>Tactics</h3><p>The 14 adversary goals, from reconnaissance to impact.</p><span class="date">Updated 2026-11-06</span></div></a>
+<a class="card chapter" href="/mitre-attack/techniques.html"><span class="idx">02</span><div><h3>Techniques</h3><p>750 techniques and sub-techniques, with mitigations and who uses them.</p><span class="date">Updated 2026-11-06</span></div></a>
+<a class="card chapter" href="/mitre-attack/groups.html"><span class="idx">03</span><div><h3>Threat Groups</h3><p>150 tracked adversary groups: aliases, software, techniques.</p><span class="date">Updated 2026-11-06</span></div></a>
+<a class="card chapter" href="/mitre-attack/software.html"><span class="idx">04</span><div><h3>Malware &amp; Tools</h3><p>637 malware families and tools and what they do.</p><span class="date">Updated 2026-11-06</span></div></a>
+<a class="card chapter" href="/mitre-attack/mitigations.html"><span class="idx">05</span><div><h3>Mitigations</h3><p>43 current defensive categories mapped to the techniques they counter.</p><span class="date">Updated 2026-11-06</span></div></a>
+<div class="part" id="defend-first"><span class="num">VI</span><h2>Defend First</h2></div><p class="meta">The mitigations that counter the most techniques — the highest-value controls to get right.</p><div class="chips"><a href="/mitre-attack/mitigations.html#M1026">Privileged Account Management (105 techniques)</a><a href="/mitre-attack/mitigations.html#M1018">User Account Management (89 techniques)</a><a href="/mitre-attack/mitigations.html#M1056">Pre-compromise (82 techniques)</a><a href="/mitre-attack/mitigations.html#M1047">Audit (78 techniques)</a><a href="/mitre-attack/mitigations.html#M1038">Execution Prevention (66 techniques)</a><a href="/mitre-attack/mitigations.html#M1042">Disable or Remove Feature or Program (59 techniques)</a><a href="/mitre-attack/mitigations.html#M1022">Restrict File and Directory Permissions (56 techniques)</a><a href="/mitre-attack/mitigations.html#M1031">Network Intrusion Prevention (55 techniques)</a><a href="/mitre-attack/mitigations.html#M1040">Behavior Prevention on Endpoint (46 techniques)</a><a href="/mitre-attack/mitigations.html#M1027">Password Policies (44 techniques)</a></div>
+<div class="part"><span class="num">VII</span><h2>Most Capable Groups</h2></div><div class="chips"><a href="/mitre-attack/groups.html#G0032">Lazarus Group (91)</a><a href="/mitre-attack/groups.html#G0094">Kimsuky (89)</a><a href="/mitre-attack/groups.html#G0007">APT28 (86)</a><a href="/mitre-attack/groups.html#G0050">APT32 (78)</a><a href="/mitre-attack/groups.html#G0059">Magic Hound (77)</a><a href="/mitre-attack/groups.html#G0034">Sandworm Team (67)</a><a href="/mitre-attack/groups.html#G0010">Turla (66)</a><a href="/mitre-attack/groups.html#G0096">APT41 (60)</a><a href="/mitre-attack/groups.html#G0114">Chimera (59)</a><a href="/mitre-attack/groups.html#G0069">MuddyWater (59)</a></div>
+<div class="part"><span class="num">VIII</span><h2>Most Used Techniques</h2></div><div class="chips"><a href="/mitre-attack/techniques.html#T1105">T1105 Ingress Tool Transfer (71 groups)</a><a href="/mitre-attack/techniques.html#T1027">T1027 Obfuscated Files or Information (49 groups)</a><a href="/mitre-attack/techniques.html#T1082">T1082 System Information Discovery (38 groups)</a><a href="/mitre-attack/techniques.html#T1083">T1083 File and Directory Discovery (37 groups)</a><a href="/mitre-attack/techniques.html#T1203">T1203 Exploitation for Client Execution (37 groups)</a><a href="/mitre-attack/techniques.html#T1005">T1005 Data from Local System (33 groups)</a><a href="/mitre-attack/techniques.html#T1016">T1016 System Network Configuration Discovery (33 groups)</a><a href="/mitre-attack/techniques.html#T1078">T1078 Valid Accounts (33 groups)</a><a href="/mitre-attack/techniques.html#T1057">T1057 Process Discovery (32 groups)</a><a href="/mitre-attack/techniques.html#T1033">T1033 System Owner/User Discovery (30 groups)</a></div>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis (John) Konstas &middot; <a href="https://ikonstas70.github.io/">ikonstas70.github.io</a> &middot; <a href="https://github.com/ikonstas70/mitre-attack">github.com/ikonstas70/mitre-attack</a></p>
+    <p class="rights">&copy; 2026 Ioannis Alexander Konstas, IT Solutions USA, Corp. All rights reserved. The videos, narration, visuals, analysis and page design are original works: no reuse, re-upload or redistribution without written permission. MITRE ATT&amp;CK data itself remains the property of The MITRE Corporation (see notice below). Educational content only, not professional or legal advice.</p>
+    <p class="notice">Contains MITRE ATT&amp;CK&reg; content &copy; The MITRE Corporation, used under MITRE's public <a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/">ATT&amp;CK&reg; Terms of Use</a>, which grant everyone a non-exclusive, royalty-free license to use ATT&amp;CK&reg; for research, development, and commercial purposes, provided MITRE's copyright and this license are reproduced. MITRE ATT&amp;CK&reg; and ATT&amp;CK&reg; are registered trademarks of The MITRE Corporation. This site is independent and is not affiliated with or endorsed by MITRE. Source: <a href="https://attack.mitre.org/">attack.mitre.org</a>.</p>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('input.filter').forEach(function (box) {
+  box.addEventListener('input', function () {
+    var v = box.value.toLowerCase();
+    document.querySelectorAll('details.item').forEach(function (d) { d.style.display = d.textContent.toLowerCase().indexOf(v) >= 0 ? '' : 'none'; });
+  });
+});
+if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') t.open = true; }
+</script>
+</body>
+</html>

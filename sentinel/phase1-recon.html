@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTINEL Detection Coverage — Phase 1: Reconnaissance</title>
+<link rel="canonical" href="https://blog.konstas.us/sentinel/phase1-recon">
+<meta name="description" content="SENTINEL Detection Coverage, Phase 1 of 10 — a sanitized command log and the detections each step is built to generate.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Konstas — Engineering Notes">
+<meta property="og:title" content="SENTINEL Detection Coverage — Phase 1: Reconnaissance"><meta property="og:description" content="SENTINEL Detection Coverage, Phase 1 of 10 — a sanitized command log and the detections each step is built to generate.">
+<meta property="og:url" content="https://blog.konstas.us/sentinel/phase1-recon">
+<link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"><style>
+:root{--bg:hsl(0 0% 4%);--bg-2:hsl(0 0% 6.5%);--border:hsl(0 0% 13%);--fg:hsl(0 0% 97%);
+--dim:hsl(0 0% 64%);--faint:hsl(0 0% 46%);--accent:hsl(43 45% 56%);--accent-soft:hsl(43 45% 56% / .12);
+--code:hsl(0 0% 8%);--serif:"Playfair Display",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"Menlo","SF Mono",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.68;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.site{padding-block:26px 0}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.4rem;color:var(--fg);text-decoration:none}
+.brand em{color:var(--accent);font-style:normal}
+.back{display:inline-block;margin-top:6px;color:var(--faint);font-size:.82rem;text-decoration:none;letter-spacing:.04em}
+.back:hover{color:var(--accent)}
+.phasebar{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:26px 0 2px}
+article{padding-block:4px 60px}
+h1{font-family:var(--serif);font-size:2.05rem;font-weight:800;line-height:1.12;margin:.1em 0 .5em;text-wrap:balance}
+h2{font-family:var(--sans);font-size:1.15rem;font-weight:700;margin:34px 0 10px;color:var(--fg);border-top:1px solid var(--border);padding-top:22px}
+h3{font-size:1.02rem;font-weight:650;color:var(--accent);margin:22px 0 6px}
+p{margin:0 0 15px;color:hsl(0 0% 83%)}
+p.note{color:var(--faint);font-size:.9rem;font-style:italic;border-left:2px solid var(--accent-soft);padding-left:14px}
+ul{margin:0 0 16px 20px;color:hsl(0 0% 83%)}li{margin:5px 0}
+strong{color:var(--fg)}em{color:hsl(0 0% 88%)}
+code{font-family:var(--mono);background:var(--code);padding:2px 6px;border-radius:3px;font-size:.84em;color:hsl(43 35% 70%)}
+pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:0 0 16px}
+pre code{background:none;padding:0;color:hsl(0 0% 86%);font-size:.86em;line-height:1.55}
+hr{border:0;height:1px;background:linear-gradient(90deg,var(--accent-soft),transparent);margin:26px 0}
+.tbl{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg-2);color:var(--accent);font-weight:600;letter-spacing:.02em}
+td{color:hsl(0 0% 82%)}
+footer{border-top:1px solid var(--border);margin-top:20px;padding-block:22px 46px;color:var(--faint);font-size:.8rem}
+footer a{color:var(--accent);text-decoration:none}
+</style></head><body>
+<div class="wrap">
+<header class="site"><a class="brand" href="/">Konstas<em>.</em> Engineering Notes</a><br>
+<a class="back" href="/sentinel/">&larr; SENTINEL Detection Coverage &middot; all 10 phases</a></header>
+<article>
+<div class="phasebar">SENTINEL Detection Coverage &middot; Phase 1 of 10</div>
+<h1>SENTINEL Detection Coverage — Phase 1: Reconnaissance</h1>
+<p class="note"><em>Command log for blog.konstas.us. All addresses sanitized: target <code>10.0.0.50</code>, attacker <code>10.0.0.10</code>. No real lab IPs, hostnames, usernames, or MACs appear here.</em></p>
+<p>Reconnaissance is the attacker&#x27;s first move — before spending effort on a host, you find out which services it actually exposes. These are the exact steps run against a hardened workstation from an assumed-breach position on the internal segment, and the detection each one is meant to generate.</p>
+<figure data-sentinel-video-embed style="margin:0 0 22px"><video controls preload="metadata" poster="/sentinel/media/part-01-recon-gold.jpg?v=1" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#000;display:block"><source src="/sentinel/media/part-01-recon.mp4?v=1" type="video/mp4"><track kind="captions" src="/sentinel/media/part-01-recon.vtt" srclang="en" label="English" default>Your browser does not support embedded video. <a href="/sentinel/media/part-01-recon.mp4?v=1" style="color:var(--accent)">Download the video</a>.</video><figcaption style="color:var(--faint);font-size:.82rem;margin-top:8px">Narrated walkthrough — Emma voice. Synthetic narration; sanitized lab footage.</figcaption></figure>
+<hr>
+<h3>1. Host liveness</h3>
+<pre><code>ping -c 3 10.0.0.50</code></pre>
+<p class="note"><strong>Result:</strong> <code>3 packets transmitted, 0 received, 100% packet loss</code>. The host&#x27;s firewall drops ICMP, so every subsequent scan uses <code>-Pn</code> (skip the ping check and treat the host as up).</p>
+<h3>2. Full TCP service discovery</h3>
+<pre><code># top-1000 connect scan with version + default scripts
+nmap -Pn -sT -sV -sC --top-ports 1000 -T4 -v 10.0.0.50
+
+# full 65535-port sweep
+nmap -Pn -sT -p- -T4 --min-rate 2500 --max-retries 1 -v --open 10.0.0.50</code></pre>
+<p class="note"><strong>Result:</strong> only <strong>5</strong> ports open — <code>5000, 7000, 9094, 9095, 61686</code> — all <code>tcpwrapped</code>. The remaining <strong>65530</strong> ports return no response (silently filtered). A connect scan (<code>-sT</code>) is used because it needs no root privileges.</p>
+<h3>3. Fingerprinting the open ports</h3>
+<pre><code>nmap -Pn -sT -sV --script banner -p 5000,7000,9094,9095,61686 10.0.0.50
+curl -s -m 5 http://10.0.0.50:5000/   # (repeat per port)
+whatweb http://10.0.0.50:5000/</code></pre>
+<p class="note"><strong>Result:</strong> every port completes the TCP handshake and then closes before sending any application data — the definition of <code>tcpwrapped</code>. <code>curl</code> returns empty; <code>whatweb</code> reports a broken pipe. No banner, no version, nothing for a web/SMB/DB tool to engage.</p>
+<hr>
+<h2>What SENTINEL is built to catch</h2>
+<div class="tbl"><table><thead><tr><th>Technique</th><th>Tool</th><th>Signature it generates</th></tr></thead><tbody><tr><td>TCP connect scan (65k ports)</td><td>nmap</td><td>Single source touching hundreds of ports in seconds → <strong>Snort/Suricata <code>sfPortscan</code></strong></td></tr><tr><td>Service / NSE fingerprint</td><td>nmap <code>-sV -sC</code></td><td>Signatured probe traffic to each open port</td></tr><tr><td>Correlation</td><td>—</td><td><strong>Wazuh/OSSEC</strong> firewall-log correlation: a burst of denied connects from one source</td></tr></tbody></table></div>
+<p class="note"><em>Detection-console confirmation (which rule actually fired) to be filled from the live SENTINEL/Snort/Wazuh review.</em></p>
+<h2>Takeaways</h2>
+<ul><li><strong>Filtered is not closed.</strong> A host that stays silent makes the attacker&#x27;s first move expensive — the silence itself is a defensive signal.</li><li><strong><code>tcpwrapped</code> denies fingerprinting.</strong> The handshake completes but the service never speaks, so version detection comes back empty.</li><li><strong>The scan is loud.</strong> Surviving reconnaissance and detecting it are two separate wins; this series is about the second one.</li></ul>
+<hr>
+<p class="note"><em>Konstas &mdash; Engineering Notes · SENTINEL Detection Coverage series · Phase 1 of 10. Authorized lab testing against equipment we own.</em></p>
+</article>
+<footer>Konstas &mdash; Engineering Notes &middot; <a href="/sentinel/">SENTINEL series index</a> &middot; Authorized lab testing against equipment we own. All addresses sanitized.</footer>
+</div></body></html>

@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.137
+Mitigations are the defenses: the controls that stop or limit a technique.
+
+2
+00:00:05.487 --> 00:00:09.093
+This reference lists two hundred and sixty seven mitigation entries.
+
+3
+00:00:11.200 --> 00:00:13.867
+Forty three are current mitigation categories.
+
+4
+00:00:14.217 --> 00:00:20.595
+The other two hundred and twenty four are older technique level notes that MITRE has retired, kept here for reference.
+
+5
+00:00:22.700 --> 00:00:26.988
+The value is in the mapping. Each category counters many techniques at once,
+
+6
+00:00:27.338 --> 00:00:30.879
+so a few strong controls cover a large part of the attack surface.
+
+7
+00:00:33.000 --> 00:00:38.803
+Privileged Account Management counters one hundred and five techniques, User Account Management eighty nine,
+
+8
+00:00:39.153 --> 00:00:41.926
+Pre-compromise eighty two, and Audit seventy eight.
+
+9
+00:00:44.033 --> 00:00:49.388
+Then Execution Prevention, with sixty six, Disabling unneeded features with fifty nine,
+
+10
+00:00:49.738 --> 00:00:54.922
+Restricting file permissions with fifty six, and Network Intrusion Prevention with fifty five.
+
+11
+00:00:57.033 --> 00:01:00.660
+The pattern is clear: identity and least privilege come first.
+
+12
+00:01:01.010 --> 00:01:05.490
+Control who can be an administrator, and most of the knowledge base gets harder to use.
+
+13
+00:01:07.600 --> 00:01:12.805
+Start with the controls that counter the most techniques, then fill the gaps for the groups that target you.
+
+14
+00:01:13.155 --> 00:01:15.993
+The full mapping, linked to MITRE, is in the reference.

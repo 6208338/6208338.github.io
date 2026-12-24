@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.772
+Part three. The four gamma matrices, entry by entry.
+
+2
+00:00:04.122 --> 00:00:08.687
+We build them from the Pauli matrices, and read every one of their sixty four entries.
+
+3
+00:00:10.800 --> 00:00:14.725
+Start with the two by two identity, and the three Pauli matrices.
+
+4
+00:00:15.075 --> 00:00:24.249
+Sigma one swaps the two components. Sigma two does the same, with factors of minus i and i. Sigma three leaves them in place, but flips the sign of the second.
+
+5
+00:00:24.599 --> 00:00:28.759
+Each one squared gives the identity, and any two different ones anticommute.
+
+6
+00:00:29.109 --> 00:00:37.663
+Multiplied in order, sigma one times sigma two gives i times sigma three. Together they are the mathematics of spin one half in three dimensions.
+
+7
+00:00:39.767 --> 00:00:45.953
+A four by four matrix can be read as four two by two blocks: upper left, upper right, lower left and lower right.
+
+8
+00:00:46.303 --> 00:00:55.690
+In the standard representation, the one Dirac used, gamma zero has the identity in the upper left, minus the identity in the lower right, and zeros elsewhere.
+
+9
+00:00:56.040 --> 00:01:03.656
+Each space matrix, gamma k, has sigma k in the upper right, minus sigma k in the lower left, and zeros in the diagonal blocks.
+
+10
+00:01:05.767 --> 00:01:12.721
+Gamma zero, the time matrix. Its diagonal reads one, one, minus one, minus one. Every other entry is zero.
+
+11
+00:01:13.071 --> 00:01:19.791
+The upper two components will turn out to be the large ones for an electron at rest. The lower two are tied to negative energy.
+
+12
+00:01:20.141 --> 00:01:26.157
+Squared, it gives the identity: one times one is one, and minus one times minus one is also one.
+
+13
+00:01:26.507 --> 00:01:32.161
+It is real, and equal to its own conjugate transpose. In physics language, it is Hermitian.
+
+14
+00:01:34.267 --> 00:01:41.392
+Gamma one, for the x direction. The upper right block is sigma one, giving ones along the anti-diagonal in rows one and two.
+
+15
+00:01:41.742 --> 00:01:45.497
+The lower left block is minus sigma one, giving the two minus ones.
+
+16
+00:01:45.847 --> 00:01:55.404
+So the matrix is anti-diagonal: zero, zero, zero, one; zero, zero, one, zero; zero, minus one, zero, zero; minus one, zero, zero, zero.
+
+17
+00:01:55.754 --> 00:02:00.469
+Squared, it gives minus the identity. That minus sign will matter a great deal.
+
+18
+00:02:02.600 --> 00:02:12.285
+Gamma two, for the y direction, is built from sigma two, so its entries are imaginary: minus i and i in the upper right block, and i and minus i in the lower left.
+
+19
+00:02:12.635 --> 00:02:23.174
+It is the only one of the four that is not real. That is a feature of this representation, not of nature, and in part eight we will see it play a special role in turning matter into antimatter.
+
+20
+00:02:23.524 --> 00:02:29.817
+Squared, it also gives minus the identity, because the blocks multiply as sigma two times minus sigma two.
+
+21
+00:02:31.933 --> 00:02:39.315
+Gamma three, for the z direction, uses sigma three: one and minus one in the upper right block, minus one and one in the lower left.
+
+22
+00:02:39.665 --> 00:02:44.465
+Again the diagonal blocks are empty, and again its square is minus the identity.
+
+23
+00:02:44.815 --> 00:02:51.449
+So the pattern is: the time matrix squares to plus one, and each of the three space matrices squares to minus one.
+
+24
+00:02:53.567 --> 00:02:58.345
+Here are all four, side by side, exactly as in the standard representation.
+
+25
+00:02:58.695 --> 00:03:07.975
+Their squares are plus one, minus one, minus one, minus one. Remember that pattern of signs: it is the shape of spacetime itself, and it is the subject of part four.
+
+26
+00:03:10.100 --> 00:03:12.041
+Next, part four: the master rule.

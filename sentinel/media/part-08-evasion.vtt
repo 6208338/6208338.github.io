@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.239
+Phase eight: evasion and anti-forensics.
+
+2
+00:00:03.589 --> 00:00:09.327
+Now the attacker turns on the evidence itself — the timestamps and logs an investigator would trust.
+
+3
+00:00:11.433 --> 00:00:13.844
+Anti-forensics is about covering tracks.
+
+4
+00:00:14.194 --> 00:00:19.165
+Backdating a file so it looks old, and scrubbing the one log line that gives the attacker away.
+
+5
+00:00:19.515 --> 00:00:22.501
+We show both on a lab host — and then why they fail.
+
+6
+00:00:24.633 --> 00:00:29.583
+A single touch command rewrites a file’s timestamp, dragging it six years into the past.
+
+7
+00:00:29.933 --> 00:00:33.261
+A grep removes the incriminating line from a copy of the log.
+
+8
+00:00:33.611 --> 00:00:36.277
+On the local disk, the evidence now looks clean.
+
+9
+00:00:38.400 --> 00:00:39.893
+But here is the counter.
+
+10
+00:00:40.243 --> 00:00:43.273
+These tricks only work on evidence the attacker can reach.
+
+11
+00:00:43.623 --> 00:00:49.233
+Send logs to a remote, append-only store, and the scrubbed line still exists where he cannot touch it.
+
+12
+00:00:49.583 --> 00:00:54.063
+File-integrity monitoring fires the instant a timestamp jumps backward.
+
+13
+00:00:56.167 --> 00:00:57.447
+Three takeaways.
+
+14
+00:00:57.797 --> 00:01:00.698
+Anti-forensics attacks the evidence, not the system.
+
+15
+00:01:01.048 --> 00:01:03.971
+It only works where the attacker controls the evidence.
+
+16
+00:01:04.321 --> 00:01:11.233
+Put your logs and integrity data out of reach. In phase nine, the attacker stops hiding and tries to knock the host over.

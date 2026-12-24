@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.577
+Phase seven: exfiltration.
+
+2
+00:00:02.927 --> 00:00:09.882
+Getting data out of a network, hidden inside traffic that looks perfectly ordinary. Every payload here is synthetic.
+
+3
+00:00:12.000 --> 00:00:16.160
+Exfiltration smuggles data through channels a firewall usually trusts.
+
+4
+00:00:16.510 --> 00:00:19.667
+A DNS lookup, a ping, an HTTPS post.
+
+5
+00:00:20.017 --> 00:00:24.668
+We send three harmless, synthetic payloads and watch the signature each one leaves.
+
+6
+00:00:26.800 --> 00:00:32.923
+The DNS channel encodes data as a subdomain label — the lookup fails, but the pattern is the point.
+
+7
+00:00:33.273 --> 00:00:36.643
+The ICMP channel hides bytes inside a ping’s payload.
+
+8
+00:00:36.993 --> 00:00:41.409
+And an ordinary HTTPS post carries a dummy string out over TLS.
+
+9
+00:00:41.759 --> 00:00:44.767
+No real data ever leaves — only the signatures.
+
+10
+00:00:46.900 --> 00:00:48.649
+Here is the detection angle.
+
+11
+00:00:48.999 --> 00:00:53.138
+A defender cannot simply block DNS or ping — the network needs them.
+
+12
+00:00:53.488 --> 00:00:57.733
+The trick is to baseline what normal looks like, then alert on the abnormal.
+
+13
+00:00:58.083 --> 00:01:03.523
+Long high-entropy domain labels, pings that carry data, posts to hosts you have never seen.
+
+14
+00:01:05.633 --> 00:01:06.913
+Three takeaways.
+
+15
+00:01:07.263 --> 00:01:10.549
+Covert channels hide in traffic that looks entirely normal.
+
+16
+00:01:10.899 --> 00:01:13.757
+You cannot block the protocols, but you can profile them.
+
+17
+00:01:14.107 --> 00:01:20.827
+Volume, entropy, and destination give the attacker away. In phase eight, the attacker tries to erase the evidence.

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/information-security/references.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Related Standards &amp; Frameworks — Information Security</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="NIST, DoD, and industry standards mapped to the CCIE Enterprise Infrastructure and CISSP study material, with links to primary sources.">
+<meta name="author" content="Ioannis (John) Alexander Konstas">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/information-security/references.html">
+<meta property="og:title" content="Related Standards &amp; Frameworks — Information Security">
+<meta property="og:description" content="NIST, DoD, and industry standards mapped to the CCIE Enterprise Infrastructure and CISSP study material, with links to primary sources.">
+<meta property="og:image" content="https://ikonstas70.github.io/information-security/hero-chip.jpg">
+<meta property="og:image:secure_url" content="https://ikonstas70.github.io/information-security/hero-chip.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1153">
+<meta property="og:image:height" content="228">
+<meta property="og:image:alt" content="Macro photograph of an integrated circuit die">
+<meta property="og:site_name" content="Information Security Study Notes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Related Standards &amp; Frameworks — Information Security">
+<meta name="twitter:description" content="NIST, DoD, and industry standards mapped to the CCIE Enterprise Infrastructure and CISSP study material, with links to primary sources.">
+<meta name="twitter:image" content="https://ikonstas70.github.io/information-security/hero-chip.jpg">
+<link rel="stylesheet" href="/information-security/style.css">
+<style>
+  .ref-map { color: var(--accent-dim); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/information-security/">Information Security<em>.</em></a>
+    <div class="tagline">CCIE Enterprise Infrastructure &middot; CISSP &middot; Study Notes &amp; Review</div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/information-security/">Overview</a>
+      <a href="/information-security/ccie-enterprise-infrastructure-v1-1-blueprint.html">CCIE Blueprint</a>
+      <div class="nav-dropdown">
+        <a href="/information-security/cissp/" tabindex="0">CISSP</a>
+        <div class="dropdown-menu">
+          <a href="/information-security/cissp-exam-outline.html">Study Blueprint</a>
+          <a href="/information-security/cissp/domain-1-security-and-risk-management.html">1. Security &amp; Risk Management</a>
+          <a href="/information-security/cissp/domain-2-asset-security.html">2. Asset Security</a>
+          <a href="/information-security/cissp/domain-3-security-architecture-and-engineering.html">3. Architecture &amp; Engineering</a>
+          <a href="/information-security/cissp/domain-4-communication-and-network-security.html">4. Communication &amp; Network Security</a>
+          <a href="/information-security/cissp/domain-5-identity-and-access-management.html">5. Identity &amp; Access Management</a>
+          <a href="/information-security/cissp/domain-6-security-assessment-and-testing.html">6. Security Assessment &amp; Testing</a>
+          <a href="/information-security/cissp/domain-7-security-operations.html">7. Security Operations</a>
+          <a href="/information-security/cissp/domain-8-software-development-security.html">8. Software Development Security</a>
+        </div>
+      </div>
+      <a href="/information-security/references.html">References</a>
+      <a href="https://ikonstas70.github.io/">Konstas.Engineering Notes &#8593;</a>
+    </nav>
+  </header>
+
+  <main>
+    <img class="hero-banner" src="/information-security/hero-chip.jpg" alt="Macro photograph of an integrated circuit die">
+    <span class="tag">Reference</span>
+    <h1>Related Standards &amp; Frameworks</h1>
+    <p class="meta">Reference &middot; Ioannis (John) Alexander Konstas</p>
+
+    <p>The CCIE and CISSP material doesn't exist in a vacuum &mdash; most of it is a practitioner's-eye view of standards that government and industry already formalized. This page maps the ones most worth knowing by name to the domain or topic they back up, with a link to the primary source rather than a summary.</p>
+
+    <h2>Governance, risk, and the RMF</h2>
+    <ul>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/37/r2/final">NIST SP 800-37 Rev. 2</a> &mdash; the Risk Management Framework itself: categorize, select, implement, assess, authorize, monitor. <span class="ref-map">&rarr; CISSP Domain 1</span></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final">NIST SP 800-30 Rev. 1</a> &mdash; how to actually conduct a risk assessment; pairs with the SLE/ALE/ARO math. <span class="ref-map">&rarr; CISSP Domain 1</span></li>
+      <li><a href="https://csrc.nist.gov/pubs/fips/199/final">FIPS 199</a> &mdash; standardizes security categorization (low/moderate/high impact) that RMF categorization is built on. <span class="ref-map">&rarr; CISSP Domain 1</span></li>
+      <li><a href="https://csrc.nist.gov/pubs/fips/200/final">FIPS 200</a> &mdash; minimum security requirements that map to an SP 800-53 control baseline. <span class="ref-map">&rarr; CISSP Domain 1</span></li>
+      <li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework (CSF)</a> &mdash; the widely adopted Identify/Protect/Detect/Respond/Recover structure for organizing a security program. <span class="ref-map">&rarr; CISSP Domain 1</span></li>
+    </ul>
+
+    <h2>Controls and secure architecture</h2>
+    <ul>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5</a> &mdash; the actual control catalog; what a "baseline" in Domain 2 concretely consists of. <span class="ref-map">&rarr; CISSP Domains 1&ndash;3</span></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final">NIST SP 800-53A Rev. 5</a> &mdash; the assessment procedures for those controls: how you actually verify a control is implemented, not just documented. <span class="ref-map">&rarr; CISSP Domain 6</span></li>
+      <li><a href="https://www.commoncriteriaportal.org/">Common Criteria (ISO/IEC 15408)</a> &mdash; the evaluation standard behind Protection Profiles and EAL ratings. <span class="ref-map">&rarr; CISSP Domain 3</span></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207</a> &mdash; Zero Trust Architecture, the formal version of "never trust, always verify." <span class="ref-map">&rarr; CISSP Domains 3&ndash;4</span></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/171/r3/final">NIST SP 800-171 Rev. 3</a> &mdash; protecting Controlled Unclassified Information on non-federal systems; the standard defense contractors are assessed against. <span class="ref-map">&rarr; CISSP Domains 1&ndash;3</span></li>
+    </ul>
+
+    <h2>Cryptography and network security</h2>
+    <p>The direct overlap between the two tracks &mdash; the same crypto/IPsec material shows up as exam-topic detail on the CCIE side and as design principle on the CISSP side.</p>
+    <ul>
+      <li><a href="https://csrc.nist.gov/publications/detail/fips/140/3/final">FIPS 140-3</a> &mdash; security requirements for cryptographic modules; the standard behind "FIPS-validated" crypto claims. <span class="ref-map">&rarr; CISSP Domain 3 &middot; CCIE 1.5/3.3 (crypto, IPsec/IKEv2)</span></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/77/r1/final">NIST SP 800-77 Rev. 1</a> &mdash; Guide to IPsec VPNs: AH vs. ESP, transport vs. tunnel mode, IKE negotiation. <span class="ref-map">&rarr; CISSP Domain 4 &middot; CCIE 3.3 (DMVPN, IPsec/IKEv2)</span></li>
+    </ul>
+
+    <h2>Asset and data handling</h2>
+    <ul>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/88/r1/final">NIST SP 800-88 Rev. 1</a> &mdash; the clear/purge/destroy sanitization standard referenced directly in the domain notes. <span class="ref-map">&rarr; CISSP Domain 2</span></li>
+    </ul>
+
+    <h2>Identity and access</h2>
+    <ul>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/63/4/final">NIST SP 800-63-4</a> &mdash; Digital Identity Guidelines: identity proofing, authenticator assurance levels, and federation assurance levels behind any serious MFA/IAM design. <span class="ref-map">&rarr; CISSP Domain 5</span></li>
+    </ul>
+
+    <h2>Operations, monitoring, and incident response</h2>
+    <ul>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/61/r2/final">NIST SP 800-61 Rev. 2</a> &mdash; the Computer Security Incident Handling Guide the domain notes' incident lifecycle is aligned to. <span class="ref-map">&rarr; CISSP Domain 7</span></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/137/final">NIST SP 800-137</a> &mdash; Information Security Continuous Monitoring; the formal basis for "detective controls" as an ongoing program, not a one-time audit. <span class="ref-map">&rarr; CISSP Domain 7</span></li>
+    </ul>
+
+    <h2>Software development</h2>
+    <ul>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218</a> &mdash; the Secure Software Development Framework (SSDF): practices for building security into the SDLC rather than testing for it afterward. <span class="ref-map">&rarr; CISSP Domain 8</span></li>
+    </ul>
+
+    <h2>DoD-specific</h2>
+    <ul>
+      <li><a href="https://dodiac.dtic.mil/dod-cybersecurity-policy-chart/">DoD Cybersecurity Policy Chart</a> &mdash; a single-page map of the entire DoD cybersecurity policy landscape (strategy, RMF, ICAM, CND, acquisition, workforce), color-coded by originating authority with direct links to each source document. This page's DoD/NIST picks above were selected against it; it's the better starting point for anything not already listed here. Maintained by DoDIAC/CSIAC, updated regularly (last updated April 2025).</li>
+      <li><strong>DoD 8140.01</strong> (Cyberspace Workforce Management, superseding the older DoD 8570.01-M) &mdash; the policy that names CISSP as an approved baseline certification for IAM Level II/III and IASAE workforce roles. It's the actual reason CISSP shows up as a hard requirement in DoD/defense-contractor job postings, and it's on the chart above under workforce policy. The DoD Cyber Workforce Framework tool that applies it to specific roles sits behind CAC/PKI authentication, so it isn't independently linkable from a public page.</li>
+      <li><a href="https://public.cyber.mil/">public.cyber.mil</a> &mdash; DoD Cyber Exchange, the public-facing index of current DoD cybersecurity policy, instructions, and STIGs.</li>
+    </ul>
+
+    <p><a href="/information-security/">&larr; Back to Information Security</a></p>
+  </main>
+
+  <footer class="site">
+    <p>&copy; 2026 Ioannis (John) Konstas &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+</body>
+</html>

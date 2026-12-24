@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.215
+Part six. The rulebook.
+
+2
+00:00:02.565 --> 00:00:08.837
+Hermiticity, the adjoint, the current, gamma five, and the trace rules that turn calculations into bookkeeping.
+
+3
+00:00:10.967 --> 00:00:21.548
+Take the conjugate transpose of each matrix: flip it across the diagonal, and replace i with minus i. Here is gamma two: its conjugate transpose is minus gamma two.
+
+4
+00:00:21.898 --> 00:00:32.053
+Gamma zero is unchanged: it is Hermitian. Each space gamma becomes minus itself: they are anti-Hermitian. This also follows from their squares, plus one and minus one.
+
+5
+00:00:32.403 --> 00:00:37.288
+Both facts fit in one line: gamma mu dagger equals gamma zero, gamma mu, gamma zero.
+
+6
+00:00:39.400 --> 00:00:49.597
+Because of that, the natural partner of psi is not simply its conjugate transpose, psi dagger, but psi dagger times gamma zero. It is written psi bar, the Dirac adjoint.
+
+7
+00:00:49.947 --> 00:00:54.513
+With it, psi bar psi is the same number for every observer: a Lorentz scalar.
+
+8
+00:00:56.633 --> 00:01:08.324
+Now the payoff for Dirac's first goal. The current j mu equals psi bar gamma mu psi, and the Dirac equation guarantees it is conserved: what flows out of a region is exactly what is lost inside.
+
+9
+00:01:08.674 --> 00:01:17.890
+Its time component is psi bar gamma zero psi. Since gamma zero squared is one, that is psi dagger psi: the sum of the squared sizes of the four components.
+
+10
+00:01:18.240 --> 00:01:22.869
+A sum of squares can never be negative. The problem that sank Klein–Gordon is gone.
+
+11
+00:01:23.219 --> 00:01:35.678
+To be fair, in the full quantum field theory this current becomes the electric charge density, which can have either sign, because it counts electrons and positrons. For a single electron, it is a valid probability.
+
+12
+00:01:37.800 --> 00:01:43.432
+Multiply all four gammas together, and include a factor of i. The result is called gamma five.
+
+13
+00:01:43.782 --> 00:01:52.614
+In the standard representation it has the identity in both off-diagonal blocks. It squares to one, and it anticommutes with each of the four gammas.
+
+14
+00:01:52.964 --> 00:02:05.892
+Its eigenvalues, plus one and minus one, define chirality, or handedness. The combinations one minus gamma five over two, and one plus gamma five over two, pick out the left-handed and right-handed parts of psi.
+
+15
+00:02:06.242 --> 00:02:18.807
+Nature uses this. The weak nuclear force acts only on the left-handed parts of particles, a discovery of 1956 and 1957, when parity was found to be violated.
+
+16
+00:02:20.933 --> 00:02:30.597
+Products of gammas give exactly sixteen independent matrices: the identity, the four gammas, six products of two different gammas, four products of three, and gamma five.
+
+17
+00:02:30.947 --> 00:02:42.169
+One plus four plus six plus four plus one is sixteen, the number of entries in a four by four matrix. So these sixteen are a complete basis: any four by four matrix is a combination of them.
+
+18
+00:02:42.519 --> 00:02:51.777
+Sandwiched between psi bar and psi, they give the five kinds of quantity a Dirac particle can carry: scalar, vector, tensor, axial vector and pseudoscalar.
+
+19
+00:02:53.900 --> 00:03:02.241
+When physicists calculate how often particles scatter, they end up taking traces of products of gammas: the sum of the diagonal entries.
+
+20
+00:03:02.591 --> 00:03:11.850
+The rules follow from the master rule alone. The trace of the identity is four. The trace of a single gamma is zero, and so is the trace of any odd number of gammas.
+
+21
+00:03:12.200 --> 00:03:21.501
+The trace of two gammas is four times eta mu nu. The trace of four gammas is four times a combination of three products of etas, with signs plus, minus, plus.
+
+22
+00:03:21.851 --> 00:03:26.779
+With these rules, a long calculation of electron scattering becomes careful bookkeeping.
+
+23
+00:03:28.900 --> 00:03:39.204
+Summing over a repeated index gives more shortcuts. Gamma mu times gamma mu, summed, is four times the identity. Gamma mu, gamma nu, gamma mu, summed, is minus two gamma nu.
+
+24
+00:03:39.554 --> 00:03:46.658
+Richard Feynman introduced the slash: p slash means gamma mu p mu. By the master rule, p slash squared is just p squared.
+
+25
+00:03:47.008 --> 00:03:53.131
+In this notation, the whole Dirac equation is: i del slash, minus m, acting on psi, equals zero.
+
+26
+00:03:55.233 --> 00:03:57.175
+Next, part seven: the electron.

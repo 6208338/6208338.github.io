@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.068
+Techniques are how an attacker reaches a goal.
+
+2
+00:00:03.418 --> 00:00:10.970
+This reference holds seven hundred and fifty techniques and sub-techniques, each with the groups that use it and the mitigations that counter it.
+
+3
+00:00:13.100 --> 00:00:14.871
+Every technique has an ID.
+
+4
+00:00:15.221 --> 00:00:17.311
+T one five six six is Phishing.
+
+5
+00:00:17.661 --> 00:00:24.509
+Add a sub-technique number, T one five six six point zero zero one, and it becomes spearphishing with an attachment.
+
+6
+00:00:26.633 --> 00:00:28.788
+One technique can serve several goals.
+
+7
+00:00:29.138 --> 00:00:36.391
+Valid Accounts, T one zero seven eight, appears under initial access, persistence, privilege escalation and defense evasion.
+
+8
+00:00:36.741 --> 00:00:39.600
+Stolen credentials do all four jobs at once.
+
+9
+00:00:41.700 --> 00:00:43.364
+Some techniques are everywhere.
+
+10
+00:00:43.714 --> 00:00:46.914
+Ingress Tool Transfer is used by seventy one groups,
+
+11
+00:00:47.264 --> 00:00:53.216
+Obfuscated Files or Information by forty nine, and System Information Discovery by thirty eight.
+
+12
+00:00:55.333 --> 00:01:00.475
+Notice how many are discovery: files, network configuration, processes and users.
+
+13
+00:01:00.825 --> 00:01:05.987
+After getting in, attackers look around, and that looking around is where defenders can catch them.
+
+14
+00:01:08.100 --> 00:01:14.457
+When an alert fires, find its technique ID, see which groups use it, and apply the mitigations listed beside it.
+
+15
+00:01:14.807 --> 00:01:18.434
+An alert stops being noise, and becomes a step in a known playbook.

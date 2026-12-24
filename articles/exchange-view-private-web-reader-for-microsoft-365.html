@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/articles/exchange-view-private-web-reader-for-microsoft-365">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange View: A Private Web Reader for Microsoft 365 Mailboxes — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="An open-source, self-hosted reader that shows several Exchange Online mailboxes in one quiet interface: one Node.js process, no dependencies, certificate sign-in, loopback only.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/" class="active">Articles</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
+      <a href="/sentinel/">SENTINEL</a>
+      <a href="/series/">Series</a>
+      <a href="/stack">Stack</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+  <main>
+    <span class="tag">Open Source</span>
+    <h1>Exchange View: A Private Web Reader for Microsoft 365 Mailboxes</h1>
+    <p class="meta">Articles &middot; 2026 &middot; Ioannis (John) Konstas</p>
+    <p>Exchange View is a small web application I wrote to read several Microsoft 365 mailboxes in one place, on my own machine, without sending mail through anyone else's service. It is now open source under the MIT license.</p>
+    <p><a href="https://it-solutionsusa.github.io/exchange-view/"><strong>Project page</strong></a> &middot; <a href="https://github.com/it-solutionsusa/exchange-view"><strong>Source code on GitHub</strong></a></p>
+    <figure class="shot"><img src="/articles/exchange-view-all-inboxes.png" alt="Exchange View showing the All inboxes list and an open message" style="width:100%;height:auto;border-radius:8px"><figcaption class="meta" style="text-transform:none;letter-spacing:0">All inboxes, with a message open. The screenshot shows fictional demo data.</figcaption></figure>
+
+    <h2>Why I built it</h2>
+    <p>I look after a handful of mailboxes across more than one domain. Switching between them in a browser tab each was slow, and the junk that Microsoft filed correctly still had to be cleared by hand. I wanted one screen, a calm reading view, and a way to block a sender with one click. I also wanted to know exactly what the software could reach, which meant writing something small enough to read end to end.</p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>All inboxes in one list.</strong> The newest Inbox mail of every mailbox, newest first, each message marked with the mailbox it belongs to.</li>
+      <li><strong>A calm reading view.</strong> A dark reading style replaces each sender's colours and fonts. The original is one click away.</li>
+      <li><strong>The everyday actions.</strong> Reply, reply all, delete, mark unread, search a folder, download attachments, and move Junk back to the Inbox.</li>
+      <li><strong>Sender blocking.</strong> Block an address, or the address and its domain. Your own domains and major providers can never be blocked, and at public mail providers only the single address is blocked.</li>
+      <li><strong>Clear every inbox.</strong> One button moves all Inbox mail to Deleted Items, after a confirmation that shows the count per mailbox.</li>
+      <li><strong>An optional junk job.</strong> It blocks senders that Microsoft verified and filed as Junk, then deletes the Junk. It is off until you turn it on, because it deletes mail permanently.</li>
+    </ul>
+
+    <h2>How it is built</h2>
+    <p>The whole server is one Node.js file that uses only built-in modules, and the whole interface is one HTML file with no external scripts or fonts. There is nothing to install and no supply chain to keep patched.</p>
+    <table>
+      <thead><tr><th>Decision</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>Loopback only, no sign-in page</td><td>Authentication belongs in one place, in front of the service: a VPN or an authenticating proxy. A second, weaker sign-in inside the application would add risk.</td></tr>
+        <tr><td>Certificate sign-in to Microsoft Graph</td><td>No client secret and no user password is stored anywhere.</td></tr>
+        <tr><td>Only the mailboxes you list</td><td>Exchange can limit an application to a named set of mailboxes, so the reader cannot open anything else.</td></tr>
+        <tr><td>No mail on disk</td><td>Messages are fetched when you open them and are never cached.</td></tr>
+        <tr><td>Messages in a sandboxed frame</td><td>Email is untrusted content. Scripts, forms and plugins are removed and cannot run.</td></tr>
+        <tr><td>Remote pictures off by default</td><td>Tracking pixels cannot report that you opened a message.</td></tr>
+        <tr><td>Host and Origin checks on every request</td><td>They stop DNS rebinding and cross-site request forgery.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Running it</h2>
+    <p>You need Node.js 20 or later and a Microsoft 365 tenant where you can register an application.</p>
+    <div class="snippet"><pre style="padding-top:16px">git clone https://github.com/it-solutionsusa/exchange-view.git
+cd exchange-view
+cp config.example.json config.json    <span class="cmt"># then fill it in</span>
+node src/server.mjs</pre></div>
+    <p>The <a href="https://github.com/it-solutionsusa/exchange-view/blob/main/docs/SETUP.md">setup guide</a> covers the certificate, the app registration, the mail permissions and running it as a service. The <a href="https://github.com/it-solutionsusa/exchange-view/blob/main/docs/ARCHITECTURE.md">architecture notes</a> explain each security decision in more detail.</p>
+
+    <div class="callout warn"><strong>What deletes mail.</strong> Blocking a sender permanently deletes that sender's mail from Inbox, Junk Email and Deleted Items in every mailbox, and the junk job deletes Junk permanently once it is switched on. Permanent deletion cannot be undone. Deleting a single message, and the "Delete all" button, only move mail to Deleted Items.</div>
+
+    <h2>Signed and recorded in the Bitcoin blockchain</h2>
+    <p>Every file in a release has a SHA-256 fingerprint. The list of fingerprints is signed, and the fingerprint of that list is recorded in the Bitcoin blockchain through OpenTimestamps. The commits and release tags are signed as well, and GitHub shows them as verified.</p>
+    <p>Anyone can check a copy with one command from the root of a clone:</p>
+    <div class="snippet"><pre style="padding-top:16px">bash PROVENANCE/verify.sh</pre></div>
+    <p>The signing certificate comes from a private root, not one that browsers trust by default. The signature shows that the files match the signed list, and the Bitcoin record shows when that list existed.</p>
+
+    <h2>Limits</h2>
+    <ul>
+      <li>The block list is enforced by the reader. It does not create rules in Exchange, so mail from a blocked sender is still delivered and is removed on the next junk job run or the next block action.</li>
+      <li>The "All inboxes" list shows the newest 50 messages of each mailbox.</li>
+      <li>It reads and replies. It does not compose new messages, manage calendars or handle contacts.</li>
+    </ul>
+
+    <div class="callout"><strong>Links.</strong> Project page: <a href="https://it-solutionsusa.github.io/exchange-view/">it-solutionsusa.github.io/exchange-view</a>. Source, documentation and releases: <a href="https://github.com/it-solutionsusa/exchange-view">github.com/it-solutionsusa/exchange-view</a>. Microsoft 365 and Exchange Online are trademarks of Microsoft; this project is independent and is not affiliated with Microsoft.</div>
+    <p><a href="/">← All articles</a></p>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis (John) Konstas &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+<div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>
+<script>
+(function(){
+  var el=document.getElementById("vc-num");
+  fetch("/api/views?slug=exchange-view-private-web-reader-for-microsoft-365",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(d){ if(d&&typeof d.count==="number") el.textContent=d.count.toLocaleString(); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/articles/device-code-consent-review">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asked for Read-Only, Received the Keys: Device Code Sign-In and Remembered Consent in Microsoft 365 — Konstas Engineering Notes</title>
+<meta name="description" content="A sign-in that asked for one read-only permission returned a token carrying four, two of them directory-wide. How device code sign-in works, why attackers use it, why consent is remembered, and a four-step review in the Microsoft Entra admin centre.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/articles/device-code-consent-review">
+<meta property="og:title" content="Asked for Read-Only, Received the Keys">
+<meta property="og:description" content="Device code sign-in, remembered application consent, and a four-step review in Microsoft 365.">
+<meta property="og:image" content="https://ikonstas70.github.io/articles/device-code-consent-review/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="/style.css">
+<style>
+  figure.fn{margin:22px 0 28px}
+  figure.fn img,figure.fn video{display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000}
+  figure.fn figcaption{margin-top:8px;font-size:.86em;opacity:.75}
+  table.fn{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:.94em}
+  table.fn th,table.fn td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid hsl(43 45% 56% / .22)}
+  table.fn th{font-weight:600;color:hsl(43 45% 62%)}
+  pre{white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/" class="active">Articles</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
+      <a href="/sentinel/">SENTINEL</a>
+      <a href="/series/">Series</a>
+      <a href="/stack">Stack</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <img src="/ioannis-portrait.jpg?v=2" alt="Ioannis (John) Konstas" style="float:left;width:80px;height:80px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .55);margin:6px 24px 10px 0;">
+    <span class="tag">Identity Security</span>
+    <h1>Asked for Read-Only, Received the Keys</h1>
+    <p class="meta" style="clear:none;">Articles &middot; November 2026 &middot; Ioannis (John) Konstas</p>
+    <div style="clear:both;"></div>
+
+    <p>A sign-in was requested with one permission: read the mail in a single mailbox. The token that came back carried four, and two of them reach across the whole directory. Nobody did anything wrong that day. The permissions had been approved long before and then forgotten. This note explains how that happens, why the sign-in method involved is a favourite of attackers, and how to review both in about five minutes.</p>
+
+    <figure class="fn">
+      <video controls playsinline preload="none" poster="/articles/device-code-consent-review/poster.jpg">
+        <source src="/articles/device-code-consent-review/asked-for-read-only.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="/articles/device-code-consent-review/asked-for-read-only.vtt" default>
+        Your browser does not support embedded video.
+        <a href="/articles/device-code-consent-review/asked-for-read-only.mp4">Download the video (MP4)</a>.
+      </video>
+      <figcaption>The narrated version of this note. Portal screens in the video and below are drawn illustrations with example rows, not screenshots of a real tenant.</figcaption>
+    </figure>
+
+    <h2>What was asked for, and what came back</h2>
+    <p>The task was ordinary: search one Microsoft 365 mailbox for a missing message. The sign-in used the device code method through Microsoft's own command-line tool, and the request named exactly one Microsoft Graph permission, <code>Mail.Read</code>.</p>
+    <p>Before using a token it is worth reading it. This one listed four permissions.</p>
+    <figure class="fn">
+      <img src="/articles/device-code-consent-review/asked-and-received.jpg" width="1600" height="900" loading="lazy" alt="Diagram: one permission requested, Mail.Read, and four received in the token, two of them highlighted as high risk">
+      <figcaption>One permission requested. Four received.</figcaption>
+    </figure>
+    <table class="fn">
+      <tr><th>Permission in the token</th><th>What it allows</th><th>Risk</th></tr>
+      <tr><td><code>Mail.Read</code></td><td>Read the signed-in person's mail.</td><td>Low. This is what was asked for.</td></tr>
+      <tr><td><code>Mail.ReadWrite.Shared</code></td><td>Read and write mail in mailboxes shared with that person.</td><td>Medium.</td></tr>
+      <tr><td><code>Application.ReadWrite.All</code></td><td>Create and change application registrations and their service principals, including adding new credentials to them.</td><td>High.</td></tr>
+      <tr><td><code>AppRoleAssignment.ReadWrite.All</code></td><td>Grant roles and permissions to applications.</td><td>High.</td></tr>
+    </table>
+    <p>The token was used only to read mail and was deleted afterwards. The finding is the interesting part.</p>
+
+    <h2>How device code sign-in works</h2>
+    <p>The device code method (the OAuth 2.0 Device Authorization Grant, RFC 8628) exists for things that cannot show a sign-in page themselves: televisions, printers, command-line tools.</p>
+    <ol>
+      <li>The tool asks the sign-in service for a short code and shows it to you.</li>
+      <li>You open the sign-in page on any other device, type the code, and sign in as usual, second factor included.</li>
+      <li>The tool, which has been waiting, receives a token.</li>
+    </ol>
+    <p>In this case the code was valid for fifteen minutes. The password never passes through the tool, which is the method's real advantage.</p>
+    <figure class="fn">
+      <img src="/articles/device-code-consent-review/device-code-flow.jpg" width="1600" height="900" loading="lazy" alt="Diagram of the device code flow: the tool asks for a code, the person enters it on another device, the tool receives a token">
+      <figcaption>The legitimate flow. The code is entered on a different device from the one that asked for it.</figcaption>
+    </figure>
+
+    <h2>Why attackers like it</h2>
+    <p>Look at the flow again and notice what it does not check: that the tool asking for the code is yours.</p>
+    <p>In device code phishing, an attacker starts the sign-in on their own tool, then sends you the code with a believable reason to enter it, such as joining a meeting or opening a shared document. You type it into the genuine sign-in page. The address is real, the padlock is real, and your second factor passes. The token goes to the tool that asked for it, which is the attacker's.</p>
+    <p>Nothing on the page is fake, and that is exactly why it works. Microsoft's threat intelligence team has publicly documented campaigns that use this method.</p>
+    <figure class="fn">
+      <img src="/articles/device-code-consent-review/device-code-phishing.jpg" width="1600" height="900" loading="lazy" alt="Diagram of device code phishing: the attacker's tool asks for the code, sends it to the victim, the victim signs in on the genuine page, and the token goes to the attacker">
+      <figcaption>The same flow with the roles changed. The victim only ever sees the genuine sign-in page.</figcaption>
+    </figure>
+
+    <h2>Consent is remembered</h2>
+    <p>This is the part many administrators miss. Consent belongs to the application, not to the request.</p>
+    <p>Every time a permission is approved for an application, the approval is stored. A later sign-in may name a single permission, but the token it receives lists every permission previously granted to that application for that person and that service. This is documented behaviour, not a fault. It means the question that matters is never "what did this sign-in ask for?" but "what has this application ever been granted?"</p>
+    <figure class="fn">
+      <img src="/articles/device-code-consent-review/consent-remembered.jpg" width="1600" height="900" loading="lazy" alt="Diagram: four permissions stored for one application, today's request for one permission, and a token that carries all four">
+      <figcaption>Approvals accumulate. The request does not narrow them.</figcaption>
+    </figure>
+
+    <h3>Read the token before you use it</h3>
+    <p>An access token is three base64 sections separated by dots; the middle one is readable. This prints the application, the permissions and the expiry time without sending the token anywhere:</p>
+    <pre><code>python3 - "$TOKEN" &lt;&lt;'EOF'
+import sys, json, base64, datetime
+p = sys.argv[1].split('.')[1]; p += '=' * (-len(p) % 4)
+c = json.loads(base64.urlsafe_b64decode(p))
+print('application:', c.get('app_displayname'))
+print('permissions:', c.get('scp'))
+print('expires    :', datetime.datetime.fromtimestamp(c['exp'], datetime.timezone.utc))
+EOF</code></pre>
+    <p>Never paste a live token into a website that offers to decode it. A token is a credential for as long as it is valid.</p>
+
+    <h2>Why two of the four matter</h2>
+    <p><code>Application.ReadWrite.All</code> allows creating and changing application registrations, including adding a new secret or certificate to an existing one. <code>AppRoleAssignment.ReadWrite.All</code> allows granting roles and permissions to applications. Each is reasonable for an administrator's tool. Held together, they offer a route to far wider control: give an application a credential you know, then give that application powerful permissions.</p>
+    <p>One fair qualification. These are delegated permissions, so they never exceed what the signed-in person can do themselves. An ordinary user with these in a token gains little. In a small organisation, though, the person signing in is very often the global administrator, and that is exactly when one mistaken code entry becomes a serious incident.</p>
+
+    <h2>The review, in four steps</h2>
+    <p>The first two steps only look. Menu names are from the Microsoft Entra admin centre at the time of writing and may differ slightly on your screen.</p>
+
+    <h3>Step 1. Find the application</h3>
+    <p>Open <strong>Enterprise applications</strong>. Clear the <em>Application type</em> filter so that every application is listed, Microsoft's own included, then search for the tool by name. Here it was <em>Microsoft Graph Command Line Tools</em>.</p>
+    <figure class="fn">
+      <img src="/articles/device-code-consent-review/step1-find-application.jpg" width="1600" height="900" loading="lazy" alt="Illustration of the Enterprise applications list with the filter cleared and the tool found by search">
+      <figcaption>Illustration. With the default filter, first-party tools can be hidden from the list.</figcaption>
+    </figure>
+
+    <h3>Step 2. Read the permissions</h3>
+    <p>Open <strong>Permissions</strong>. There are two tabs. <em>Admin consent</em> lists what was approved for the whole organisation. <em>User consent</em> lists what individual people approved for themselves. Read both, and for every row ask two questions: who granted this, and is it still needed?</p>
+    <figure class="fn">
+      <img src="/articles/device-code-consent-review/step2-permissions.jpg" width="1600" height="900" loading="lazy" alt="Illustration of the Permissions page with Admin consent and User consent tabs and four permission rows">
+      <figcaption>Illustration with example rows. The <em>Granted by</em> column answers the first question.</figcaption>
+    </figure>
+
+    <h3>Step 3. Read the sign-in log</h3>
+    <p>Before removing anything, open the application's <strong>Sign-in logs</strong>. You are checking one thing: was every sign-in yours? Look at the dates and the locations. A sign-in from somewhere you have never been deserves an answer.</p>
+    <p>If one is not yours, stop. The log is evidence, and it should be exported and preserved before anything is changed.</p>
+    <figure class="fn">
+      <img src="/articles/device-code-consent-review/step3-sign-in-log.jpg" width="1600" height="900" loading="lazy" alt="Illustration of a sign-in log with one row from an unfamiliar location highlighted">
+      <figcaption>Illustration with example rows. One unfamiliar row changes this from housekeeping to an investigation.</figcaption>
+    </figure>
+
+    <h3>Step 4. Revoke what is not needed</h3>
+    <p>On each high-risk row, open the row menu and choose <strong>Revoke permission</strong>. Keep the low-risk ones: reading mail and the basic sign-in permissions can stay.</p>
+    <p>If your portal offers no revoke option, deleting the application's entry under <em>Properties</em> removes every grant at once. The entry is recreated at the next sign-in, with only what is asked for. Then reload the page and confirm the rows are gone.</p>
+    <figure class="fn">
+      <img src="/articles/device-code-consent-review/step4-revoke.jpg" width="1600" height="900" loading="lazy" alt="Illustration of the Permissions page after three permissions have been revoked">
+      <figcaption>Illustration. Three rows revoked, one kept.</figcaption>
+    </figure>
+
+    <h2>Closing the door further</h2>
+    <ul>
+      <li><strong>Block the method where it is not needed.</strong> If your licence includes Conditional Access, a policy on the <em>authentication flows</em> condition can block device code sign-in for everyone except the few who need it.</li>
+      <li><strong>Limit who can consent.</strong> Under <em>Consent and permissions</em>, restrict user consent to low-risk permissions and route the rest through an administrator.</li>
+      <li><strong>Review on a schedule.</strong> Consent outlives the reason it was given. A quarterly look at application permissions costs minutes.</li>
+    </ul>
+
+    <h2>If a code was entered by mistake</h2>
+    <ol>
+      <li>Revoke the person's sessions in the admin centre. This invalidates refresh tokens. An access token already issued stays valid until it expires, usually within about an hour.</li>
+      <li>Read the sign-in log for the application and the person, and export it.</li>
+      <li>Read the audit log for changes made in that window: new credentials on applications, new role assignments, new applications.</li>
+      <li>Then review the application's permissions as above.</li>
+    </ol>
+
+    <h2>Three habits</h2>
+    <ol>
+      <li>Only enter a code you asked for yourself, moments ago.</li>
+      <li>Read a token's permissions before you use it.</li>
+      <li>Review application consent on a schedule, not after an incident.</li>
+    </ol>
+
+    <blockquote>Consent is remembered long after the reason for it is forgotten. The sign-in asks for little; the token carries everything. Review what your applications have been granted before someone else finds it.</blockquote>
+
+    <p><a href="/">← All articles</a></p>
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis (John) Konstas; compiled and finalized with AI assistance.</p>
+  </main>
+
+  <footer class="site">
+    <p>&copy; 2026 Ioannis (John) Konstas &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+<div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>
+<script>
+(function(){
+  var el=document.getElementById("vc-num");
+  fetch("/api/views?slug=device-code-consent-review",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(d){ if(d&&typeof d.count==="number") el.textContent=d.count.toLocaleString(); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

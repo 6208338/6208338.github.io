@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>➜ ikonstas70.github.io | ikonstas70</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="➜ ikonstas70.github.io" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Ioannis (John) Alexander Konstas — Founder IT Solutions USA · Cybersecurity · Infrastructure · Cryptography · Network Automation" />
+<meta property="og:description" content="Ioannis (John) Alexander Konstas — Founder IT Solutions USA · Cybersecurity · Infrastructure · Cryptography · Network Automation" />
+<link rel="canonical" href="https://ikonstas70.github.io/ikonstas70/" />
+<meta property="og:url" content="https://ikonstas70.github.io/ikonstas70/" />
+<meta property="og:site_name" content="ikonstas70" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="➜ ikonstas70.github.io" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","description":"Ioannis (John) Alexander Konstas — Founder IT Solutions USA · Cybersecurity · Infrastructure · Cryptography · Network Automation","headline":"➜ ikonstas70.github.io","name":"ikonstas70","url":"https://ikonstas70.github.io/ikonstas70/"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/ikonstas70/assets/css/style.css?v=596f40b1fc7fbc77ed63c586580d9a3ef6bd71ae">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/ikonstas70/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      
+      <h1><a href="https://ikonstas70.github.io/ikonstas70/">ikonstas70</a></h1>
+      
+
+      <h1 id="-ikonstas70githubio">➜ <a href="https://ikonstas70.github.io">ikonstas70.github.io</a></h1>
+<h3 id="technical-research-engineering-archives-and-publications-at-ikonstas70githubio">Technical research, engineering archives, and publications at <a href="https://ikonstas70.github.io"><strong>ikonstas70.github.io</strong></a></h3>
+
+<hr />
+
+<h2 id="public-key-cryptosystems-based-on-the-discrete-logarithm-problem">Public-Key Cryptosystems Based on the Discrete Logarithm Problem</h2>
+
+<p>Public-key cryptography relies on the existence of <strong>trapdoor one-way functions</strong>—mathematical operations that are computationally efficient to evaluate in the forward direction, but computationally infeasible to invert without specific trapdoor information. Alongside integer factorization (RSA), the <strong>Discrete Logarithm Problem (DLP)</strong> forms the theoretical and practical foundation of modern asymmetric cryptography, key establishment protocols, and digital signature standards.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>                    ┌────────────────────────────────────────────────────────┐
+                    │               Discrete Logarithm Problem               │
+                    │               Given (g, p, y), find x in:             │
+                    │                    y ≡ gˣ (mod p)                      │
+                    └───────────────────────────┬────────────────────────────┘
+                                                │
+       ┌────────────────────────┬───────────────┴───────────────┬────────────────────────┐
+       ▼                        ▼                               ▼                        ▼
+┌──────────────┐      ┌────────────────────┐          ┌────────────────────┐    ┌─────────────────┐
+│ Multiplicative│     │   Diffie-Hellman   │          │      ElGamal       │    │ Elliptic Curves │
+│ Group ℤₚ*    │      │    Key Exchange    │          │  Asymmetric Scheme │    │     E(𝔽ₚ)       │
+│ • Order p-1  │      │ • Forward Secrecy  │          │ • IND-CPA Security │    │ • Chord &amp; Tangent│
+│ • Generators │      │ • CDH / DDH Proofs │          │ • Homomorphic Mult │    │ • ECDLP Hardness│
+└──────────────┘      └────────────────────┘          └────────────────────┘    └─────────────────┘
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="1-the-multiplicative-group-mathbbz_p-and-the-discrete-logarithm-problem">1. The Multiplicative Group $\mathbb{Z}_p^*$ and the Discrete Logarithm Problem</h3>
+
+<h4 id="group-structure--algebraic-properties">Group Structure &amp; Algebraic Properties</h4>
+<p>For any prime $p$, the set of integers coprime to $p$ forms a finite abelian group under modular multiplication, denoted $\mathbb{Z}_p^*$:</p>
+
+\[\mathbb{Z}_p^* = \{1, 2, 3, \dots, p-1\}\]
+
+<ul>
+  <li>
+    <table>
+      <tbody>
+        <tr>
+          <td><strong>Group Order:</strong> $</td>
+          <td>\mathbb{Z}_p^*</td>
+          <td>= \phi(p) = p - 1$.</td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+  <li><strong>Group Operation:</strong> Binary modular multiplication $(a \cdot b) \bmod p$, satisfying closure, associativity, and commutativity.</li>
+  <li><strong>Identity Element:</strong> $e = 1$.</li>
+  <li><strong>Multiplicative Inverses:</strong> For every $a \in \mathbb{Z}_p^<em>$, there exists a unique $a^{-1} \in \mathbb{Z}_p^</em>$ satisfying $a \cdot a^{-1} \equiv 1 \pmod p$, computed efficiently via the Extended Euclidean Algorithm or Fermat’s Little Theorem ($a^{p-2} \bmod p$).</li>
+  <li><strong>Cyclic Structure &amp; Generators:</strong> $\mathbb{Z}_p^<em>$ is strictly cyclic. There exists at least one generator (primitive root) $g$ whose powers generate the entire group:
+\(\langle g \rangle = \{g^1, g^2, g^3, \dots, g^{p-1}\} = \mathbb{Z}_p^*\)
+The number of primitive roots in $\mathbb{Z}_p^</em>$ is $\phi(p - 1)$.</li>
+</ul>
+
+<h4 id="the-discrete-logarithm-problem-dlp">The Discrete Logarithm Problem (DLP)</h4>
+<p>Given a generator $g \in \mathbb{Z}<em>p^*$, a modulus $p$, and an element $y \in \mathbb{Z}_p^*$, find the unique integer $x \in \mathbb{Z}</em>{p-1}$ such that:</p>
+
+\[y \equiv g^x \pmod p\]
+
+<ul>
+  <li><strong>Forward Direction (Modular Exponentiation):</strong> $y \equiv g^x \pmod p$ is computed in polynomial time $O(\log x \cdot \log^2 p)$ via repeated squaring (square-and-multiply).</li>
+  <li><strong>Inverse Direction (Discrete Logarithm):</strong> Extracting $x = \log_g y$ has no known polynomial-time classical algorithm for properly configured parameter groups.</li>
+</ul>
+
+<hr />
+
+<h3 id="2-diffie-hellman-key-exchange-dhke">2. Diffie-Hellman Key Exchange (DHKE)</h3>
+
+<p>Introduced by Whitfield Diffie and Martin Hellman in 1976, DHKE was the first published method allowing two parties to establish a shared cryptographic secret over an unencrypted, adversarial communication channel without transmitting the secret itself.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>       Alice (Private: a)                                  Bob (Private: b)
+  ─────────────────────────────                       ───────────────────────────
+   Public Parameters: (p, g)                           Public Parameters: (p, g)
+   
+   Computes: A = gᵃ mod p          ─── Public A ───►   Computes: B = gᵇ mod p
+                                   ◄─── Public B ───
+   
+   Computes Shared Secret:                             Computes Shared Secret:
+   K = Bᵃ mod p                                        K = Aᵇ mod p
+     = (gᵇ)ᵃ = gᵃᵇ mod p                                 = (gᵃ)ᵇ = gᵃᵇ mod p
+</code></pre></div></div>
+
+<h4 id="protocol-mechanics">Protocol Mechanics</h4>
+<ol>
+  <li><strong>Public Domain Parameters:</strong> A large prime $p$ and a generator $g \in \mathbb{Z}_p^*$.</li>
+  <li><strong>Key Generation:</strong>
+    <ul>
+      <li>Alice selects private key $a \in_R [2, p-2]$ and transmits public key $A = g^a \bmod p$.</li>
+      <li>Bob selects private key $b \in_R [2, p-2]$ and transmits public key $B = g^b \bmod p$.</li>
+    </ul>
+  </li>
+  <li><strong>Shared Secret Derivation:</strong>
+    <ul>
+      <li>Alice computes: $K_A = B^a \equiv (g^b)^a \equiv g^{ab} \pmod p$.</li>
+      <li>Bob computes: $K_B = A^b \equiv (g^a)^b \equiv g^{ab} \pmod p$.</li>
+      <li>Both derive identical secret $K = g^{ab} \pmod p$, passed to a Key Derivation Function (e.g., HKDF-SHA256).</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="computational-assumptions">Computational Assumptions</h4>
+<ul>
+  <li><strong>Discrete Logarithm Problem (DLP):</strong> Given $(g, g^a)$, computing $a$ is hard.</li>
+  <li><strong>Computational Diffie-Hellman (CDH):</strong> Given $(g, g^a, g^b)$, computing $g^{ab}$ is hard without knowledge of $a$ or $b$.</li>
+  <li><strong>Decisional Diffie-Hellman (DDH):</strong> Distinguishing $g^{ab}$ from a uniformly random element in $\mathbb{Z}_p^*$ given $(g, g^a, g^b)$ is computationally infeasible.</li>
+</ul>
+
+<h4 id="significance">Significance</h4>
+<ul>
+  <li><strong>Solved Key Distribution:</strong> Replaced physical pre-shared key couriers in network engineering.</li>
+  <li><strong>Perfect Forward Secrecy (PFS):</strong> In Ephemeral Diffie-Hellman (DHE / ECDHE), session keys are generated per connection and discarded, protecting historical traffic against future server key compromise.</li>
+  <li><strong>Protocol Foundation:</strong> Underpins <strong>TLS 1.3</strong>, <strong>SSH-2</strong>, <strong>IPsec / IKEv2</strong>, <strong>Signal Protocol</strong>, and <strong>WireGuard</strong>.</li>
+</ul>
+
+<hr />
+
+<h3 id="3-elgamal-public-key-cryptosystem">3. ElGamal Public-Key Cryptosystem</h3>
+
+<p>Proposed by Taher Elgamal in 1985, this scheme extended Diffie-Hellman into full public-key encryption and digital signatures.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>                                  ElGamal Encryption
+  
+   Public Key: (p, g, y = gˣ mod p)                    Private Key: x
+  
+   Sender (Alice):                                     Receiver (Bob):
+   - Choose ephemeral random k                         - Receives (c₁, c₂)
+   - Compute c₁ = gᵏ mod p                             - Computes shared mask: s = c₁ˣ mod p
+   - Compute shared mask s = yᵏ mod p                  - Computes s⁻¹ mod p via EEA
+   - Compute c₂ = m · s mod p                          - Recovers message: m = c₂ · s⁻¹ mod p
+   
+   Ciphertext: C = (c₁, c₂)
+</code></pre></div></div>
+
+<h4 id="protocol-specification">Protocol Specification</h4>
+<ol>
+  <li><strong>Key Generation:</strong> Private key $x \in_R [2, p-2]$, public key $y = g^x \bmod p$.</li>
+  <li><strong>Encryption:</strong> Message $m \in \mathbb{Z}_p^*$, random nonce $k \in_R [2, p-2]$ with $\gcd(k, p-1) = 1$:
+\(c_1 \equiv g^k \pmod p, \quad c_2 \equiv m \cdot y^k \pmod p\)</li>
+  <li><strong>Decryption:</strong> Using private key $x$:
+\(s = c_1^x \equiv g^{kx} \pmod p \implies m \equiv c_2 \cdot s^{-1} \pmod p\)</li>
+</ol>
+
+<h4 id="properties">Properties</h4>
+<ul>
+  <li><strong>Semantic Security (IND-CPA):</strong> Random ephemeral nonce $k$ guarantees distinct ciphertexts for identical messages under DDH.</li>
+  <li><strong>Multiplicative Homomorphism:</strong> $C_1 \cdot C_2 = (c_{1,1}c_{2,1}, \; c_{1,2}c_{2,2})$ decrypts directly to $m_1 \cdot m_2 \bmod p$, foundational in e-voting tallying and privacy-preserving MPC.</li>
+  <li><strong>Signature Evolution:</strong> Formed the basis for the NIST <strong>Digital Signature Algorithm (DSA)</strong>, <strong>ECDSA</strong>, and <strong>Schnorr / BIP-340</strong>.</li>
+</ul>
+
+<hr />
+
+<h3 id="4-elliptic-curves-over-finite-fields-emathbbf_p">4. Elliptic Curves over Finite Fields $E(\mathbb{F}_p)$</h3>
+
+<p>Elliptic Curve Cryptography (ECC) transfers the discrete logarithm problem from the multiplicative group $\mathbb{Z}_p^*$ to the additive group of geometric points on an algebraic curve.</p>
+
+<h4 id="short-weierstrass-form">Short Weierstrass Form</h4>
+<p>Over a prime field $\mathbb{F}_p$ ($p &gt; 3$), an elliptic curve $E(\mathbb{F}_p)$ is defined by:</p>
+
+\[y^2 \equiv x^3 + ax + b \pmod p\]
+
+<p>with non-singularity condition $\Delta = 4a^3 + 27b^2 \not\equiv 0 \pmod p$, along with the point at infinity $\mathcal{O}$ acting as the identity element.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>        Point Addition (P ≠ Q)                      Point Doubling (P = Q)
+   
+        y │       . (Curve)                         y │       . (Curve)
+          │      / \                                  │      / \
+        P ┼─────/───\─── Q                          P ┼─────*   (Tangent Line)
+          │    /     \                                │    / \
+          │   /       \                               │   /   \
+        ──┼──/─────────\────── x                    ──┼──/─────\────── x
+          │ /           \                             │ /       \
+      P+Q ┼* (Reflect -R)                         2P  ┼* (Reflect -R)
+          │                                           │
+</code></pre></div></div>
+
+<h4 id="the-group-law-chord-and-tangent">The Group Law (Chord-and-Tangent)</h4>
+<p>For points $P = (x_1, y_1)$ and $Q = (x_2, y_2)$:</p>
+<ol>
+  <li><strong>Identity:</strong> $P + \mathcal{O} = P$, and $P + (-P) = \mathcal{O}$ where $-P = (x_1, -y_1 \bmod p)$.</li>
+  <li><strong>Slope $\lambda$:</strong>
+\(\lambda = \begin{cases} 
+\frac{y_2 - y_1}{x_2 - x_1} \pmod p &amp; \text{if } P \neq Q \text{ (Secant line)} \\ 
+\frac{3x_1^2 + a}{2y_1} \pmod p &amp; \text{if } P = Q \text{ (Tangent line)} 
+\end{cases}\)</li>
+  <li><strong>Point Addition $R = P + Q = (x_3, y_3)$:</strong>
+\(x_3 \equiv \lambda^2 - x_1 - x_2 \pmod p\)
+\(y_3 \equiv \lambda(x_1 - x_3) - y_1 \pmod p\)</li>
+</ol>
+
+<h4 id="elliptic-curve-discrete-logarithm-problem-ecdlp">Elliptic Curve Discrete Logarithm Problem (ECDLP)</h4>
+<p>Given a base point $P \in E(\mathbb{F}<em>p)$ of prime order $n$ and a public point $Q = [k]P = \underbrace{P + P + \dots + P}</em>{k \text{ times}}$, finding the scalar integer $k \in \mathbb{Z}_n$ is the <strong>ECDLP</strong>.</p>
+
+<hr />
+
+<h3 id="5-bit-lengths-of-public-key-algorithms-for-different-security-levels">5. Bit Lengths of Public-Key Algorithms for Different Security Levels</h3>
+
+<p>The required key sizes across algorithm families diverge significantly as security levels increase. Because subexponential algorithms (GNFS and Index Calculus) exist for integer factorization and finite field discrete logarithms, their moduli must grow superlinearly. In contrast, generic square-root attacks on elliptic curves allow key sizes to scale linearly ($2 \times \text{security bits}$).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Algorithm Family</th>
+      <th style="text-align: left">Cryptosystems</th>
+      <th style="text-align: left">80-bit Security (Legacy)</th>
+      <th style="text-align: left">128-bit Security (Standard)</th>
+      <th style="text-align: left">192-bit Security (High)</th>
+      <th style="text-align: left">256-bit Security (Top-Secret)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Integer Factorization</strong></td>
+      <td style="text-align: left">RSA</td>
+      <td style="text-align: left">1024 bit</td>
+      <td style="text-align: left">3072 bit</td>
+      <td style="text-align: left">7680 bit</td>
+      <td style="text-align: left">15360 bit</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Discrete Logarithm (Finite Field)</strong></td>
+      <td style="text-align: left">DH, DSA, ElGamal</td>
+      <td style="text-align: left">1024 bit ($q \ge 160$)</td>
+      <td style="text-align: left">3072 bit ($q \ge 256$)</td>
+      <td style="text-align: left">7680 bit ($q \ge 384$)</td>
+      <td style="text-align: left">15360 bit ($q \ge 512$)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Elliptic Curves (ECDLP)</strong></td>
+      <td style="text-align: left">ECDH, ECDSA, Ed25519</td>
+      <td style="text-align: left">160 bit</td>
+      <td style="text-align: left">256 bit (e.g. P-256, Curve25519)</td>
+      <td style="text-align: left">384 bit (P-384)</td>
+      <td style="text-align: left">512–521 bit (P-521, Ed448)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Symmetric Key (Baseline)</strong></td>
+      <td style="text-align: left">AES, 3DES</td>
+      <td style="text-align: left">80 bit (2TDEA / 3DES)</td>
+      <td style="text-align: left">128 bit (AES-128)</td>
+      <td style="text-align: left">192 bit (AES-192)</td>
+      <td style="text-align: left">256 bit (AES-256)</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h3 id="6-algebraic-correspondence--cryptanalytic-comparison">6. Algebraic Correspondence &amp; Cryptanalytic Comparison</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Mathematical Property</th>
+      <th style="text-align: left">Multiplicative Group $\mathbb{Z}_p^*$</th>
+      <th style="text-align: left">Elliptic Curve Group $E(\mathbb{F}_p)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Elements</strong></td>
+      <td style="text-align: left">Integers ${1, 2, \dots, p-1}$</td>
+      <td style="text-align: left">Points $(x, y) \in \mathbb{F}_p \times \mathbb{F}_p$ plus $\mathcal{O}$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Group Operation</strong></td>
+      <td style="text-align: left">Modular Multiplication ($a \cdot b \bmod p$)</td>
+      <td style="text-align: left">Point Addition ($P + Q$) via Chord-and-Tangent</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Identity Element</strong></td>
+      <td style="text-align: left">$e = 1$</td>
+      <td style="text-align: left">Point at infinity $\mathcal{O}$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Inverse</strong></td>
+      <td style="text-align: left">$a^{-1} \pmod p$ via Extended Euclidean</td>
+      <td style="text-align: left">$-P = (x, -y \bmod p)$ (Reflection across x-axis)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Repeated Operation</strong></td>
+      <td style="text-align: left">Exponentiation: $g^k \bmod p$</td>
+      <td style="text-align: left">Scalar Multiplication: $[k]P$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Discrete Logarithm</strong></td>
+      <td style="text-align: left">Find $x$ in $y \equiv g^x \pmod p$</td>
+      <td style="text-align: left">Find $k$ in $Q = [k]P$ (<strong>ECDLP</strong>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Best Classical Attack</strong></td>
+      <td style="text-align: left"><strong>Subexponential:</strong> Index Calculus ($L_p[1/3]$)</td>
+      <td style="text-align: left"><strong>Exponential:</strong> Pollard’s $\rho$ ($\mathcal{O}(\sqrt{n})$)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>NIST 128-bit Security Key</strong></td>
+      <td style="text-align: left"><strong>3072 bits</strong></td>
+      <td style="text-align: left"><strong>256 bits</strong> (Curve25519, secp256r1)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="hardening-requirements">Hardening Requirements</h4>
+<ul>
+  <li><strong>Finite Fields:</strong> Safe prime generation ($p = 2q + 1$) to neutralize Pohlig-Hellman subgroup attacks.</li>
+  <li><strong>Elliptic Curves:</strong> Strict subgroup validation ($n \cdot P = \mathcal{O}$) and prime-order curve selection to prevent invalid curve / small-subgroup attacks.</li>
+  <li><strong>Side-Channel Defense:</strong> Constant-time scalar multiplication (Montgomery Ladder) to eliminate timing and power analysis (SPA/DPA).</li>
+  <li><strong>Post-Quantum Transition:</strong> Shor’s algorithm solves DLP/ECDLP in polynomial time $O((\log p)^3)$, driving global adoption of NIST Post-Quantum standards (<strong>ML-KEM</strong> / <strong>ML-DSA</strong>).</li>
+</ul>
+
+
+
+      
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>

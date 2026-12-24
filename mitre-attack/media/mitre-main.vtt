@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.095
+MITRE attack is a free, global knowledge base of how real attackers operate.
+
+2
+00:00:05.445 --> 00:00:10.607
+It is built by the non-profit MITRE Corporation, from public reports of actual intrusions.
+
+3
+00:00:12.733 --> 00:00:14.440
+It answers five questions.
+
+4
+00:00:14.790 --> 00:00:18.139
+What attackers want: the tactics. How they get it: the techniques.
+
+5
+00:00:18.489 --> 00:00:23.695
+Who does it: the threat groups. With what: the malware and tools. And how to stop them: the mitigations.
+
+6
+00:00:25.800 --> 00:00:32.243
+The Enterprise knowledge base on this site holds fourteen tactics, seven hundred and fifty techniques and sub-techniques,
+
+7
+00:00:32.593 --> 00:00:38.886
+one hundred and fifty tracked groups, and six hundred and thirty seven malware families and tools, all cross linked.
+
+8
+00:00:41.000 --> 00:00:42.813
+Attackers repeat themselves.
+
+9
+00:00:43.163 --> 00:00:48.518
+Ingress Tool Transfer, downloading tools after getting in, is used by seventy one groups.
+
+10
+00:00:48.868 --> 00:00:54.969
+Obfuscating files comes next, with forty nine. The same few hundred techniques appear in breach after breach.
+
+11
+00:00:57.100 --> 00:00:59.617
+It also gives everyone one shared language.
+
+12
+00:00:59.967 --> 00:01:05.429
+T one five six six, Phishing, means the same thing to your analyst, your vendor and your auditor.
+
+13
+00:01:07.533 --> 00:01:12.760
+Got an alert? Look up its technique, see which groups use it, and read the mitigations that counter it.
+
+14
+00:01:13.110 --> 00:01:16.694
+Researching an actor? Search the group by any of its aliases.
+
+15
+00:01:18.800 --> 00:01:23.643
+And to decide where to spend first, start with the controls that counter the most techniques.
+
+16
+00:01:23.993 --> 00:01:27.790
+Privileged account management alone counters one hundred and five.
+
+17
+00:01:29.900 --> 00:01:35.233
+Five short videos follow: tactics, techniques, threat groups, malware and tools, and mitigations.
+
+18
+00:01:35.583 --> 00:01:41.578
+The full reference, linked to MITRE, is at ikonstas70 dot github dot io, slash MITRE attack.

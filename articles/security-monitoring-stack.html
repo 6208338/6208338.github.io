@@ -6,37 +6,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building an Open-Source Security Monitoring Stack — Konstas Engineering Notes</title>
 <meta name="description" content="You don&#x27;t need a six-figure SIEM to have real visibility. A capable open-source monitoring stack — network detection, host detection, traffic analytics, and a place to correlate it all — runs on…">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Konstas Engineering Notes">
-<meta property="og:title" content="Building an Open-Source Security Monitoring Stack">
-<meta property="og:description" content="You don&#x27;t need a six-figure SIEM to have real visibility. A capable open-source monitoring stack — network detection, host detection, traffic analytics, and a place to correlate it all — runs on…">
-<meta property="og:url" content="https://ikonstas70.github.io/articles/security-monitoring-stack">
-<meta name="twitter:card" content="summary">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="stylesheet" href="/style.css">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
 </head>
 <body>
 <div class="wrap">
   <header class="site">
     <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
     <div class="rule"></div>
     <nav class="top">
-      <a href="/about">About</a>
-      <a href="/audit/">Audit &amp; Compliance</a>
-      <a href="/vmware/">VMware</a>
-      <a href="/dmarc/">DMARC</a>
-      <a href="/portfolio/">Portfolio</a>
+      <a href="/" class="active">Articles</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
       <a href="/search">Search</a>
+      <a href="/sentinel/">SENTINEL</a>
+      <a href="/series/">Series</a>
+      <a href="/stack">Stack</a>
+      <a href="/about">About</a>
     </nav>
   </header>
 
   <main>
     <span class="tag">Security Operations</span>
     <h1>Building an Open-Source Security Monitoring Stack</h1>
-    <p class="meta">Articles &middot; July 2026 &middot; Ioannis Konstas</p>
+    <p class="meta">Articles &middot; July 2026 &middot; Ioannis (John) Konstas</p>
 
     <p>You don't need a six-figure SIEM to have real visibility. A capable open-source monitoring stack — network detection, host detection, traffic analytics, and a place to correlate it all — runs on modest hardware and teaches you more about your environment than any appliance. The trick is understanding what each tool sees, because they watch different things and the value is in combining them.</p>
 
@@ -88,11 +84,11 @@ ntopng -i eth1 -w 3000        # web UI on :3000, drill into any host/flow</code>
     <blockquote>Real visibility comes from combining vantage points: Suricata on the wire, Wazuh on the host, ntopng for the baseline, and a log layer to correlate. Each is blind alone; together they tell the whole story of an intrusion.</blockquote>
 
     <p><a href="/">← All articles</a></p>
-    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis Konstas; compiled and finalized with AI assistance.</p>
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis (John) Konstas; compiled and finalized with AI assistance.</p>
   </main>
 
   <footer class="site">
-    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis (John) Konstas &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
   </footer>
 </div>
 <div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>

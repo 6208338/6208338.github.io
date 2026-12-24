@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00.700 --> 00:03.068
+We asked for read-only, and received the keys.
+
+00:03.418 --> 00:10.074
+A field note on device code sign-in, remembered consent, and how to review both in Microsoft three sixty-five.
+
+00:12.200 --> 00:18.600
+During a routine mailbox check, a sign-in was requested with a single permission: read the mail in one mailbox.
+
+00:18.950 --> 00:20.998
+The token that came back carried four.
+
+00:21.348 --> 00:27.321
+Two of them allow changing applications, and the roles granted to applications, across the whole directory.
+
+00:27.671 --> 00:32.578
+Nothing was done wrong that day. The permissions had been approved long before, and then forgotten.
+
+00:34.700 --> 00:41.121
+Device code sign-in was built for things without a keyboard or a browser: televisions, printers, command-line tools.
+
+00:41.471 --> 00:45.311
+The tool asks the sign-in service for a short code, and shows it to you.
+
+00:45.661 --> 00:50.248
+You open the sign-in page on any other device, type the code, and sign in as usual.
+
+00:50.598 --> 00:56.401
+The tool, which has been waiting, then receives a token. In our case, the code was valid for fifteen minutes.
+
+00:58.533 --> 01:02.757
+Now turn it around. The tool asking for the code does not have to be yours.
+
+01:03.107 --> 01:07.971
+An attacker starts the sign-in, then sends you the code, with a believable reason to enter it.
+
+01:08.321 --> 01:14.892
+You type it into the genuine sign-in page. The address is real, the padlock is real, and your second factor passes.
+
+01:15.242 --> 01:25.802
+The token goes to the tool that asked for it. Nothing on the page was fake, and that is exactly why this works. Microsoft has publicly documented campaigns that use this method.
+
+01:27.933 --> 01:30.472
+Here is the part that many administrators miss.
+
+01:30.822 --> 01:36.155
+Consent belongs to the application, not to the request. Each approval is stored, and it stays.
+
+01:36.505 --> 01:39.129
+A later sign-in may ask for a single permission.
+
+01:39.479 --> 01:43.959
+The token it receives still carries everything that application was ever granted for you.
+
+01:46.067 --> 01:48.029
+Two of the four deserve attention.
+
+01:48.379 --> 01:54.459
+The first allows creating and changing application registrations, including adding new credentials to them.
+
+01:54.809 --> 01:57.689
+The second allows granting roles to applications.
+
+01:58.039 --> 02:07.682
+Each is reasonable for an administrator's tool. Together, and left in place, they offer a route to far wider control. One mistaken code entry becomes a serious incident.
+
+02:09.800 --> 02:12.851
+Now the review. Four steps, and the first two only look.
+
+02:13.201 --> 02:21.414
+In the identity admin centre, open Enterprise applications, and clear the application type filter, so that every application is listed.
+
+02:21.764 --> 02:24.324
+Then search for the tool by name, and open it.
+
+02:26.433 --> 02:28.311
+Step two: open Permissions.
+
+02:28.661 --> 02:33.589
+There are two tabs. Admin consent lists what was approved for the whole organisation.
+
+02:33.939 --> 02:38.653
+User consent lists what individual people approved for themselves. Read both.
+
+02:39.003 --> 02:43.355
+For every row, ask two questions. Who granted this, and is it still needed?
+
+02:45.467 --> 02:49.989
+Step three, before removing anything: read the sign-in log for the application.
+
+02:50.339 --> 02:53.113
+You are checking one thing. Was every sign-in yours?
+
+02:53.463 --> 02:58.796
+Look at the dates, and at the locations. A sign-in from somewhere you have never been deserves an answer.
+
+02:59.146 --> 03:04.607
+If one is not yours, stop. The log is evidence, and it should be preserved before anything is changed.
+
+03:06.733 --> 03:08.931
+Step four: remove what is not needed.
+
+03:09.281 --> 03:12.822
+On each high-risk row, open the menu, and choose revoke permission.
+
+03:13.172 --> 03:17.716
+Keep the low-risk ones. Reading mail, and the basic sign-in permissions, can stay.
+
+03:18.066 --> 03:28.007
+If your portal offers no revoke option, deleting the application's entry removes every grant at once. It is recreated at the next sign-in, with only what is asked for.
+
+03:28.357 --> 03:31.216
+Then reload the page, and confirm the rows are gone.
+
+03:33.333 --> 03:35.019
+Three habits to take away.
+
+03:35.369 --> 03:38.377
+Only enter a code you asked for yourself, moments ago.
+
+03:38.727 --> 03:42.311
+Review application consent on a schedule, not after an incident.
+
+03:42.661 --> 03:48.869
+And where your licence includes conditional access, block device code sign-in for everyone who does not need it.
+
+03:51.000 --> 03:53.368
+We asked for read-only, and received the keys.
+
+03:53.718 --> 03:59.478
+Consent is remembered long after the reason for it is forgotten. Review it, before someone else finds it.
+
+03:59.828 --> 04:01.151
+Thank you for watching.

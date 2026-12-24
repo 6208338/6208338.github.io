@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.321
+Part four. The master rule.
+
+2
+00:00:02.671 --> 00:00:07.599
+One line that all four matrices obey, and why its signs are the signs of spacetime.
+
+3
+00:00:09.700 --> 00:00:17.039
+Here is the master rule. Gamma mu times gamma nu, plus gamma nu times gamma mu, equals two eta mu nu times the identity.
+
+4
+00:00:17.389 --> 00:00:25.815
+The left side is called the anticommutator, often written with curly braces. It multiplies two matrices in both orders and adds the results.
+
+5
+00:00:26.165 --> 00:00:31.627
+The right side contains eta, the metric of spacetime, and the four by four identity matrix.
+
+6
+00:00:31.977 --> 00:00:41.043
+This kind of algebra is named after William Kingdon Clifford, who introduced it in 1878, fifty years before Dirac needed it.
+
+7
+00:00:43.167 --> 00:00:49.119
+Eta is the Minkowski metric. It has plus one for time, and minus one for each direction of space.
+
+8
+00:00:49.469 --> 00:00:58.962
+It measures the spacetime interval between two events: the time difference squared, minus the distance squared. Every observer, however fast they move, agrees on this number.
+
+9
+00:00:59.312 --> 00:01:08.976
+Events inside the light cone are separated in a time-like way, those outside in a space-like way. On the cone itself the interval is zero: that is the path of light.
+
+10
+00:01:09.326 --> 00:01:19.161
+Some books use the opposite signs: minus, plus, plus, plus. The physics is the same; only the convention changes, and the gamma matrices are adjusted to match.
+
+11
+00:01:21.267 --> 00:01:27.581
+With mu and nu each running from zero to three, the rule makes sixteen statements, one for each cell of this table.
+
+12
+00:01:27.931 --> 00:01:39.302
+On the diagonal, mu equals nu. The rule says two times gamma mu squared equals two eta mu mu. So gamma zero squared is plus the identity, and each space gamma squared is minus the identity.
+
+13
+00:01:39.652 --> 00:01:46.607
+Off the diagonal, eta is zero, so the matrices must anticommute: gamma mu gamma nu equals minus gamma nu gamma mu.
+
+14
+00:01:46.957 --> 00:01:56.109
+The table is symmetric, so there are really ten independent conditions: four squares and six anticommuting pairs. All four of our matrices pass every one.
+
+15
+00:01:58.233 --> 00:02:02.244
+Let's verify one pair by hand: gamma zero times gamma one.
+
+16
+00:02:02.594 --> 00:02:11.234
+Gamma zero leaves the top two rows of gamma one alone, and flips the sign of the bottom two rows. Every non-zero entry of the result is plus one.
+
+17
+00:02:11.584 --> 00:02:21.099
+In the other order, gamma one times gamma zero, gamma zero acts on the columns instead: it flips the last two columns. Now every entry has the opposite sign.
+
+18
+00:02:21.449 --> 00:02:28.915
+Add the two, and every entry cancels. The sum is the zero matrix, exactly as the rule demands when mu is not equal to nu.
+
+19
+00:02:31.033 --> 00:02:33.252
+Now a square: gamma two times itself.
+
+20
+00:02:33.602 --> 00:02:41.389
+The first entry comes from row one times column one. The only non-zero pair is minus i times minus i, which is minus one.
+
+21
+00:02:41.739 --> 00:02:51.829
+Every diagonal entry works out the same way, and every off-diagonal entry is zero. So gamma two squared is minus the identity, matching the minus one in the metric.
+
+22
+00:02:53.933 --> 00:02:56.792
+Here is why this one rule is the heart of the matter.
+
+23
+00:02:57.142 --> 00:03:08.641
+Combine the gammas with energy and momentum: gamma mu p mu. Square it. Because p mu p nu is symmetric, only the anticommutator survives, and the rule turns it into eta mu nu p mu p nu.
+
+24
+00:03:08.991 --> 00:03:14.345
+That is E squared minus p squared: exactly the combination every observer agrees on.
+
+25
+00:03:14.695 --> 00:03:26.791
+So when the Dirac equation says this combination equals the mass, squaring it gives E squared minus p squared equals m squared. Einstein's relation is built in, and it comes directly from the Clifford rule.
+
+26
+00:03:28.900 --> 00:03:31.503
+Next, part five: relativity, built in.

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/articles/whose-outage-is-it-zabbix-internet-monitoring">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose Outage Is It? Monitoring an Internet Connection with Zabbix — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="A small Zabbix installation that pings the office router and three independent internet targets every 30 seconds, and how the graph shows whether a drop belongs to you or to the ISP. Why carriers and CLECs need the same proof.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/" class="active">Articles</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
+      <a href="/sentinel/">SENTINEL</a>
+      <a href="/series/">Series</a>
+      <a href="/stack">Stack</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+  <main>
+    <span class="tag">Monitoring</span>
+    <h1>Whose Outage Is It? Monitoring an Internet Connection with Zabbix</h1>
+    <p class="meta">Articles &middot; 2026 &middot; Ioannis (John) Konstas</p>
+    <p>When the internet connection drops, the first question is never technical. It is "whose problem is this?" Without measurements, the answer is a guess, and the call to the provider often ends with "please restart your router". This article describes a small Zabbix installation I run, what it measures, and how four lines on one graph indicate whether a drop belongs to the local network or to the internet service provider (ISP). The method is fair in both directions: it clears the provider as readily as it blames it, and the week shown below is an example of the first.</p>
+    <p>The same method scales up. For a telecom company, and for a competitive local exchange carrier (CLEC) in particular, knowing which side of a handoff failed is a daily operational question with money attached to it. That part is covered near the end.</p>
+
+    <h2 id="why">Why this is worth having</h2>
+    <ul>
+      <li><strong>Evidence replaces guesswork.</strong> A graph with timestamps shows when the trouble started, how long it lasted and how bad it was.</li>
+      <li><strong>It separates "mine" from "theirs".</strong> Measuring the router and the internet side by side shows where the path broke.</li>
+      <li><strong>It keeps a record.</strong> A problem that happened at 3 a.m. is still on the graph in the morning. This installation keeps every reading for 31 days and hourly summaries for a year.</li>
+      <li><strong>It warns before people call.</strong> A trigger fires when loss or delay passes a limit for a set time, so short blips do not raise alarms.</li>
+      <li><strong>It costs no licence fee.</strong> Zabbix is open source and runs on modest hardware.</li>
+    </ul>
+
+    <h2 id="install">The installation</h2>
+    <p>The server is Zabbix 8.0, running as three Docker containers on a small always-on machine in the office:</p>
+    <table>
+      <thead><tr><th>Container</th><th>Job</th></tr></thead>
+      <tbody>
+        <tr><td>Database</td><td>PostgreSQL 17, holding configuration, history and trends</td></tr>
+        <tr><td>Zabbix server</td><td>Runs the checks, evaluates triggers, receives agent data</td></tr>
+        <tr><td>Web interface</td><td>Dashboards, graphs and configuration</td></tr>
+      </tbody>
+    </table>
+    <p>Three choices keep the monitoring system from becoming a way in:</p>
+    <ul>
+      <li><strong>Nothing listens on the network.</strong> The server port and the web interface are bound to the loopback address only. The machine accepts no incoming connections.</li>
+      <li><strong>Agents call out, never in.</strong> Every monitored machine uses <em>active checks</em>: the agent opens an outgoing connection to the server and sends its readings. No monitoring port is opened on any server.</li>
+      <li><strong>The path is private.</strong> Agents and the web interface reach the server through a private VPN, not the public internet.</li>
+    </ul>
+    <p>A new machine adds itself. The agent announces a short metadata label, and an auto-registration rule on the server places it in the right group and attaches the right template. The compose file below shows the shape of the server side; addresses and secrets are left out.</p>
+    <div class="snippet"><pre style="padding-top:16px"><span class="kw">services</span>:
+  <span class="kw">db</span>:
+    image: <span class="str">postgres:17-alpine</span>
+    volumes: [ <span class="str">"zabbix_db:/var/lib/postgresql/data"</span> ]
+  <span class="kw">server</span>:
+    image: <span class="str">zabbix/zabbix-server-pgsql:alpine-8.0-latest</span>
+    ports: [ <span class="str">"127.0.0.1:10051:10051"</span> ]   <span class="cmt"># loopback only</span>
+  <span class="kw">web</span>:
+    image: <span class="str">zabbix/zabbix-web-nginx-pgsql:alpine-8.0-latest</span>
+    ports: [ <span class="str">"127.0.0.1:8085:8080"</span> ]     <span class="cmt"># loopback only</span></pre></div>
+
+    <h2 id="measure">What it measures on the internet connection</h2>
+    <p>One host in Zabbix, named "ISP connection", stands for the office's internet line. Every 30 seconds the server pings four targets and records two numbers for each: the delay (latency) and the share of packets that did not come back (packet loss).</p>
+    <table>
+      <thead><tr><th>Target</th><th>Where it sits</th><th>What it tells you</th></tr></thead>
+      <tbody>
+        <tr><td>The office router</td><td>Inside the building</td><td>Whether the local network is healthy</td></tr>
+        <tr><td>Cloudflare 1.1.1.1</td><td>On the internet</td><td>Whether the outside world is reachable</td></tr>
+        <tr><td>Google 8.8.8.8</td><td>On the internet</td><td>The same, through a different company</td></tr>
+        <tr><td>Quad9 9.9.9.9</td><td>On the internet</td><td>The same, through a third company</td></tr>
+      </tbody>
+    </table>
+    <p>The three internet targets belong to three unrelated operators. If one of them has a bad hour, the other two still answer, so a single provider's trouble is not mistaken for a failure of the line.</p>
+    <div class="snippet"><pre style="padding-top:16px"><span class="cmt"># Zabbix simple checks, one pair per target, every 30 seconds</span>
+<span class="kw">icmppingsec</span>[<span class="str">1.1.1.1</span>,3,200,,1000,avg]   <span class="cmt"># average delay of 3 pings</span>
+<span class="kw">icmppingloss</span>[<span class="str">1.1.1.1</span>,5,200,,1000]      <span class="cmt"># percent lost out of 5 pings</span></pre></div>
+
+    <figure class="shot" style="margin:22px 0">
+      <svg viewBox="0 0 760 170" role="img" aria-label="Diagram: the monitoring server pings the office router and three internet targets; the handoff to the ISP sits between the router and the internet" style="width:100%;height:auto;font-family:inherit">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="60" width="130" height="50" rx="8"/>
+          <rect x="210" y="60" width="120" height="50" rx="8"/>
+          <rect x="420" y="60" width="120" height="50" rx="8"/>
+          <rect x="620" y="10" width="130" height="38" rx="8"/>
+          <rect x="620" y="66" width="130" height="38" rx="8"/>
+          <rect x="620" y="122" width="130" height="38" rx="8"/>
+          <path d="M140 85H210M330 85H420M540 85L620 29M540 85H620M540 85L620 141"/>
+          <path d="M375 30V140" stroke-dasharray="5 5"/>
+        </g>
+        <g fill="currentColor" font-size="13" text-anchor="middle">
+          <text x="75" y="82">Zabbix</text><text x="75" y="99">server</text>
+          <text x="270" y="82">Office</text><text x="270" y="99">router</text>
+          <text x="480" y="82">ISP</text><text x="480" y="99">network</text>
+          <text x="685" y="34">Cloudflare</text>
+          <text x="685" y="90">Google</text>
+          <text x="685" y="146">Quad9</text>
+          <text x="375" y="22" font-size="12">handoff</text>
+          <text x="175" y="76" font-size="11">yours</text>
+          <text x="375" y="158" font-size="11">yours &#8592; | &#8594; the ISP's</text>
+        </g>
+      </svg>
+      <figcaption class="meta" style="text-transform:none;letter-spacing:0">The four targets. Everything left of the dashed line is the office's responsibility; everything to the right is the provider's.</figcaption>
+    </figure>
+
+    <h2 id="dashboard">The dashboard</h2>
+    <p>One dashboard shows the week at a glance: latency to the four targets, packet loss to the four targets, traffic on the monitoring machine's network port, and the load on each server. The screenshots below come from this installation; names of machines are removed.</p>
+    <figure class="shot" style="margin:22px 0"><img src="/articles/zabbix-dashboard-week.png" alt="Zabbix dashboard with four graphs: internet latency, internet packet loss, network traffic and server load over one week" loading="lazy" style="width:100%;height:auto;border-radius:8px"><figcaption class="meta" style="text-transform:none;letter-spacing:0">The dashboard over one week. Machine names have been replaced with neutral labels; the measurements are unchanged.</figcaption></figure>
+    <h3>Latency</h3>
+    <p>The three internet targets (orange, blue, purple) sit on top of each other and averaged about 20 ms over the week. The router (grey) sits well below them and averaged about 7 ms. That gap is the normal picture: a short hop inside the building, a longer one across the provider's network.</p>
+    <figure class="shot" style="margin:22px 0"><img src="/articles/zabbix-latency.png" alt="Graph of latency to Cloudflare, Google, Quad9 and the router over one week" loading="lazy" style="width:100%;height:auto;border-radius:8px"><figcaption class="meta" style="text-transform:none;letter-spacing:0">Latency to the three internet targets and to the router, measured every 30 seconds.</figcaption></figure>
+    <h3>Packet loss</h3>
+    <p>Averaged per hour, loss never passed 1% during the week, and no alert fired. Most of it falls in one period in the middle of the week. A weekly graph smooths the detail, and single readings can be worse than the hourly average: once, early on the 25th, one reading lost every packet to all four targets, the router included. Because the router was lost too, that moment belongs to the local side, not to the provider.</p>
+    <figure class="shot" style="margin:22px 0"><img src="/articles/zabbix-loss.png" alt="Graph of packet loss to Cloudflare, Google, Quad9 and the router over one week" loading="lazy" style="width:100%;height:auto;border-radius:8px"><figcaption class="meta" style="text-transform:none;letter-spacing:0">Packet loss to the same four targets. The scale tops out at 1.2%.</figcaption></figure>
+    <h3>Traffic</h3>
+    <p>In the middle of the week one machine pulled about 200 Mbps overnight, for roughly twelve hours. During those hours the average delay rose on all four lines: from about 20 ms to about 24 ms for the internet targets, and from about 7 ms to about 9.5 ms for the router. The small burst of packet loss falls in the same hours. The router's own readings moved with the others, so the evidence points to the local side: the office's own traffic and a busy machine. Nothing here supports a complaint to the provider.</p>
+    <figure class="shot" style="margin:22px 0"><img src="/articles/zabbix-traffic.png" alt="Graph of inbound and outbound network traffic over one week with a burst of about 200 megabits per second" loading="lazy" style="width:100%;height:auto;border-radius:8px"><figcaption class="meta" style="text-transform:none;letter-spacing:0">Network traffic on the monitoring machine. The burst lines up with the rise in latency above.</figcaption></figure>
+
+    <h2 id="reading">Reading a drop: whose side failed?</h2>
+    <p>The value of pinging the router <em>and</em> the internet is in the comparison. The router is the last device the office owns. If it answers normally while the internet targets do not, the local network has done its job and the fault lies further out.</p>
+    <table>
+      <thead><tr><th>Router</th><th>Three internet targets</th><th>Where the fault is</th><th>Who owns it</th></tr></thead>
+      <tbody>
+        <tr><td>Normal</td><td>All three lose packets or slow down together</td><td>Beyond the router: the access line or the provider's network</td><td><strong>Most likely the ISP</strong></td></tr>
+        <tr><td>Losing packets or slow</td><td>Also affected</td><td>Inside the building: cabling, Wi-Fi, a switch, or the router itself</td><td><strong>You</strong></td></tr>
+        <tr><td>Normal</td><td>Only one is affected</td><td>That one operator, or the route to it</td><td>Neither; the line is fine</td></tr>
+        <tr><td>Slower, at the same time as heavy traffic</td><td>All slower by a similar amount</td><td>The line is full: a backup, a large download, a video call</td><td><strong>You</strong> (capacity, not a fault)</td></tr>
+      </tbody>
+    </table>
+    <p>The first row is the important one. When the router line on the graph stays flat and the three internet lines jump together, the drop is very probably on the provider's side. That is a statement you can make to the provider's support desk with a time, a duration and a picture, and it moves the conversation past "restart your router".</p>
+    <p>The last row is why the traffic graph sits on the same dashboard. A rise in delay that lines up exactly with a burst of traffic is the office filling its own line, and no provider ticket will fix that.</p>
+    <div class="callout tip"><strong>Three honest limits.</strong> First, "beyond the router" includes the modem or fibre terminal and the cable to it. To place the fault exactly at the provider, add a fifth target: the provider's own gateway, the first device past the handoff. Second, some network devices answer pings with low priority, so a small loss to one target proves little. That is the reason for three independent targets and for triggers that wait several minutes before firing. Third, every reading is taken from one machine, so that machine's own condition is part of the measurement: if it is overloaded, all four lines suffer together. These graphs are evidence from one vantage point, not a verdict, and the provider has measurements of its own.</div>
+
+    <h2 id="alerts">The alerts</h2>
+    <p>Four triggers turn the readings into alerts. Each one needs agreement between targets or a minimum duration, so a single lost packet does not wake anyone.</p>
+    <table>
+      <thead><tr><th>Alert</th><th>Condition</th><th>Severity</th></tr></thead>
+      <tbody>
+        <tr><td>Internet connection is down</td><td>No reply from any of the three internet targets for 2 minutes</td><td>Disaster</td></tr>
+        <tr><td>Router is not answering</td><td>No reply from the router for 2 minutes</td><td>High</td></tr>
+        <tr><td>Connection is losing packets</td><td>Over 10% loss to two targets for 5 minutes</td><td>Average</td></tr>
+        <tr><td>Latency is high</td><td>Over 150 ms to two targets for 10 minutes</td><td>Warning</td></tr>
+      </tbody>
+    </table>
+    <p>Note the pairing of the first two. "Internet down" with the router still answering points outward. "Router not answering" points inward. The alert itself already says which side to look at.</p>
+
+    <h2 id="telecom">Why telecom companies, and CLECs most of all, need this</h2>
+    <p>A competitive local exchange carrier sells service to customers over a network it only partly owns. The last mile to the customer is often leased from the incumbent carrier, and long-haul transport and internet transit come from other carriers again. A single customer circuit can cross three or four companies.</p>
+    <p>Every boundary between two of those companies is a <em>demarcation point</em>: the place where one party's responsibility ends and the next begins. When a customer reports a drop, the CLEC has to answer the same question as the office above, with more possible answers:</p>
+    <ul>
+      <li>Is it the customer's own equipment?</li>
+      <li>Is it the CLEC's network?</li>
+      <li>Is it the leased loop from the incumbent?</li>
+      <li>Is it the upstream transit provider?</li>
+    </ul>
+    <p>Each answer has a different owner, a different trouble ticket and a different service-level agreement. Monitoring on both sides of every handoff, with timestamps, is what turns that question from an argument into a lookup. In practice it gives a carrier:</p>
+    <ul>
+      <li><strong>Faster fault isolation.</strong> The graph shows which segment failed before anyone is sent to a site.</li>
+      <li><strong>Tickets that stick.</strong> A trouble report to the underlying carrier that includes start time, duration and loss figures is hard to bounce back.</li>
+      <li><strong>Service-level credits.</strong> Supplier agreements commonly provide credits for outages, and a claim usually has to be documented. A year of stored history is that documentation.</li>
+      <li><strong>Protection in the other direction.</strong> When a customer claims an outage, the same history shows whether the carrier's side was up.</li>
+      <li><strong>Fewer wasted truck rolls.</strong> A technician is not dispatched to a customer site for a fault that sits in someone else's network.</li>
+    </ul>
+    <p>The method is the one on the dashboard above, repeated: a probe on each side of each handoff, the same two measurements, and several independent far-end targets. Zabbix supports this at carrier scale with proxies placed at remote sites, and it has built-in service-level reporting for the availability figures that agreements are written around.</p>
+
+    <h2 id="summary">Summary</h2>
+    <p>Ping the last device you own and several things you do not, record both every 30 seconds, and keep the history. When the connection drops, the graph shows which side most likely failed. For an office, that replaces an argument with the provider by a record both sides can read. For a carrier that depends on other carriers, it is the basis of fault isolation, supplier tickets and service-level claims.</p>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis (John) Konstas &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+<div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>
+<script>
+(function(){
+  var el=document.getElementById("vc-num");
+  fetch("/api/views?slug=whose-outage-is-it-zabbix-internet-monitoring",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(d){ if(d&&typeof d.count==="number") el.textContent=d.count.toLocaleString(); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

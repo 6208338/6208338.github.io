@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.919
+Part five. Relativity, built in.
+
+2
+00:00:03.269 --> 00:00:09.989
+How the master rule makes the Dirac equation look the same to every observer, and the strange way an electron's wave turns.
+
+3
+00:00:12.100 --> 00:00:17.668
+Take the Dirac equation, and apply the same operator again, but with a plus sign in front of the mass.
+
+4
+00:00:18.018 --> 00:00:25.357
+The cross terms with m cancel, and the product of the gammas, using the master rule, collapses to the wave operator of relativity.
+
+5
+00:00:25.707 --> 00:00:34.965
+The result: each of the four components of psi separately obeys the Klein–Gordon equation. So every solution has E squared equals p squared plus m squared.
+
+6
+00:00:35.315 --> 00:00:40.158
+Dirac kept what was right about Klein–Gordon, and added a first-order structure on top of it.
+
+7
+00:00:42.267 --> 00:00:48.283
+A Lorentz transformation is a change of observer: a rotation in space, or a boost to a different speed.
+
+8
+00:00:48.633 --> 00:00:54.350
+These are exactly the transformations that leave the metric eta unchanged. That is their definition.
+
+9
+00:00:54.700 --> 00:01:00.481
+Under a boost, time and space mix, as the tilted axes show, but the spacetime interval stays the same.
+
+10
+00:01:02.600 --> 00:01:12.264
+Here is the elegant step. Mix the four gammas with a Lorentz transformation. Because the transformation preserves eta, the new set still obeys the master rule.
+
+11
+00:01:12.614 --> 00:01:28.827
+Pauli proved in 1936 that any two sets of four by four matrices obeying the rule are related by a change of basis: a single matrix S, with S inverse, gamma, S. Dirac had already shown in 1928 that his equation is covariant.
+
+12
+00:01:29.177 --> 00:01:38.649
+So instead of changing the gammas, each observer transforms the wave: psi goes to S times psi. The equation then has exactly the same form in every frame.
+
+13
+00:01:38.999 --> 00:01:46.125
+Objects that transform with S are called spinors. Psi is not a set of four numbers like a four-vector; it is a Dirac spinor.
+
+14
+00:01:48.233 --> 00:01:54.847
+The matrix S is built from the gammas themselves: from their commutators, gamma mu gamma nu minus gamma nu gamma mu.
+
+15
+00:01:55.197 --> 00:02:05.437
+For a rotation by an angle theta around the z axis, S is the exponential of minus i theta over two, times the spin matrix sigma three, repeated in both blocks.
+
+16
+00:02:05.787 --> 00:02:10.139
+Notice the half. The wave turns by only half the angle of the rotation.
+
+17
+00:02:12.267 --> 00:02:19.520
+Rotate an electron's frame by a full turn, three hundred and sixty degrees. Because of the half angle, psi becomes minus psi.
+
+18
+00:02:19.870 --> 00:02:24.990
+Only after two full turns, seven hundred and twenty degrees, does it come back to itself.
+
+19
+00:02:25.340 --> 00:02:36.348
+This sounds abstract, but it was observed. In 1975, neutron interference experiments showed this sign change directly. Neutrons, like electrons, have spin one half.
+
+20
+00:02:38.467 --> 00:02:46.104
+The matrices in this series are the standard representation, also called the Dirac representation. They are not the only choice.
+
+21
+00:02:46.454 --> 00:02:56.310
+In the Weyl, or chiral, representation, gamma zero is off-diagonal, which separates the left-handed and right-handed parts. It is the favourite in particle physics.
+
+22
+00:02:56.660 --> 00:03:03.529
+In a Majorana representation, all four gammas are purely imaginary, which makes the Dirac equation itself real.
+
+23
+00:03:03.879 --> 00:03:12.135
+By Pauli's theorem, all of them are related by a change of basis, and give exactly the same physics. What matters is the rule, not the entries.
+
+24
+00:03:14.267 --> 00:03:16.059
+Next, part six: the rulebook.

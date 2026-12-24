@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://blog.konstas.us/series/">
+<meta name="description" content="A library of nine self-contained engineering series — networking, offensive and defensive security, Bitcoin infrastructure, high availability and cryptography.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Konstas — Engineering Notes">
+<meta property="og:title" content="The Series Library">
+<meta property="og:description" content="Nine self-contained engineering series, one long-form essay each.">
+<meta property="og:url" content="https://blog.konstas.us/series/">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
+<style>html,body{margin:0}body{min-height:100vh}</style>
+</head>
+<body>
+<title>Series Library</title>
+<style>
+/* Layout: fixed masthead + a horizontal playlist tab-rail; one long-form essay panel per tab.
+   Single committed dark identity, mirrored from the live blog's gold-on-black tokens. */
+:root{
+  --bg:hsl(0 0% 4%); --bg-2:hsl(0 0% 6%); --panel:hsl(0 0% 7%);
+  --border:hsl(0 0% 13%); --fg:hsl(0 0% 97%); --dim:hsl(0 0% 64%); --faint:hsl(0 0% 46%);
+  --accent:hsl(43 45% 56%); --accent-soft:hsl(43 45% 56% / .12); --accent-line:hsl(43 45% 56% / .32);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"Menlo","SF Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* Masthead */
+header.site{padding-block:30px 0}
+.brand{font-family:var(--serif);font-size:1.7rem;font-weight:800;letter-spacing:.2px;text-decoration:none;color:var(--fg)}
+.brand em{color:var(--accent);font-style:normal}
+.tagline{color:var(--dim);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.kicker{margin-top:22px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.kicker h1{font-family:var(--serif);font-size:2.05rem;font-weight:800;margin:0;line-height:1.1;text-wrap:balance}
+.kicker .count{color:var(--faint);font-size:.8rem;font-variant-numeric:tabular-nums;letter-spacing:.08em;text-transform:uppercase}
+.lede{color:var(--dim);font-size:1.02rem;margin:14px 0 4px;max-width:62ch}
+.rule{height:1px;background:linear-gradient(90deg,var(--accent-line),transparent);margin:24px 0 0}
+
+/* Tab rail */
+.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(var(--bg),var(--bg) 70%,transparent);padding-block:14px 10px;margin-top:4px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;appearance:none;border:1px solid var(--border);background:var(--bg-2);color:var(--dim);
+  font-family:var(--sans);font-size:.83rem;font-weight:600;letter-spacing:.01em;padding:8px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.18s}
+.tab:hover{color:var(--fg);border-color:var(--accent-line)}
+.tab[aria-selected="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px hsl(43 45% 56% / .28)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Essay panel */
+main{padding-bottom:70px}
+.panel{animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel,.panel *{animation:none!important}}
+.eyebrow{display:inline-block;color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:26px 0 10px}
+.panel h2{font-family:var(--serif);font-size:2.1rem;font-weight:800;line-height:1.12;margin:0 0 6px;text-wrap:balance}
+.meta{color:var(--faint);font-size:.82rem;font-variant-numeric:tabular-nums;letter-spacing:.04em;margin-bottom:22px}
+.meta b{color:var(--accent);font-weight:600}
+.hero{position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:
+  radial-gradient(120% 140% at 15% 0%,var(--accent-soft),transparent 55%),var(--panel);padding:26px 26px;margin-bottom:28px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(165deg,hsl(43 45% 56% / .05),transparent 60%);pointer-events:none}
+.hero p{margin:0;font-size:1.12rem;color:hsl(0 0% 88%);font-family:var(--serif);font-style:italic;line-height:1.5}
+.panel h3{font-family:var(--sans);font-size:1.12rem;font-weight:700;color:var(--fg);margin:30px 0 8px;letter-spacing:-.01em}
+.panel p{margin:0 0 16px;color:hsl(0 0% 83%);font-size:1.02rem;max-width:66ch}
+.panel p.first:first-letter{font-family:var(--serif);font-size:3.1rem;float:left;line-height:.82;padding:6px 10px 0 0;color:var(--accent)}
+.panel strong{color:var(--fg);font-weight:600}
+.panel em.term{color:var(--accent);font-style:normal;font-weight:500}
+
+/* In-this-series list */
+.contents{border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:18px 20px;margin:26px 0}
+.contents h4{margin:0 0 12px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.contents ol,.contents ul{margin:0;padding-left:0;list-style:none;display:grid;gap:7px}
+.contents li{display:flex;gap:11px;align-items:baseline;color:hsl(0 0% 80%);font-size:.95rem}
+.contents li .n{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600;font-size:.8rem;min-width:1.6em;flex:0 0 auto}
+.contents li .dot{color:var(--accent);flex:0 0 auto}
+
+.takeaway{display:flex;gap:14px;align-items:flex-start;border-left:2px solid var(--accent);background:var(--accent-soft);
+  padding:14px 18px;border-radius:0 10px 10px 0;margin:24px 0}
+.takeaway p{margin:0;color:hsl(0 0% 90%);font-size:.98rem}
+.takeaway .lab{color:var(--accent);font-weight:700;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding-top:2px}
+
+footer{border-top:1px solid var(--border);margin-top:10px;padding-block:26px 50px;color:var(--faint);font-size:.82rem}
+footer b{color:var(--dim);font-weight:600}
+footer .sane{color:var(--accent);font-weight:600}
+@media (max-width:560px){
+  .kicker h1{font-size:1.7rem}.panel h2{font-size:1.65rem}.brand{font-size:1.45rem}
+}
+</style>
+
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="#">Konstas<em>.</em> Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div class="kicker">
+      <h1>The Series Library</h1>
+      <span class="count" id="globalcount">10 series</span>
+    </div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="rail">
+    <div class="tabs" role="tablist" aria-label="Series">
+      <button class="tab" role="tab" aria-selected="true"  data-k="ad">Attack &amp; Defense</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="mitre">MITRE ATT&amp;CK</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="bgp">Special Topics in BGP</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="net">Networking Fundamentals</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="sec">Security Labs</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="btc">Bitcoin, From the Node Up</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="fn">Field Notes</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="sys">Systems &amp; High Availability</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="crypto">Cryptography</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="dirac">The Dirac Equation</button>
+    </div>
+  </div>
+
+  <main id="main"><!-- panels injected --></main>
+
+  <footer class="wrap" style="padding-left:0;padding-right:0">
+    <p><b>Konstas &mdash; Engineering Notes.</b> IT audit, security engineering and infrastructure. Written by Ioannis (John) Konstas.</p>
+    <p><span class="sane">Sanitised.</span> Every host, address, account and organisation in these articles is a placeholder. Nothing here identifies a production system, and every technique is written for systems you own or are authorised in writing to test.</p>
+  </footer>
+</div>
+
+<script>
+const SERIES = [
+{
+  k:"dirac", name:"The Dirac Equation", sub:"Four matrices, one rule, and the electron",
+  parts:"9 narrated videos", mins:"~32 min",
+  thesis:"Four 4×4 matrices and a single rule they obey, γμγν + γνγμ = 2ημν I, are enough to make quantum mechanics agree with relativity, and to predict spin, the electron's magnetism and antimatter.",
+  body:[
+    {p:"<span class='first'></span>In 1928 Paul Dirac looked for an equation for the electron that was first order in time, like Schrödinger's, and fully relativistic, like Einstein's. The price was that its coefficients could not be numbers. This series follows that argument step by step, and reads every entry of the four gamma matrices that came out of it. <a href='/dirac/' style='color:var(--accent)'>Watch the series &rarr;</a>"},
+    {h:"From the problem to the rule"},
+    {p:"The first four parts build the matrices: why Klein–Gordon was not enough, why a linear square root needs anticommuting objects, why the smallest size is four by four, and how the Clifford algebra puts the minus signs of spacetime inside the equation, so that every solution obeys E² = p² + m²."},
+    {h:"What the rule gives"},
+    {p:"The last five parts follow the consequences: Lorentz covariance and the spinor that needs two full turns to come back, the identities physicists use every day, spin and g = 2, the exact hydrogen spectrum and the Lamb shift, the positron, and Dirac's other findings, including the ideas that did not hold."}
+  ],
+  contents:["The Problem of 1928","Taking the Square Root","The Four Matrices, Entry by Entry","The Master Rule: the Clifford Algebra","Relativity, Built In","The Rulebook: Identities Physicists Use","The Electron: Spin, g = 2 and Hydrogen","Negative Energy and Antimatter","Dirac's Legacy and Other Findings"],
+  takeaway:"Remember the signs +1, −1, −1, −1. The squares of the gamma matrices carry them, the metric of spacetime carries them, and that match is the whole reason the equation is relativistic."
+},
+{
+  k:"ad", name:"Attack and Defense Series", sub:"Thinking like an attacker, defending like an auditor",
+  parts:"20 parts, 6 acts", mins:"~3 hrs",
+  thesis:"The difference between an attacker and an auditor is not skill. It is a signed authorisation and a defined scope. Everything else in this series follows from that one line.",
+  body:[
+    {p:"<span class='first'></span>Most security writing picks a side. It either teaches you to break in or teaches you to keep people out, and the two halves rarely speak. This series refuses that split. Each of its twenty parts takes a single technique and walks it all the way around: what an attacker does with it, what it leaves behind on the wire or on the host, and how a defender sees it coming and shuts it down. It is written from the side of the table I actually sit on &mdash; the <em class='term'>auditor's</em> &mdash; where the goal is never the thrill of access but a finding that holds up and a remediation someone can actually ship."},
+    {h:"Six acts, in the order an engagement unfolds"},
+    {p:"The twenty parts group into six acts that follow the real shape of an assessment. <strong>Act one</strong> is permission and reconnaissance: the law and scope that make the whole thing legitimate, the open-source intelligence a target leaks without noticing, and the host-and-port discovery that turns an address range into a map. <strong>Act two</strong> is the human and the host &mdash; social engineering as the front door, then the full compromise chain of access, escalation and persistence on a single machine, and the malware that makes it stick."},
+    {p:"<strong>Act three</strong> moves to the network: sniffing traffic that was never meant for you, and stealing a session that is already logged in. <strong>Act four</strong> is the application stack, from the web server's defaults down through injection and the web-app attack classes to the single quote that rewrites a database query. <strong>Act five</strong> leaves the wire entirely &mdash; wireless, mobile, the embedded and industrial systems that were never meant to be online, and the cloud's shared-responsibility seam where most breaches actually live. <strong>Act six</strong> closes on the defences that span everything: evading and tuning perimeter controls, absorbing a denial-of-service flood, and the cryptography that holds it all together and fails so quietly when it is misused."},
+    {h:"Why the defender only has to be right once per chain"},
+    {p:"The quiet argument running underneath every part is leverage. An attacker has to complete an entire chain &mdash; reconnaissance, access, escalation, persistence, action &mdash; and a defender only has to break one link of it. Once you can see the chain as a sequence rather than a single dramatic moment, the defensive work stops being a wall and starts being a set of trip-wires, each placed where it costs the attacker the most to avoid. That is the lens the series hands you, and it is why the articles spend as much time on detection as on the attack itself."}
+  ],
+  contents:["Permission Is the Whole Difference","Reading the Target Before Touching It","Mapping What Answers","Making Systems Introduce Themselves","From Version Number to Weakness","The Human Front Door","Access, Escalation, Persistence","Hostile Code and How to Catch It","Listening on the Wire","Stealing a Logged-In Session","The Platform Under the App","The Web Application Attack Surface","When Input Rewrites the Query","The Network With No Cable","The Computer in Every Pocket","Things That Were Never Meant to Be Online","Shared Responsibility, Shared Risk","Slipping Past the Perimeter, and Being Seen Anyway","Absorbing the Flood","The Math That Holds It All Together"],
+  takeaway:"Read every part twice: once for how the attack works, once for the single control that would have stopped it."
+},
+{
+  k:"mitre", name:"MITRE ATT&CK", sub:"Threat intelligence for defenders",
+  parts:"6 lessons", mins:"~8 min total",
+  thesis:"ATT&CK is not a checklist of things to fear. It is a shared vocabulary that lets a defender describe exactly how an adversary behaves &mdash; and then counter the behaviours that matter most, first.",
+  body:[
+    {p:"<span class='first'></span>MITRE ATT&CK can look intimidating from the outside: fourteen tactics, roughly seven hundred and fifty techniques and sub-techniques, a hundred and fifty documented threat groups, and over six hundred malware families and tools, all cross-referenced. This series takes that mass apart in six short lessons and shows that the structure is the point &mdash; it is what makes the whole thing usable rather than overwhelming."},
+    {h:"From fourteen goals to one defensible ID"},
+    {p:"The first two lessons build the frame. <strong>Tactics</strong> are the fourteen adversary goals, ordered from reconnaissance to impact, each holding a different count of techniques; the key insight is that a defender does not have to stop all fourteen, only break the sequence at one stage. <strong>Techniques</strong> are the how: the article dissects the anatomy of a technique ID and sub-technique numbering, and explains why a single technique like <em class='term'>Valid Accounts</em> can serve four different tactics at once, which is exactly why stolen credentials are so dangerous."},
+    {h:"Who, with what, and how to answer"},
+    {p:"The back half turns to the actors and the response. <strong>Threat groups</strong> covers what a group entry actually records, which groups are the most documented by technique count, and how to use attribution responsibly rather than as a guessing game. <strong>Malware and tools</strong> separates purpose-built malware from dual-use tooling &mdash; Mimikatz, PsExec, Cobalt Strike &mdash; and explains why so many intrusions &ldquo;live off the land&rdquo; with software already present. The final lesson, <strong>mitigations</strong>, is the one that pays the rest back: forty-three current mitigation categories (and two hundred and twenty-four retired notes), with privileged and user-account management countering more techniques than anything else, which tells you where to spend first."}
+  ],
+  contents:["MITRE ATT&CK Explained: How Real Attackers Operate","The 14 Tactics: From Reconnaissance to Impact","Techniques: Anatomy of an ID and the Most Used","Threat Groups: The Most Documented Actors","Malware and Tools: Mimikatz, PsExec, Cobalt Strike","Mitigations: Defend First with the Controls That Count"],
+  takeaway:"Start at the end. The mitigations lesson tells you which two controls buy the most coverage for the least effort."
+},
+{
+  k:"bgp", name:"Special Topics in BGP", sub:"Reading the Internet's routing table",
+  parts:"14 parts, 2 chapters", mins:"~20 min",
+  thesis:"The global routing table is public. With eleven read-only commands on a route collector anyone can read the size, the health and the security posture of the entire Internet &mdash; and so can an attacker.",
+  body:[
+    {p:"<span class='first'></span>This is a field study, not a tutorial. Every observation in the fourteen parts was taken from a <strong>public route collector</strong> using read-only commands &mdash; nothing was configured, injected or touched. The series proves how much the Internet's control plane reveals about any network just by being asked politely, and then designs a way to reveal less."},
+    {h:"Chapter one: the table as a document"},
+    {p:"The first chapter reads the collector the way an auditor reads a balance sheet. A single eleven-line header gives the size of the Internet, its rate of change, its security posture and the cost of carrying it. The neighbour table shows twenty-two full feeds from five continents, plus the partial feeds that tell their own story, and five specific readings an experienced engineer takes from it &mdash; including which sessions are quietly down. The chapter closes on <em class='term'>what is exposed</em>: what a public BGP view leaks about any organisation, and how both attackers and defenders use it."},
+    {h:"Chapter two: real routes, attribute by attribute"},
+    {p:"The second chapter gets specific. Fifteen paths to Google Public DNS (<strong>8.8.8.8</strong>) are read one attribute at a time &mdash; best-path selection, communities, and the attributes the router cannot even decode. Sixteen paths to Cloudflare's <strong>1.1.1.0/24</strong> expose action-communities that reveal engineering intent and an aggregator attribute that leaks the identity of internal routers. Then the security core: the router's <em class='term'>RPKI</em> and ROA tables, every prefix with conflicting origins classified into authorised, unjudgeable, honest mistake, and the handful that look like a deliberate hijack. It ends constructively &mdash; a second session months later shows routing security measurably improving where operators acted, and a concrete reference design for secure peering, mapped finding by finding."}
+  ],
+  contents:["The Header","The Neighbors","What the Numbers Reveal","What Is Exposed","Anatomy of a Route (8.8.8.8)","Cloudflare and the Hidden Attributes","Reading the Table","RPKI Under the Hood","Router Telemetry","Leaks and Possible Hijacks","Field Report, Command by Command","From Problem to Opportunity","The Proposal: Secure Peering","Conclusion and Recommendations"],
+  takeaway:"Everything here was done with read-only commands on infrastructure you do not own. That is the whole point: so can anyone."
+},
+{
+  k:"net", name:"Networking Fundamentals", sub:"TCP/IP from the ground up",
+  parts:"2 parts", mins:"~13 min",
+  thesis:"Every attack, every audit and every outage eventually comes back to the same two questions: how is this packet addressed, and how does the other end know it arrived? This series answers both with diagrams.",
+  body:[
+    {p:"<span class='first'></span>Before you can secure a protocol you have to be able to draw it. These two illustrated pieces build the TCP/IP suite from the foundation up, slowly enough that the mechanics actually stick."},
+    {h:"The architecture, from RFC to the wire"},
+    {p:"The first part is a guided tour of the whole suite &mdash; from the original Department of Defense RFCs down through <strong>IP, ARP, ICMP, UDP and TCP</strong> &mdash; narrated with diagrams rather than bullet lists. It explains not just what each layer does but why the split exists, so the later security material (spoofing, injection, segmentation) has somewhere solid to attach."},
+    {h:"Sliding windows, drawn frame by frame"},
+    {p:"The second part zooms all the way in on the single mechanism that makes TCP reliable: the <em class='term'>sliding window</em>. Illustrated step by step, it shows how a window delivers ordered, acknowledged data and provides flow control at the same time &mdash; how the sender and receiver keep their running agreement about what has arrived and how much more may be sent. It is the clearest mental model you can own for everything from throughput tuning to understanding why a session hangs."}
+  ],
+  contents:["Architectural Overview of the TCP/IP Protocol Suite","How TCP Sliding Windows Work"],
+  takeaway:"If the sliding-window diagram ever feels obvious, you have understood TCP. Most people never get there; these two pieces are the shortcut."
+},
+{
+  k:"sec", name:"Security Labs", sub:"Attacks demonstrated, defences explained",
+  parts:"2 labs", mins:"~13 min",
+  thesis:"You cannot defend what you have never watched break. These labs reproduce an attack in isolation so the defence stops being a recited fact and becomes something you have actually seen work.",
+  body:[
+    {p:"<span class='first'></span>Each lab is built in an isolated environment &mdash; nothing production, nothing exposed &mdash; precisely so the attack can be pushed to its ugly conclusion and the control that stops it can be proven, not asserted."},
+    {h:"When Layer 2 becomes the whole attack"},
+    {p:"The <strong>CDP flood</strong> lab, built on VMware ESXi with Cisco CSR 1000V routers, shows a Cisco Discovery Protocol flood overwhelming a switched segment and spiking router CPU within seconds. The uncomfortable part is traceability: because the frames arrive across many ports at once, the source is genuinely hard to pin down while it is happening. The lab then walks the Layer 2 controls that actually stop it &mdash; the ones most networks have available and never turn on."},
+    {h:"The secret a chip leaks just by thinking"},
+    {p:"The <strong>side-channel and timing</strong> lab takes on the idea behind a hundred movie scenes: a device that gives away its key not through its output but through <em class='term'>how long it takes to answer</em> or how much power it draws while it works. Using a smart card, a measurement rig and an oscilloscope trace, the lab shows the leak directly. Modern cards and ATMs are hardened against exactly this, so it is far from easy today &mdash; but the principle is foundational, and it reframes what &ldquo;secret&rdquo; even means in hardware."}
+  ],
+  contents:["CDP Flood: A Layer 2 Attack, Live in the Lab","Side-Channel &amp; Timing Attacks"],
+  takeaway:"The defence in each lab is cheap and already in your stack. The reason it is off is that nobody has watched the attack. Now you have."
+},
+{
+  k:"btc", name:"Bitcoin, From the Node Up", sub:"Blockchain infrastructure",
+  parts:"6 parts", mins:"~10 min",
+  thesis:"Treat Bitcoin as an information system and the mystery drains out of it. It is flat files, a key-value index, and a chain of blocks you can read yourself &mdash; no third-party API required.",
+  body:[
+    {p:"<span class='first'></span>This series builds a Bitcoin node from the operating system up and then uses it as a data platform. It is infrastructure work, not speculation: how the chain is stored, how to isolate a node, and how to analyse the data without trusting anyone else's endpoint."},
+    {h:"How &lsquo;the blockchain&rsquo; is actually stored"},
+    {p:"People picture the blockchain as one giant database. Bitcoin Core uses a deliberate split instead: raw block data in <strong>flat files</strong>, and a fast key-value index in <strong>LevelDB</strong>. Understanding that design explains everything downstream &mdash; why a full snapshot is roughly seven hundred gigabytes, why some queries are instant and others crawl. The series reads the chain from its first breath &mdash; the Genesis Block, Block 1, the first real payment in block 170 &mdash; all the way to today's live blocks past <strong>974,000</strong>, accounting for every satoshi, with the scripts that query it all."},
+    {h:"A node you can trust because you built it"},
+    {p:"The operational half runs the node inside an <em class='term'>LXD sandbox</em> on Ubuntu, and confirms its network isolation from the host LAN &mdash; a container that can sync the chain but cannot reach back into your network. On top of it sit the node tools: live block monitoring, halving-phase analysis, threat detection, and a full offline analytics capability driven by local snapshots. The capstone draws the architecture, revenue model and API design of a historical-data platform built entirely on your own node."}
+  ],
+  contents:["Block Zero to Block 974,612","How Bitcoin Core Stores the Blockchain","A Bitcoin Node in an LXD Sandbox","Bitcoin and Crypto Node Tools","Bitcoin Analytics with Local Snapshots","A Bitcoin Blockchain Data Platform"],
+  takeaway:"The phrase that unlocks the series: raw blocks in flat files, fast lookups in LevelDB. Everything else is a consequence of that one choice."
+},
+{
+  k:"fn", name:"Field Notes", sub:"Short reports from real engineering work",
+  parts:"3 reports", mins:"~18 min",
+  thesis:"The most useful security writing is often the least dramatic: what happened, what was done, and why &mdash; told command by command, with every identifying detail sanitised out.",
+  body:[
+    {p:"<span class='first'></span>Field Notes are real engineering episodes written up the way a good incident review reads: calm, specific, and reproducible. No production system is identified; the value is in the method, not the target."},
+    {h:"Locked out, not broken in"},
+    {p:"<strong>Bastion Recovery</strong> opens on a server that stopped accepting its own administrators. The report shows how access was recovered <em class='term'>without weakening the system</em> &mdash; a managed bastion session, a rotated key, and the exact commands, in order. It is a quiet argument against the usual panic move of loosening a control to get back in."},
+    {h:"When read-only is anything but"},
+    {p:"<strong>Asked for Read-Only, Received the Keys</strong> dissects an identity failure: a sign-in that requested a single read-only permission and returned a token carrying four. It explains how device-code sign-in works, why attackers reach for it, and how to review what a tenant has already consented to &mdash; the consent nobody remembers granting. The third note, <strong>Multiple Records, Three Questions</strong>, reads email and DNS security entirely from public records &mdash; SPF, DKIM, DMARC, MTA-STS, DNSSEC and CAA &mdash; and reduces the whole posture to three questions that decide whether a domain can be impersonated."}
+  ],
+  contents:["Bastion Recovery: Locked Out, Not Broken In","Asked for Read-Only, Received the Keys","Multiple Records, Three Questions"],
+  takeaway:"Each note ends the same way a real review should: with the specific change that would have prevented it, not a moral."
+},
+{
+  k:"sys", name:"Systems and High Availability", sub:"Enterprise platforms",
+  parts:"1 part, growing", mins:"~5 min",
+  thesis:"One architectural decision &mdash; where in the stack you replicate &mdash; quietly determines your recovery time, your bandwidth bill, and whether a corrupted object follows you to your backup.",
+  body:[
+    {p:"<span class='first'></span>This series is about keeping business systems running, and it opens on a comparison that most high-availability discussions get backwards by starting with products instead of the layer they operate at."},
+    {h:"Block level versus object level"},
+    {p:"<strong>IBM PowerHA</strong> replicates at the <em class='term'>SAN block level</em>; <strong>Journal-Based Replication</strong> works inside the operating system at the <em class='term'>object level</em>. That single architectural difference explains everything downstream, and the article follows each consequence in turn: how predictable your recovery point is, how much bandwidth replication actually costs, what happens when a damaged object is faithfully copied to the target, how access paths get rebuilt, and how tightly each approach locks you to specific hardware."},
+    {h:"Why the layer is the decision"},
+    {p:"Block-level replication is indifferent to what it copies, which is both its strength and its trap &mdash; it reproduces corruption as faithfully as data. Object-level replication understands the operating system's structures, which buys it smarter handling at the cost of tighter coupling to the platform. Ten illustrated scenes lay the trade-offs side by side so the choice becomes an engineering decision rather than a vendor preference. This is the first entry; the series will grow as more platform work is written up."}
+  ],
+  contents:["IBM PowerHA vs Journal-Based Replication"],
+  takeaway:"Decide the layer first. Pick the product second. Doing it the other way around is how most HA designs inherit problems they never chose."
+},
+{
+  k:"crypto", name:"Cryptography", sub:"Public-key systems and the Discrete Logarithm Problem",
+  parts:"Research note", mins:"~12 min read",
+  thesis:"Nearly all of modern asymmetric cryptography rests on one bet: that some operations are easy to run forward and infeasible to run backward. The discrete logarithm is the cleanest version of that bet.",
+  body:[
+    {p:"<span class='first'></span>Public-key cryptography depends on <em class='term'>trapdoor one-way functions</em> &mdash; operations cheap to evaluate forward but computationally infeasible to invert without a secret. Alongside integer factorization, which gives us RSA, the <strong>Discrete Logarithm Problem</strong> is the other great foundation: the theoretical bedrock under key exchange, asymmetric encryption, and the digital-signature standards the whole web runs on. This research note builds the DLP family from the group theory up."},
+    {h:"The group, and the problem hiding in it"},
+    {p:"For a prime <strong>p</strong>, the integers coprime to p form a finite abelian group under modular multiplication, written <em class='term'>&#8484;<sub>p</sub>*</em>, of order p&minus;1. The discrete logarithm problem is simple to state and brutal to solve: given a generator g, the prime p, and a value y, find the exponent x such that <strong>y &equiv; g<sup>x</sup> (mod p)</strong>. Computing y from x is a fast modular exponentiation; recovering x from y is believed to take infeasible work at the right sizes. That asymmetry is the entire trapdoor."},
+    {h:"Three systems built on one hardness"},
+    {p:"<strong>Diffie-Hellman key exchange</strong> lets two parties who have never met agree on a shared secret over an open channel, its security resting on the Computational and Decisional Diffie-Hellman assumptions (CDH and DDH) and giving forward secrecy when keys are ephemeral. <strong>ElGamal</strong> turns the same hardness into a public-key encryption scheme with IND-CPA security and a useful multiplicative homomorphism. Then <strong>elliptic curves over finite fields</strong>, in short Weierstrass form with the chord-and-tangent group law, host the same discrete-log structure as <em class='term'>ECDLP</em> &mdash; and because the best-known attacks on elliptic curves are far weaker, they deliver equivalent security at a fraction of the key size."},
+    {h:"Why the key sizes look so lopsided"},
+    {p:"The note closes on the practical payoff: a table of bit lengths per security level, where a 3072-bit classical DLP or RSA key buys roughly the same 128-bit security as a 256-bit elliptic-curve key. That one comparison explains why modern protocols reach for elliptic curves &mdash; smaller keys, faster operations, same guarantee &mdash; and it ends with the hardening requirements that keep these systems honest: safe primes, verified generators, and parameter choices that resist the specialised cryptanalysis each scheme invites."}
+  ],
+  contents:["The Multiplicative Group ℤₚ* and the Discrete Logarithm Problem","Diffie-Hellman Key Exchange (DHKE)","The ElGamal Public-Key Cryptosystem","Elliptic Curves over Finite Fields E(𝔽ₚ)","Bit Lengths for Equivalent Security Levels","Algebraic Correspondence and Cryptanalytic Comparison"],
+  takeaway:"RSA and Diffie-Hellman rest on different hard problems but meet at the same key sizes; elliptic curves do the same work smaller. Size is not strength — the underlying problem is."
+}
+];
+
+const main = document.getElementById("main");
+const esc = s => String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function render(k){
+  const s = SERIES.find(x=>x.k===k); if(!s) return;
+  let h = `<article class="panel" role="tabpanel">`;
+  h += `<div class="eyebrow">${esc(s.name)}</div>`;
+  h += `<h2>${s.sub}</h2>`;
+  h += `<div class="meta"><b>${esc(s.parts)}</b> &nbsp;&middot;&nbsp; ${esc(s.mins)} &nbsp;&middot;&nbsp; Engineering Notes series</div>`;
+  h += `<div class="hero"><p>&ldquo;${esc(s.thesis)}&rdquo;</p></div>`;
+  for(const blk of s.body){
+    if(blk.h) h += `<h3>${esc(blk.h)}</h3>`;
+    if(blk.p) h += `<p${blk.p.includes("class='first'")?' class="first"':''}>${blk.p.replace("<span class='first'></span>","")}</p>`;
+  }
+  h += `<div class="contents"><h4>In this series &middot; ${s.contents.length} part${s.contents.length>1?'s':''}</h4><ol>`;
+  s.contents.forEach((t,i)=>{ h += `<li><span class="n">${String(i+1).padStart(2,'0')}</span><span>${t}</span></li>`; });
+  h += `</ol></div>`;
+  h += `<div class="takeaway"><span class="lab">Takeaway</span><p>${esc(s.takeaway)}</p></div>`;
+  h += `</article>`;
+  main.innerHTML = h;
+}
+
+const tabs = [...document.querySelectorAll(".tab")];
+function select(btn){
+  tabs.forEach(t=>t.setAttribute("aria-selected", t===btn ? "true":"false"));
+  render(btn.dataset.k);
+  try{ history.replaceState(null,"","#"+btn.dataset.k); }catch(e){}
+}
+tabs.forEach(btn=>{
+  btn.addEventListener("click",()=>{ select(btn); btn.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"}); });
+});
+document.querySelector(".tabs").addEventListener("keydown",e=>{
+  const i = tabs.indexOf(document.activeElement);
+  if(i<0) return;
+  if(e.key==="ArrowRight"){ e.preventDefault(); tabs[(i+1)%tabs.length].focus(); }
+  if(e.key==="ArrowLeft"){ e.preventDefault(); tabs[(i-1+tabs.length)%tabs.length].focus(); }
+  if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(document.activeElement); }
+});
+
+const startK = (location.hash||"").replace("#","");
+const startBtn = tabs.find(t=>t.dataset.k===startK) || tabs[0];
+select(startBtn);
+</script>
+
+</body>
+</html>

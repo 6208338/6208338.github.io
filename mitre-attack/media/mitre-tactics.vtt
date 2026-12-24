@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.327
+Tactics are the attacker's goals: the why behind every action.
+
+2
+00:00:04.677 --> 00:00:09.199
+MITRE attack Enterprise defines fourteen of them, from reconnaissance to impact.
+
+3
+00:00:11.300 --> 00:00:16.036
+Before the attack: Reconnaissance, with ten techniques, gathers information about the target.
+
+4
+00:00:16.386 --> 00:00:22.274
+Resource Development, with eight, buys or steals the infrastructure, accounts and tools the operation needs.
+
+5
+00:00:24.400 --> 00:00:31.035
+Getting in: Initial Access, with twelve techniques, gains a foothold, through phishing, exposed services or stolen accounts.
+
+6
+00:00:31.385 --> 00:00:34.329
+Execution, with thirty eight, runs the attacker's code.
+
+7
+00:00:36.433 --> 00:00:39.121
+Staying in is where most of the knowledge base lives.
+
+8
+00:00:39.471 --> 00:00:43.653
+Persistence has seventy three techniques, Privilege Escalation forty three,
+
+9
+00:00:44.003 --> 00:00:49.187
+and Defense Evasion eighty eight, the largest tactic of all. Hiding is most of the work.
+
+10
+00:00:51.300 --> 00:00:55.545
+Spreading out: Credential Access, with thirty, steals passwords and tokens.
+
+11
+00:00:55.895 --> 00:01:00.951
+Discovery, with thirty two, maps the network, and Lateral Movement, with twenty, moves through it.
+
+12
+00:01:03.067 --> 00:01:08.123
+Acting on the goal: Collection gathers the data, Command and Control keeps the line open,
+
+13
+00:01:08.473 --> 00:01:13.187
+Exfiltration takes the data out, and Impact disrupts, encrypts or destroys.
+
+14
+00:01:15.300 --> 00:01:20.719
+The lesson for defenders: an attacker must succeed at many stages, and you only need to stop one.
+
+15
+00:01:21.069 --> 00:01:25.037
+Map your controls to the tactics, and find the stage where you have nothing.

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/articles/openvms-dcl-logical-names-symbols-command-procedures">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenVMS DCL: Logical Names, Symbols and Command Procedures — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Working notes on three core DCL topics: logical names and their tables, symbols for commands and values, and command procedures that read, write, recover and clean up.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/" class="active">Articles</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
+      <a href="/search">Search</a>
+      <a href="/sentinel/">SENTINEL</a>
+      <a href="/series/">Series</a>
+      <a href="/stack">Stack</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+  <main>
+    <span class="tag">OpenVMS</span>
+    <h1>OpenVMS DCL: Logical Names, Symbols and Command Procedures</h1>
+    <p class="meta">Articles &middot; 2026 &middot; Ioannis (John) Konstas</p>
+    <p>These are working notes on three core topics of the Digital Command Language (DCL): logical names and the tables that hold them, symbols for commands and values, and command procedures that read and write files, recover from failure and clean up after themselves.</p>
+    <p>They are written in my own words as a study companion to chapters 11 to 13 of the <em>OpenVMS User's Manual</em> by Digital Equipment Corporation. Section numbers follow the manual, so each note can be checked against the original text.</p>
+    <p class="meta" style="text-transform:none;letter-spacing:0;line-height:2"><a href="#ch11"><b>Chapter 11: Logical names</b></a> &middot; <a href="#s11-1">Creating</a> &middot; <a href="#s11-2">Displaying</a> &middot; <a href="#s11-3">Deleting</a> &middot; <a href="#s11-4">Tables</a> &middot; <a href="#s11-5">Directory tables</a> &middot; <a href="#s11-6">Access modes</a> &middot; <a href="#s11-7">Creating tables</a> &middot; <a href="#s11-8">Search lists</a> &middot; <a href="#s11-9">Node names</a> &middot; <a href="#s11-10">System-created names</a> &middot; <a href="#ch12"><b>Chapter 12: Symbols</b></a> &middot; <a href="#ch13"><b>Chapter 13: Command procedures</b></a> &middot; <a href="#s13-2">Writing</a> &middot; <a href="#s13-3">Reading</a> &middot; <a href="#s13-4">Modifying</a> &middot; <a href="#s13-5">I/O errors</a> &middot; <a href="#s13-9">Restarting batch jobs</a> &middot; <a href="#s13-10">Cleanup</a></p>
+<h2 id="ch11"><span class="tag" style="vertical-align:middle;margin-right:10px">Chapter 11</span>Logical Names: Defining Names for Devices and Files</h2>
+
+<p>A <strong>logical name</strong> is a character string — such as <code>WORK_DISK</code> or <code>PAY_FILE</code> — that maps to a file name, device name, or another logical name. When you equate <code>WORK_DISK</code> to the physical device <code>DRA1:</code>, then <code>WORK_DISK</code> is the logical name and <code>DRA1:</code> is its <em>equivalence string</em>.</p>
+
+<p>Logical names can be defined by you or by the system. They let you:</p>
+<ul>
+  <li>Reduce typing by using short aliases for frequently referenced files or directories.</li>
+  <li>Avoid confusion about physical disk volume locations.</li>
+  <li>Keep command procedures independent of physical file paths — if a procedure references <code>ACCOUNTS</code>, you can point <code>ACCOUNTS</code> to any file on any disk before running it.</li>
+</ul>
+
+<h3 id="s11-1">11.1 Creating Logical Names</h3>
+
+<p>Use the <code>DEFINE</code> command to create a logical name. You can also use <code>ASSIGN</code>, but its syntax differs — see the Reference Section for details.</p>
+
+<p>Logical names are normally defined in your login command procedure (<code>LOGIN.COM</code>) so they are available each session. You can also create them interactively, but they last only for the life of the current process.</p>
+
+<p><strong>Syntax:</strong></p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">DEFINE</span> <span class="kw">logical-name</span> <span class="str">equivalence-name[,...]</span></pre></div>
+
+<p><strong>Example — map WORK_DISK to physical device DRA1:</strong></p>
+<div class="snippet"><pre style="padding-top:16px"><span class="cmt">! At the DCL prompt or in LOGIN.COM:</span>
+<span class="kw">$</span> <span class="kw">DEFINE</span> WORK_DISK DRA1:</pre></div>
+
+<p>After this, <code>WORK_DISK</code> and <code>DRA1:</code> are interchangeable in any command.</p>
+
+<h4 id="s11-1-1">11.1.1 Rules for Creating Logical Names</h4>
+<ul>
+  <li>A logical name and its equivalence string may each have up to <strong>255 characters</strong>.</li>
+  <li>Legal characters: alphanumeric, underscore (<code>_</code>), dollar sign (<code>$</code>), hyphen (<code>-</code>).</li>
+  <li>When specifying an equivalence name, include all required punctuation — device names end with a colon, directory specs use square brackets, file types are preceded by a period.</li>
+  <li>A trailing colon is optional on a logical name. <code>ASSIGN</code> strips it before storing; <code>DEFINE</code> keeps it. To delete a name that ends with a colon you must specify two colons, because <code>DEASSIGN</code> removes one before searching.</li>
+  <li>If a logical name is part of a file specification, it must be the <strong>leftmost</strong> component, separated from the rest by a colon. Example: <code>WORK_DISK:[JONES]MEMO.TXT</code>.</li>
+</ul>
+
+<p><strong>Example — defining partial file specs:</strong></p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEFINE</span> PAY      DISK1:[SALES_STAFF]PAYROLL
+<span class="kw">$</span> <span class="kw">DEFINE</span> PAY_FILE DISK1:[SALES_STAFF]PAYROLL
+<span class="kw">$</span> <span class="kw">TYPE</span>   PAY
+<span class="kw">$</span> <span class="kw">TYPE</span>   PAY_FILE:.DAT</pre></div>
+
+<h4 id="s11-1-2">11.1.2 Equating More Than One Equivalence Name</h4>
+
+<p>You can equate a logical name to multiple equivalence strings in a single <code>DEFINE</code> command. This creates a <strong>search list</strong> — the system searches each equivalence string in order until a match is found:</p>
+
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEFINE</span> WORK_DIRS DISK1:[JONES.DRAFTS],DISK2:[JONES.FINAL]</pre></div>
+
+<p>If you define the same logical name twice in the same table, the second definition <strong>supersedes</strong> the first. However, the same logical name can coexist in different tables or in different access modes within the same table.</p>
+
+<div class="callout tip"><strong>Tip.</strong> If you cannot access a file and the path seems correct, use <code>SHOW LOGICAL</code> to check whether the leftmost component is defined as a logical name that resolves unexpectedly.</div>
+
+<h3 id="s11-2">11.2 Displaying Logical Names</h3>
+
+<p>Use <code>SHOW LOGICAL</code> to display the equivalence name for a logical name:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">SHOW LOGICAL</span> WORK_DISK
+<span class="cmt">! Output:</span>
+"WORK_DISK" = "DRA1:" (LNM$PROCESS_TABLE)</pre></div>
+
+<p>To list all logical names in your process table:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">SHOW LOGICAL/PROCESS</span></pre></div>
+
+<p>To display any specific table by name:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">SHOW LOGICAL/TABLE=</span>table_name</pre></div>
+
+<p>To see the access mode of a logical name:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">SHOW LOGICAL/FULL</span> PROJECT
+<span class="cmt">! Output:</span>
+"PROJECT" [super] = "DISK1:[JONES]" (LNM$PROCESS_TABLE)</pre></div>
+
+<h3 id="s11-3">11.3 Deleting Logical Names</h3>
+
+<p>Use <code>DEASSIGN</code> to delete a logical name:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEFINE</span>   STAFF [JONES.STAFF]
+<span class="kw">$</span> <span class="kw">DEASSIGN</span> STAFF</pre></div>
+
+<p>Logical names in your process and job tables are automatically deleted when your process terminates. Using the <code>/USER_MODE</code> qualifier places a name in the process table in user mode — it is deleted after the next image executes.</p>
+
+<h3 id="s11-4">11.4 Understanding Logical Name Tables</h3>
+
+<p>VMS stores logical names in <strong>logical name tables</strong>. The four standard tables are:</p>
+<ul>
+  <li><strong>Process table</strong> — private to your process and its subprocesses.</li>
+  <li><strong>Job table</strong> — shared by all processes in your job tree.</li>
+  <li><strong>Group table</strong> — shared by all users with the same UIC group number.</li>
+  <li><strong>System table</strong> — available to all users on the system.</li>
+</ul>
+
+<p>When you use a logical name in a command, VMS searches the tables in this default order (defined by <code>LNM$FILE_DEV</code>):</p>
+<ol>
+  <li>Process table</li>
+  <li>Job table</li>
+  <li>Group table</li>
+  <li>System table</li>
+</ol>
+
+<p>If the same logical name exists in multiple tables, the one in the highest-priority table (process first) is used. To view the table hierarchy:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">SHOW LOGICAL/STRUCTURE</span>
+(LNM$PROCESS_DIRECTORY)
+    (LNM$PROCESS_TABLE)
+(LNM$SYSTEM_DIRECTORY)
+    (LNM$GROUP_000360)
+    (LNM$JOB_806E98E0)
+    (LNM$SYSTEM_TABLE)</pre></div>
+
+<h4>11.4.1 The Process Table</h4>
+<p>Named <code>LNM$PROCESS_TABLE</code>. Contains logical names available only to your process and subprocesses (not visible to parent processes). Reference it as <code>LNM$PROCESS</code>. <code>DEFINE</code> and <code>DEASSIGN</code> operate on this table by default.</p>
+
+<p><strong>Default Process Logical Names (set at login):</strong></p>
+<table>
+  <thead><tr><th>Logical Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>SYS$COMMAND</td><td>Initial input stream — usually your terminal. DCL uses this to remember the original input source.</td></tr>
+    <tr><td>SYS$DISK</td><td>Default device, set at login or by SET DEFAULT.</td></tr>
+    <tr><td>SYS$ERROR</td><td>Device or file to which DCL writes error messages.</td></tr>
+    <tr><td>SYS$INPUT</td><td>Default file from which DCL reads input.</td></tr>
+    <tr><td>SYS$NET</td><td>Logical link for DECnet task-to-task communication (defined only during such communication).</td></tr>
+    <tr><td>SYS$OUTPUT</td><td>Default file to which DCL writes output — an <em>output stream</em>.</td></tr>
+    <tr><td>TT</td><td>Default device name for terminals.</td></tr>
+  </tbody>
+</table>
+
+<h4>11.4.2 The Job Table</h4>
+<p>Named <code>LNM$JOB_xxx</code> (where xxx is the Job Information Block address). Reference as <code>LNM$JOB</code>. Available to all processes in your job tree regardless of which process is active. Contains names created at login plus names for mounted disks, tapes, and temporary mailboxes.</p>
+
+<p><strong>Default Job Logical Names:</strong></p>
+<table>
+  <thead><tr><th>Logical Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>SYS$LOGIN</td><td>Your default device and directory at login.</td></tr>
+    <tr><td>SYS$LOGIN_DEVICE</td><td>Your default device at login.</td></tr>
+    <tr><td>SYS$REM_ID</td><td>For DECnet-initiated jobs: identifies the remote process (user name or PID).</td></tr>
+    <tr><td>SYS$REM_NODE</td><td>For DECnet-initiated jobs: name of the originating remote node.</td></tr>
+    <tr><td>SYS$SCRATCH</td><td>Default device and directory for temporary files.</td></tr>
+  </tbody>
+</table>
+
+<h4>11.4.3 The Group Table</h4>
+<p>Named <code>LNM$GROUP_xxx</code> (where xxx is your UIC group number). Contains logical names shared by all users with the same UIC group. To create or delete entries you need <code>GRPNAM</code>, <code>GRPPRV</code>, or <code>SYSPRV</code> privilege.</p>
+
+<h4>11.4.4 The System Table</h4>
+<p>Named <code>LNM$SYSTEM_TABLE</code>; reference as <code>LNM$SYSTEM</code>. Available to all users on the system. Only one system table exists. To create or delete entries you need a UIC group number between 0 and 10, or <code>SYSNAM</code>/<code>SYSPRV</code> privilege.</p>
+
+<p><strong>Default System Logical Names (selected):</strong></p>
+<table>
+  <thead><tr><th>Logical Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>SYS$COMMON</td><td>Device and directory for the common part of SYS$SYSROOT.</td></tr>
+    <tr><td>SYS$ERRORLOG</td><td>Error log data files.</td></tr>
+    <tr><td>SYS$HELP</td><td>System HELP files.</td></tr>
+    <tr><td>SYS$LIBRARY</td><td>System libraries.</td></tr>
+    <tr><td>SYS$LOADABLE_IMAGES</td><td>OS executive loadable images and device drivers.</td></tr>
+    <tr><td>SYS$MESSAGE</td><td>System message files.</td></tr>
+    <tr><td>SYS$NODE</td><td>Network node name (DECnet-VAX active).</td></tr>
+    <tr><td>SYS$SHARE</td><td>System shareable images.</td></tr>
+    <tr><td>SYS$STARTUP</td><td>System startup files.</td></tr>
+    <tr><td>SYS$SYSDEVICE</td><td>VMS system disk containing system directories.</td></tr>
+    <tr><td>SYS$SYSROOT</td><td>Device and root directory for system directories.</td></tr>
+    <tr><td>SYS$SYSTEM</td><td>OS programs and procedures.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s11-5">11.5 Directory Logical Name Tables</h3>
+
+<p>Two <strong>directory tables</strong> catalog the logical name tables themselves:</p>
+<ul>
+  <li><code>LNM$PROCESS_DIRECTORY</code> — catalogs your process tables (<code>LNM$PROCESS</code> and <code>LNM$JOB</code>).</li>
+  <li><code>LNM$SYSTEM_DIRECTORY</code> — catalogs shareable tables (<code>LNM$GROUP</code> and <code>LNM$SYSTEM</code>).</li>
+</ul>
+
+<p>A logical name table must be recorded in one of these directories for the system to find it. <code>LNM$FILE_DEV</code> defines the search order and is itself a logical name you can redefine to change search priority.</p>
+
+<p><strong>Default Process Directory Logical Names:</strong></p>
+<table>
+  <thead><tr><th>Logical Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>LNM$GROUP</td><td>Translates iteratively to your group logical name table (LNM$GROUP_xxx).</td></tr>
+    <tr><td>LNM$JOB</td><td>Translates iteratively to your job logical name table (LNM$JOB_xxx).</td></tr>
+    <tr><td>LNM$PROCESS</td><td>Translates iteratively to LNM$PROCESS_TABLE.</td></tr>
+    <tr><td>LNM$PROCESS_DIRECTORY</td><td>Name of your process directory table.</td></tr>
+    <tr><td>LNM$PROCESS_TABLE</td><td>Name of your process logical name table.</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Default System Directory Logical Names (selected):</strong></p>
+<table>
+  <thead><tr><th>Logical Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>LNM$DCL_LOGICAL</td><td>Defines which tables SHOW LOGICAL and F$TRNLNM search by default (process, job, group, system in that order).</td></tr>
+    <tr><td>LNM$DIRECTORIES</td><td>Defined as LNM$PROCESS_DIRECTORY and LNM$SYSTEM_DIRECTORY.</td></tr>
+    <tr><td>LNM$FILE_DEV</td><td>Search list of tables consulted for file specifications: LNM$PROCESS, LNM$JOB, LNM$GROUP, LNM$SYSTEM.</td></tr>
+    <tr><td>LNM$SYSTEM</td><td>Translates iteratively to LNM$SYSTEM_TABLE.</td></tr>
+    <tr><td>LNM$SYSTEM_DIRECTORY</td><td>Name of the system directory table.</td></tr>
+    <tr><td>LNM$SYSTEM_TABLE</td><td>Name of the system logical name table.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s11-6">11.6 Logical Name Access Modes</h3>
+
+<p>VMS has four access modes, from outermost (least privileged) to innermost (most privileged):</p>
+<ol>
+  <li><strong>User mode</strong> — temporary; deleted after the next image runs.</li>
+  <li><strong>Supervisor mode</strong> — default for DCL-created logical names.</li>
+  <li><strong>Executive mode</strong> — requires <code>SYSNAM</code> privilege. Privileged images ignore user-mode and supervisor-mode names and use only executive-mode and kernel-mode definitions.</li>
+  <li><strong>Kernel mode</strong> — only the OS and privileged programs can create these.</li>
+</ol>
+
+<p>You can assign the same logical name to different equivalence strings within the same table by using different access modes. Example:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEFINE</span>              ACCOUNTS DISK1:[ACCOUNTS]CURRENT.DAT
+<span class="kw">$</span> <span class="kw">DEFINE/EXECUTIVE_MODE</span> ACCOUNTS DISK1:[JANE.ACCOUNTS]OBSOLETE.DAT</pre></div>
+
+<p>Define important system components (public disks, directories) in executive mode so privileged programs like <code>LOGINOUT</code> and <code>MAIL</code> see them correctly:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEFINE/SYSTEM/EXECUTIVE</span> PUBLIC_DISK DRA2:</pre></div>
+
+<h3 id="s11-7">11.7 Creating a Logical Name Table</h3>
+
+<p>Use <code>CREATE/NAME_TABLE</code> to create a custom logical name table and register it in a directory table:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">CREATE/NAME_TABLE</span> TAX
+<span class="kw">$</span> <span class="kw">DEFINE/TABLE=TAX</span> CREDIT [ACCOUNTS.CURRENT]CREDIT.DAT
+<span class="kw">$</span> <span class="kw">SHOW LOGICAL/TABLE=TAX</span> CREDIT
+"CREDIT" = "[ACCOUNTS.CURRENT]CREDIT.DAT"  (TAX)</pre></div>
+
+<p>To make the system search your custom table automatically when processing file specs, add it to the search list by redefining <code>LNM$FILE_DEV</code>:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEFINE/TABLE=LNM$PROCESS_DIRECTORY</span> LNM$FILE_DEV -
+_<span class="kw">$</span> TAX,LNM$PROCESS,LNM$JOB,LNM$GROUP,LNM$SYSTEM</pre></div>
+
+<p>To delete a logical name table:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEASSIGN/TABLE=LNM$PROCESS_DIRECTORY</span> TAX</pre></div>
+
+<div class="callout warn"><strong>Warning.</strong> Deleting a parent table deletes all descendant tables and all logical names within them.</div>
+
+<h3 id="s11-8">11.8 Using Search Lists</h3>
+
+<p>A <strong>search list</strong> is a logical name with more than one equivalence name. The system tries each in the order listed until a match is found:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEFINE</span> GETTYSBURG [JONES.HISTORY],[JONES.WORKFILES]
+<span class="kw">$</span> <span class="kw">SHOW LOGICAL</span> GETTYSBURG
+"GETTYSBURG" = "[JONES.HISTORY]" (LNM$PROCESS_TABLE)
+             = "[JONES.WORKFILES]"</pre></div>
+
+<p>Once a file is found, the search stops. Example using TYPE:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">TYPE</span> GETTYSBURG:SPEECH.TXT
+<span class="cmt">! Finds SPEECH.TXT in [JONES.HISTORY] and displays it.
+! Does not look in [JONES.WORKFILES].</span></pre></div>
+
+<p>With wildcard commands, the system forms file specifications using each equivalence name and operates on every matching file:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DIRECTORY</span> GETTYSBURG:SPEECH.TXT;*
+<span class="cmt">! Lists all versions in both directories.</span></pre></div>
+
+<h3 id="s11-9">11.9 Using Logical Node Names</h3>
+
+<p>A <strong>logical node name</strong> substitutes for a network node name or a node name plus access control string. This avoids displaying credentials on the terminal:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEFINE</span> BOS "BOSTON""ADAMS JOHN""::"</pre></div>
+
+<div class="callout warn"><strong>Security.</strong> Never put a DEFINE command containing a password in a file (such as LOGIN.COM). Anyone who reads that file will see the password in plain text.</div>
+
+<h3 id="s11-10">11.10 System-Created Logical Names</h3>
+
+<h4>11.10.1 Process-Permanent Logical Names</h4>
+<p><strong>Process-permanent</strong> logical names are created by DCL at login and remain for the life of the process. You cannot deassign them directly — if you define the same name, that supersedes it, but deassigning your version restores the original.</p>
+
+<p>The four process-permanent names are:</p>
+<ul>
+  <li><code>SYS$INPUT</code> — default input device or file.</li>
+  <li><code>SYS$OUTPUT</code> — default output device or file.</li>
+  <li><code>SYS$ERROR</code> — device or file for error messages.</li>
+  <li><code>SYS$COMMAND</code> — value of SYS$INPUT at login time.</li>
+</ul>
+
+<table>
+  <thead><tr><th>Logical Name</th><th>Interactive</th><th>Batch</th><th>Command Procedure</th></tr></thead>
+  <tbody>
+    <tr><td>SYS$COMMAND</td><td>Terminal</td><td>Disk (batch job file)</td><td>Terminal</td></tr>
+    <tr><td>SYS$INPUT</td><td>Terminal</td><td>Disk</td><td>Disk</td></tr>
+    <tr><td>SYS$ERROR</td><td>Terminal</td><td>Log file</td><td>Terminal</td></tr>
+    <tr><td>SYS$OUTPUT</td><td>Terminal</td><td>Log file</td><td>Terminal</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Redefining SYS$INPUT</strong> — make an editor read from the terminal inside a command procedure:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEFINE/USER_MODE</span> SYS$INPUT SYS$COMMAND
+<span class="kw">$</span> <span class="kw">EDIT/TPU</span> MYFILE.DAT
+<span class="cmt">! Editor reads from terminal, not from the .COM file.
+! SYS$INPUT reverts after the editor exits.</span></pre></div>
+
+<p><strong>Redefining SYS$OUTPUT</strong> — capture output to a file:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">DEFINE</span> SYS$OUTPUT TEMP.DAT
+<span class="kw">$</span> <span class="kw">SHOW LOGICAL</span> SYS$OUTPUT
+<span class="kw">$</span> <span class="kw">SHOW TIME</span>
+<span class="kw">$</span> <span class="kw">DEASSIGN</span> SYS$OUTPUT
+<span class="kw">$</span> <span class="kw">TYPE</span> TEMP.DAT
+<span class="cmt">! Displays the captured output on your terminal.</span></pre></div>
+
+<div class="callout tip"><strong>Note.</strong> When SYS$ERROR differs from SYS$OUTPUT, DCL sends informational, warning, error, and severe error messages to <em>both</em>. Success messages go only to SYS$OUTPUT.</div>
+
+<h4>11.10.2 System-Permanent Logical Names</h4>
+<p>Defined when the system starts and available to all users at the system level. These include the DBG$ and SYS$ names documented in the system table (§11.4.4) plus their equivalence strings such as <code>SYS$SYSROOT:{SYSn.}</code> for processor-specific directories.</p>
+
+<hr>
+
+<h2 id="ch12"><span class="tag" style="vertical-align:middle;margin-right:10px">Chapter 12</span>Symbols: Defining Commands and Expressions</h2>
+
+<p>A <strong>symbol</strong> is similar to a logical name but broader. Where logical names represent file or device paths, symbols can represent:</p>
+<ul>
+  <li>DCL commands (or entire command lines with qualifiers).</li>
+  <li>Character or numeric values (<code>"DOG"</code>, <code>17</code>).</li>
+  <li>Logical values (<code>TRUE</code>, <code>FALSE</code>).</li>
+</ul>
+<p>Symbols are shortcuts for frequently-used DCL commands and are essential for data manipulation in command procedures.</p>
+
+<h3 id="s12-1">12.1 Using Symbols to Represent DCL Commands</h3>
+
+<p>Define a symbol in <code>LOGIN.COM</code> to make it available every session, or define it interactively (valid only for the current process).</p>
+
+<p><strong>Syntax — command symbol:</strong></p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> symbol_name <span class="kw">:==</span> DCL_command_line</pre></div>
+
+<p><strong>Example — short alias for a long DIRECTORY command:</strong></p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> DI <span class="kw">:==</span> <span class="kw">DIRECTORY /NOTRAILING /COLUMN=2</span>
+<span class="kw">$</span> DI
+<span class="cmt">! Equivalent to: DIRECTORY /NOTRAILING /COLUMN=2</span></pre></div>
+
+<p><strong>Example — data value symbols:</strong></p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> COUNT    <span class="kw">=</span> 0
+<span class="kw">$</span> NAME     <span class="kw">=</span> <span class="str">"SMITH"</span>
+<span class="kw">$</span> FOUND    <span class="kw">=</span> <span class="str">"FALSE"</span></pre></div>
+
+<p>Symbols are case-insensitive on the command line. They can hold the return values of lexical functions (built-in DCL functions that return information about the system or string values):</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> TODAY  <span class="kw">=</span> F$TIME()
+<span class="kw">$</span> PID    <span class="kw">=</span> F$GETJPI(<span class="str">""</span>,<span class="str">"PID"</span>)
+<span class="kw">$</span> <span class="kw">WRITE SYS$OUTPUT</span> <span class="str">"Today is: "</span>, TODAY</pre></div>
+
+<hr>
+
+<h2 id="ch13"><span class="tag" style="vertical-align:middle;margin-right:10px">Chapter 13</span>Command Procedures: Programming with DCL</h2>
+
+<p>A <strong>command procedure</strong> is a file of DCL commands that VMS executes sequentially, like a shell script. Command procedures can open and read/write files, handle errors, loop, branch, prompt users for input, and restart after a failure.</p>
+
+<h3 id="s13-2">13.2 Writing to a File</h3>
+
+<p>To write data to a file from a command procedure:</p>
+<ol>
+  <li>Open the file — use <code>OPEN/WRITE</code> to create a new file, or <code>OPEN/APPEND</code> to add to the end of an existing one. OPEN assigns the file a logical name for all subsequent operations.</li>
+  <li>Begin a write loop (always use a loop unless writing a single record).</li>
+  <li>Read or collect the data to write (use <code>INQUIRE</code> or <code>READ</code>).</li>
+  <li>Test the data — exit the loop when done (e.g., user pressed RETURN with no input).</li>
+  <li>Write the record with <code>WRITE</code>.</li>
+  <li>Return to loop start until all data is written.</li>
+  <li>Close the file with <code>CLOSE</code>.</li>
+</ol>
+
+<p><strong>Example — write user input to STAT.DAT:</strong></p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="cmt">! Write a file</span>
+<span class="kw">$</span> <span class="kw">OPEN/WRITE</span> IN_FILE STAT.DAT
+<span class="kw">$</span> <span class="kw">ON ERROR</span>   THEN GOTO END_WRITE
+<span class="kw">$</span> <span class="kw">ON CONTROL_Y</span> THEN GOTO END_WRITE
+<span class="kw">$</span> WRITE:
+<span class="kw">$</span>   <span class="kw">INQUIRE</span> STUFF <span class="str">"Input data"</span>
+<span class="kw">$</span>   <span class="kw">IF</span> STUFF .EQS. <span class="str">""</span> THEN GOTO END_WRITE
+<span class="kw">$</span>   <span class="kw">WRITE</span> IN_FILE STUFF
+<span class="kw">$</span>   <span class="kw">GOTO</span> WRITE
+<span class="kw">$</span> END_WRITE:
+<span class="kw">$</span>   <span class="kw">CLOSE</span> IN_FILE</pre></div>
+
+<div class="callout tip"><strong>Note.</strong> If a file named STAT.DAT already exists, OPEN/WRITE creates a new version. Use OPEN/APPEND to add to the end of the existing version without creating a new one.</div>
+
+<p>To ensure a unique file name before writing, use the <code>F$SEARCH</code> lexical function:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> GET_NAME:
+<span class="kw">$</span>   <span class="kw">INQUIRE</span> FILE <span class="str">"File"</span>
+<span class="kw">$</span>   <span class="kw">IF</span> F$SEARCH(FILE) .NES. <span class="str">""</span> THEN -
+<span class="kw">$</span>     <span class="kw">WRITE SYS$OUTPUT</span> <span class="str">"The file already exists"</span>
+<span class="kw">$</span>   <span class="kw">IF</span> F$SEARCH(FILE) .NES. <span class="str">""</span> THEN GOTO GET_NAME
+<span class="kw">$</span>   <span class="kw">OPEN/WRITE</span> IN_FILE 'FILE'</pre></div>
+
+<h3 id="s13-3">13.3 Reading from a File</h3>
+
+<p>To read data from a file sequentially:</p>
+<ol>
+  <li>Open the file for read access with <code>OPEN/READ</code>. This associates a logical name with the file.</li>
+  <li>Begin a read loop (always loop unless reading a single record).</li>
+  <li>Read a record with <code>READ/END_OF_FILE=label</code>. The <code>/END_OF_FILE</code> qualifier passes control to the specified label when EOF is reached.</li>
+  <li>Process the data.</li>
+  <li>Return to loop start.</li>
+  <li>Close the file with <code>CLOSE</code>.</li>
+</ol>
+
+<p><strong>Example — read and process every record in STAT.DAT:</strong></p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">OPEN/READ</span> OUT_F STAT.DAT
+<span class="kw">$</span> READ_DATA:
+<span class="kw">$</span>   <span class="kw">READ/END_OF_FILE=END_READ</span> OUT_F STUFF
+<span class="kw">$</span>   <span class="cmt">! Process the data</span>
+<span class="kw">$</span>   .
+<span class="kw">$</span>   <span class="kw">GOTO</span> READ_DATA
+<span class="kw">$</span> END_READ:
+<span class="kw">$</span>   <span class="cmt">! End of loop</span>
+<span class="kw">$</span>   <span class="kw">CLOSE</span> OUT_F</pre></div>
+
+<h3 id="s13-4">13.4 Modifying a File</h3>
+
+<p>VMS sequential files cannot be edited in place like a database. You have three strategies:</p>
+
+<h4>Minor Modifications — WRITE/UPDATE in place</h4>
+<ol>
+  <li>Open the file for both read and write access.</li>
+  <li>Read records with <code>READ</code> until you reach the one to change.</li>
+  <li>Build a symbol containing the modified record. The new record must be the <strong>same size</strong> as the original — pad with spaces if shorter; a longer record cannot be used with this method.</li>
+  <li>Write the modified record back with <code>WRITE/UPDATE</code>.</li>
+  <li>Repeat steps 2–4 until all changes are made.</li>
+  <li>Close the file.</li>
+</ol>
+
+<h4>Major Modifications — Rewrite the File</h4>
+<ol>
+  <li>Open the original for read access.</li>
+  <li>Open a new file for write access (it will get a higher version number).</li>
+  <li>Read each record from the original. Decide whether to change, delete, or insert:
+    <ul>
+      <li><strong>No change</strong> — write the same symbol to the new file.</li>
+      <li><strong>Change</strong> — use INQUIRE for the new value, write modified record.</li>
+      <li><strong>Delete</strong> — do not write the record to the new file.</li>
+      <li><strong>Insert</strong> — use a loop to read and insert new records before writing.</li>
+    </ul>
+  </li>
+  <li>Continue until EOF.</li>
+  <li>Close both files.</li>
+</ol>
+
+<h4>Appending Records</h4>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">OPEN/APPEND</span> FILE MYDATA.DAT
+<span class="kw">$</span>   <span class="kw">WRITE</span> FILE <span class="str">"New record"</span>
+<span class="kw">$</span> <span class="kw">CLOSE</span> FILE</pre></div>
+
+<h3 id="s13-5">13.5 Handling I/O Errors</h3>
+
+<p>Use the <code>/ERROR=label</code> qualifier on OPEN, READ, or WRITE to pass control to an error-handling label instead of aborting the procedure:</p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">OPEN/READ/ERROR=READ_ERR</span> OUT_F STAT.DAT
+<span class="kw">$</span>   .
+<span class="kw">$</span>   <span class="kw">GOTO</span> EXIT
+<span class="kw">$</span> READ_ERR:
+<span class="kw">$</span>   <span class="kw">WRITE SYS$OUTPUT</span> <span class="str">"Error opening STAT.DAT"</span>
+<span class="kw">$</span> EXIT:
+<span class="kw">$</span>   <span class="kw">EXIT</span></pre></div>
+
+<div class="callout tip"><strong>Note.</strong> The <code>/END_OF_FILE</code> qualifier on READ suppresses the end-of-file condition specifically. Use it instead of <code>/ERROR</code> when you want EOF handled separately from true errors.</div>
+
+<h3 id="s13-9">13.9 Restarting Batch Jobs</h3>
+
+<p>VMS can re-execute a batch job if the system crashes or the job is aborted. Two global symbols control this:</p>
+<ul>
+  <li><code>$RESTART</code> — TRUE if the batch job has been started at least once before this execution. Do not set a value for it.</li>
+  <li><code>BATCH$RESTART</code> — the restart value you set using <code>SET RESTART_VALUE</code>. The system assigns the appropriate value when <code>$RESTART</code> is true.</li>
+</ul>
+
+<p><strong>Pattern for a restartable procedure:</strong></p>
+<ol>
+  <li>Begin each major section with a label.</li>
+  <li>As the first step in each section, use <code>SET RESTART_VALUE</code> to record the current position.</li>
+  <li>At the start of the procedure, test <code>$RESTART</code> — if true, <code>GOTO 'BATCH$RESTART'</code> to resume from the checkpoint. The apostrophes make DCL substitute the saved label.</li>
+</ol>
+
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="cmt">! Check for restart</span>
+<span class="kw">$</span> <span class="kw">IF</span> $RESTART THEN GOTO 'BATCH$RESTART'
+
+<span class="kw">$</span> SORT_FILE:
+<span class="kw">$</span>   <span class="kw">SET RESTART_VALUE</span> = SORT_FILE
+<span class="kw">$</span>   <span class="kw">SORT</span> MODULES.COM
+<span class="kw">$</span>   .
+
+<span class="kw">$</span> EXTRACT_LIBRARIES:
+<span class="kw">$</span>   <span class="kw">SET RESTART_VALUE</span> = EXTRACT_LIBRARIES
+<span class="kw">$</span>   <span class="cmt">! commands that extract the libraries</span>
+<span class="kw">$</span>   .
+
+<span class="kw">$</span> CONCATENATE_LIBRARIES:
+<span class="kw">$</span>   <span class="kw">SET RESTART_VALUE</span> = CONCATENATE_LIBRARIES
+<span class="kw">$</span>   .
+
+<span class="kw">$</span>   <span class="kw">EXIT</span></pre></div>
+
+<h3 id="s13-10">13.10 Cleanup Operations</h3>
+
+<p>A well-written command procedure returns the user's process to its original state when it exits — even on error or Ctrl/Y abort. The two key items are:</p>
+<ul>
+  <li><strong>Close any open files</strong> — use <code>F$GETJPI("","FILCNT")</code> to check the remaining open file quota. If it equals the value at procedure start, all files are closed.</li>
+  <li><strong>Reset process defaults</strong> — restore default device/directory, verification mode, privileges, DCL prompt, message format, and key state.</li>
+</ul>
+
+<p><strong>Saving and restoring the default directory:</strong></p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> SAV_DEFAULT <span class="kw">=</span> F$ENVIRONMENT(<span class="str">"DEFAULT"</span>)
+<span class="kw">$</span>   .
+<span class="kw">$</span>   <span class="cmt">! procedure body</span>
+<span class="kw">$</span>   .
+<span class="kw">$</span> <span class="kw">SET DEFAULT</span> 'SAV_DEFAULT'</pre></div>
+
+<p><strong>Common save/restore pairs:</strong></p>
+<table>
+  <thead><tr><th>Characteristic</th><th>To Save</th><th>To Restore</th></tr></thead>
+  <tbody>
+    <tr><td>Default directory</td><td>F$ENVIRONMENT("DEFAULT")</td><td>SET DEFAULT</td></tr>
+    <tr><td>DCL prompt</td><td>F$ENVIRONMENT("PROMPT")</td><td>SET PROMPT</td></tr>
+    <tr><td>Default protection</td><td>F$ENVIRONMENT("PROTECTION")</td><td>SET PROTECTION/DEFAULT</td></tr>
+    <tr><td>Privileges</td><td>F$SETPRV or F$ENVIRONMENT</td><td>SET PROCESS/PRIVILEGES</td></tr>
+    <tr><td>Verification</td><td>F$VERIFY</td><td>F$VERIFY</td></tr>
+    <tr><td>Message format</td><td>F$ENVIRONMENT("MESSAGE")</td><td>SET MESSAGE</td></tr>
+    <tr><td>Key state</td><td>F$ENVIRONMENT("KEY")</td><td>SET KEY</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Ensuring cleanup runs even on Ctrl/Y or error:</strong></p>
+<div class="snippet"><pre style="padding-top:16px"><span class="kw">$</span> <span class="kw">ON CONTROL_Y</span> THEN GOTO CLEAN_UP
+<span class="kw">$</span> <span class="cmt">! ... procedure body ...</span>
+
+<span class="kw">$</span> CLEAN_UP:
+<span class="kw">$</span>   <span class="kw">SET DEFAULT</span> 'SAV_DEFAULT'
+<span class="kw">$</span>   <span class="kw">IF</span> F$TRNLNM(<span class="str">"IN_FILE"</span>) .NES. <span class="str">""</span> THEN CLOSE IN_FILE
+<span class="kw">$</span>   <span class="kw">EXIT</span></pre></div>
+
+<div class="callout tip"><strong>Best Practice.</strong> Place the <code>ON CONTROL_Y THEN GOTO CLEAN_UP</code> statement at the top of every command level in the procedure so cleanup runs regardless of where an abort occurs.</div>
+
+<hr>
+<p style="text-align:center;color:var(--muted);font-size:12px;padding:24px 0 8px">
+  Rewritten from Digital Equipment Corporation VMS documentation &nbsp;·&nbsp; Chapters 11, 12, 13
+</p>
+    <section id="video-series" class="itsusa-only">
+    <h2>Watch the series</h2>
+    <p>These notes have a six-part video series, <a href="https://it-solutionsusa.com/watch/videos.html#openvms">OpenVMS Tutorials</a>. Every command in it was typed on a working lab, and the output on screen is what the lab printed. The lab runs OpenVMX, an independent open-source system that behaves like VMS; it is not OpenVMS, and part six lists what it does not support yet.</p>
+    <ul>
+      <li><a href="https://it-solutionsusa.com/watch/v/openvms-the-lab-openvmx-on-a-mac-mini.html">Part 01: The Lab: OpenVMX on a Mac mini</a></li>
+      <li><a href="https://it-solutionsusa.com/watch/v/openvms-files-and-directories.html">Part 02: Files and Directories</a></li>
+      <li><a href="https://it-solutionsusa.com/watch/v/openvms-logical-names.html">Part 03: Logical Names</a></li>
+      <li><a href="https://it-solutionsusa.com/watch/v/openvms-symbols-and-lexical-functions.html">Part 04: Symbols and Lexical Functions</a></li>
+      <li><a href="https://it-solutionsusa.com/watch/v/openvms-command-procedures.html">Part 05: Command Procedures</a></li>
+      <li><a href="https://it-solutionsusa.com/watch/v/openvms-the-system-the-network-and-the-gaps.html">Part 06: The System, the Network and the Gaps</a></li>
+    </ul>
+    </section>
+    <div class="callout"><strong>Source and trademarks.</strong> These notes summarise and explain material from the <em>OpenVMS User's Manual</em> (Digital Equipment Corporation). They are an independent study aid, not a copy of the manual and not an official publication. OpenVMS, VAX and DECnet are trademarks of their respective owners.</div>
+    <p><a href="/">← All articles</a></p>
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis (John) Konstas; compiled and finalized with AI assistance.</p>
+  </main>
+  <footer class="site">
+    <p>&copy; 2026 Ioannis (John) Konstas &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+<div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>
+<script>
+(function(){
+  var el=document.getElementById("vc-num");
+  fetch("/api/views?slug=openvms-dcl-logical-names-symbols-command-procedures",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(d){ if(d&&typeof d.count==="number") el.textContent=d.count.toLocaleString(); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

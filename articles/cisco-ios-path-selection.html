@@ -8,7 +8,7 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="description" content="How Cisco IOS selects the best route: longest prefix match, Administrative Distance, and metric — plus the honest truth about the undocumented case of two same-protocol instances, and how the RIB feeds the FIB (CEF) for hardware forwarding.">
 <meta name="keywords" content="Cisco IOS path selection, route selection, longest prefix match, administrative distance, RIB, FIB, CEF, EIGRP, OSPF, BGP, ECMP, maximum-paths, routing table">
-<meta name="author" content="Ioannis Konstas">
+<meta name="author" content="Ioannis (John) Konstas">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cisco IOS Path Selection: How a Router Chooses the Best Route">
 <meta property="og:description" content="Longest prefix match, Administrative Distance, metric — and the honest truth about the undocumented same-protocol tie-break. Plus how the RIB feeds the FIB for hardware forwarding.">
@@ -26,8 +26,8 @@
   "headline": "Cisco IOS Path Selection: How a Router Chooses the Best Route",
   "description": "How Cisco IOS selects the best route: longest prefix match, Administrative Distance, and metric, the undocumented same-protocol instance case, and how the RIB feeds the FIB (CEF) for hardware forwarding.",
   "image": "https://ikonstas70.github.io/cisco-ios-path-selection.png",
-  "author": { "@type": "Person", "name": "Ioannis Konstas", "url": "https://ikonstas70.github.io" },
-  "publisher": { "@type": "Person", "name": "Ioannis Konstas" },
+  "author": { "@type": "Person", "name": "Ioannis (John) Konstas", "url": "https://ikonstas70.github.io" },
+  "publisher": { "@type": "Person", "name": "Ioannis (John) Konstas" },
   "url": "https://ikonstas70.github.io/articles/cisco-ios-path-selection",
   "datePublished": "2026-07-17",
   "dateModified": "2026-07-17",
@@ -36,29 +36,31 @@
 }
 </script>
 <link rel="stylesheet" href="/style.css">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
 </head>
 <body>
 <div class="wrap">
   <header class="site">
     <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
     <div class="rule"></div>
     <nav class="top">
-      <a href="/about">About</a>
-      <a href="/audit/">Audit &amp; Compliance</a>
-      <a href="/vmware/">VMware</a>
-      <a href="/dmarc/">DMARC</a>
-      <a href="/portfolio/">Portfolio</a>
+      <a href="/" class="active">Articles</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/readings">Readings</a>
+      <a href="/index-az">Index</a>
       <a href="/search">Search</a>
+      <a href="/sentinel/">SENTINEL</a>
+      <a href="/series/">Series</a>
+      <a href="/stack">Stack</a>
+      <a href="/about">About</a>
     </nav>
   </header>
 
   <main>
     <span class="tag">Networking</span>
     <h1>Cisco IOS Path Selection: How a Router Chooses the Best Route</h1>
-    <p class="meta">Articles &middot; July 2026 &middot; Ioannis Konstas</p>
+    <p class="meta">Articles &middot; July 2026 &middot; Ioannis (John) Konstas</p>
 
     <img class="hero-banner" src="/cisco-ios-path-selection.png" width="1200" height="674" alt="Abstract network of directional data-flow arrows across a circuit fabric — routing path selection and secure forwarding">
 
@@ -154,11 +156,11 @@ Packet out the interface</code></pre>
     <blockquote>Path selection isn't guesswork — it's the same checklist run in the same order every time: most specific prefix, lowest Administrative Distance, lowest metric. Learn that order and any routing table will tell you exactly why a packet went the way it did — and where the order runs out, make the decision explicit rather than trusting the router to break the tie for you.</blockquote>
 
     <p><a href="/">← All articles</a></p>
-    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis Konstas; compiled and finalized with AI assistance.</p>
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis (John) Konstas; compiled and finalized with AI assistance.</p>
   </main>
 
   <footer class="site">
-    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis (John) Konstas &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
   </footer>
 </div>
 <div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>

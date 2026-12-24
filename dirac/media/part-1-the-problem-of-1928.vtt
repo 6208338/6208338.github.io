@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:07.697
+This is a series about one of the most beautiful equations in physics: the Dirac equation, and the four matrices at its heart.
+
+2
+00:00:08.047 --> 00:00:16.581
+In this first part, we look at the problem Paul Dirac set out to solve in 1928, and why the answer had to involve matrices.
+
+3
+00:00:18.700 --> 00:00:23.543
+By 1926, physics had two great theories that did not fit together.
+
+4
+00:00:23.893 --> 00:00:35.285
+Schrödinger's equation describes how a quantum wave changes in time. It works beautifully for slow electrons, but it treats time and space differently: one derivative in time, and two in space.
+
+5
+00:00:35.635 --> 00:00:47.987
+Einstein's special relativity says time and space must be treated on an equal footing. Its energy relation says: energy squared equals momentum squared times c squared, plus mass squared times c to the fourth.
+
+6
+00:00:48.337 --> 00:00:54.033
+Any equation for a fast electron, like the inner electrons of heavy atoms, has to respect both.
+
+7
+00:00:56.133 --> 00:01:03.237
+To keep the formulas clean, physicists usually choose units where Planck's constant, h bar, and the speed of light both equal one.
+
+8
+00:01:03.587 --> 00:01:13.913
+Then Einstein's relation becomes simply: E squared equals p squared plus m squared. We will use these natural units throughout, and put the constants back when we quote real numbers.
+
+9
+00:01:16.033 --> 00:01:25.953
+In quantum mechanics, energy and momentum become derivatives: energy becomes i times the time derivative, and momentum becomes minus i times the gradient.
+
+10
+00:01:26.303 --> 00:01:38.847
+Put those into Einstein's relation and you get the Klein–Gordon equation, published in 1926 by Oskar Klein and Walter Gordon, among others. Schrödinger had tried it first, and set it aside.
+
+11
+00:01:39.197 --> 00:01:43.955
+It is perfectly relativistic. Time and space both appear with two derivatives.
+
+12
+00:01:44.305 --> 00:01:46.886
+So why was it not the equation of the electron?
+
+13
+00:01:49.000 --> 00:01:57.811
+First, it has two time derivatives. You must know both the wave and its rate of change at the start, which does not fit the probability rules of quantum mechanics.
+
+14
+00:01:58.161 --> 00:02:04.987
+Second, the quantity that should be the probability density can become negative. A negative probability makes no sense.
+
+15
+00:02:05.337 --> 00:02:20.121
+Third, it has no room for spin. Experiments, and the spin idea of Uhlenbeck and Goudsmit in 1925, showed the electron behaves like a tiny magnet with two states. Klein–Gordon also gave the wrong fine structure for hydrogen.
+
+16
+00:02:20.471 --> 00:02:29.965
+To be fair, it is not a wrong equation. It was later reinterpreted, and today it correctly describes particles with zero spin, such as the pion and the Higgs boson.
+
+17
+00:02:32.067 --> 00:02:43.224
+In 1927 Wolfgang Pauli added spin to Schrödinger's equation by hand, using a two-component wave and three two by two matrices, now called the Pauli matrices.
+
+18
+00:02:43.574 --> 00:02:49.334
+It worked well at low speeds, but spin was put in, not explained, and the equation was not relativistic.
+
+19
+00:02:49.684 --> 00:02:53.161
+Dirac wanted an equation where none of this had to be added by hand.
+
+20
+00:02:55.267 --> 00:03:02.755
+Dirac's starting point was simple. To keep a positive probability, the equation should have only one time derivative, like Schrödinger's.
+
+21
+00:03:03.105 --> 00:03:09.718
+Relativity puts time and space on an equal footing, so if time appears once, space must also appear only once.
+
+22
+00:03:10.068 --> 00:03:13.183
+And every solution must still obey Einstein's relation.
+
+23
+00:03:13.533 --> 00:03:21.789
+In effect, he needed the square root of the Klein–Gordon equation. In the next part we take that square root, and see why ordinary numbers cannot do it.
+
+24
+00:03:23.900 --> 00:03:26.204
+Next, part two: taking the square root.
