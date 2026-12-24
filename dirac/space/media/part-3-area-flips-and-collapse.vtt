@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.851
+In this part: one number that tells you how much a matrix stretches area, whether it flips the plane over, and whether the move can be undone.
+
+2
+00:00:13.067 --> 00:00:17.952
+Watch the unit square, the one spanned by i hat and j hat. Its area is one.
+
+3
+00:00:19.452 --> 00:00:24.892
+After the move it becomes a parallelogram. Its area is called the determinant of the matrix.
+
+4
+00:00:26.392 --> 00:00:37.080
+For a matrix a, b, c, d, the determinant is a times d minus b times c. For three, one, one, two it is six minus one, which is five: every area grows five times.
+
+5
+00:00:38.580 --> 00:00:43.743
+Every shape grows by the same factor, because the whole grid of little squares grows together.
+
+6
+00:00:47.967 --> 00:00:55.689
+A shear slants the square into a parallelogram with the same base and the same height, so the area stays one: the determinant is one.
+
+7
+00:00:57.189 --> 00:01:03.120
+A rotation keeps area too. Its determinant is cos squared plus sin squared, which is always one.
+
+8
+00:01:07.333 --> 00:01:14.075
+What does a negative determinant mean? Look at the turn from i hat to j hat. Before the move, it goes anticlockwise.
+
+9
+00:01:15.575 --> 00:01:22.892
+A mirror flip makes that turn clockwise. The plane has been flipped over, like turning a page, and the determinant is minus one.
+
+10
+00:01:24.392 --> 00:01:29.789
+So the size of the determinant is the area factor, and its sign says whether the plane was flipped.
+
+11
+00:01:34.000 --> 00:01:39.461
+Now the matrix one, two, one half, one. Its determinant is one minus one: zero.
+
+12
+00:01:40.961 --> 00:01:48.001
+Its two columns point along the same line, so the whole plane is squashed onto that line. Every square ends with zero area.
+
+13
+00:01:49.501 --> 00:01:57.992
+Information is lost. The arrow two, minus one lands on the origin, together with every arrow along its line, so nothing can undo this move.
+
+14
+00:02:02.200 --> 00:02:07.768
+When the determinant is not zero, every move can be undone by another matrix, called the inverse.
+
+15
+00:02:09.268 --> 00:02:18.057
+For three, one, one, two, the inverse is one fifth of two, minus one, minus one, three. Doing one and then the other puts every arrow back where it started.
+
+16
+00:02:19.557 --> 00:02:27.301
+The one fifth is one over the determinant. That is why a zero determinant means no inverse: you would have to divide by zero.
+
+17
+00:02:31.533 --> 00:02:33.965
+Next: matrices that move all of space.

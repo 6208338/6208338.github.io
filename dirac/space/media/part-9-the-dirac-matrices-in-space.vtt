@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.125
+In this part we answer the question behind the whole series: what do the four by four Dirac matrices correspond to in space?
+
+2
+00:00:12.333 --> 00:00:19.779
+First, a surprise. The Dirac matrices are four by four, but they do not move the four numbers t, x, y, z of an event.
+
+3
+00:00:21.279 --> 00:00:33.844
+They act on the four components of the electron's wave, called the spinor. The size four is not because spacetime has four dimensions: in ten dimensions the same rule would need thirty two by thirty two matrices.
+
+4
+00:00:35.344 --> 00:00:43.685
+So the question is not where they move points, but what each of them stands for. And the answer is beautiful: each one stands for a piece of geometry.
+
+5
+00:00:47.900 --> 00:00:56.113
+The four gamma matrices stand for the four directions of spacetime: gamma zero for time, and gamma one, two and three for x, y and z.
+
+6
+00:00:57.613 --> 00:01:08.067
+The evidence is in their squares. Gamma zero squared is plus one, and each of the others squared is minus one: the same signs as the metric, plus for time and minus for space.
+
+7
+00:01:09.567 --> 00:01:18.228
+So a gamma matrix is the algebra's version of a unit arrow, and gamma mu times p mu, the slash, is an arrow in spacetime made of matrices.
+
+8
+00:01:22.433 --> 00:01:28.087
+Multiply two different gamma matrices and you get a plane: the plane spanned by those two directions.
+
+9
+00:01:29.587 --> 00:01:45.352
+Gamma one gamma two is the x y plane, gamma two gamma three the y z plane, and gamma three gamma one the z x plane. Each of them squares to minus one, just like the imaginary unit i, and that is the signature of turning: they generate rotations.
+
+10
+00:01:46.852 --> 00:01:54.489
+The other three, gamma zero times gamma one, two or three, are planes that contain time. They square to plus one, and they generate boosts.
+
+11
+00:01:55.989 --> 00:02:01.749
+Three turns and three boosts: exactly the six independent moves of spacetime from the last part.
+
+12
+00:02:05.967 --> 00:02:14.863
+To turn the spinor by an angle theta about z, the Dirac theory uses the exponential of the x y plane, with half the angle: theta over two.
+
+13
+00:02:16.363 --> 00:02:26.432
+That half is the heart of spin. When space turns a full three hundred and sixty degrees, the spinor goes only half way around its own circle, and comes back as minus itself.
+
+14
+00:02:27.932 --> 00:02:39.580
+Only after seven hundred and twenty degrees is it back where it started. Yet everything we can measure, built from two copies of the spinor, turns by the full angle, exactly like the arrows of Part four.
+
+15
+00:02:43.800 --> 00:02:53.528
+Inside every gamma matrix sit the two by two Pauli matrices, sigma x, sigma y and sigma z, which describe the direction an electron's spin points.
+
+16
+00:02:55.028 --> 00:02:59.359
+Picture the spin as an arrow on a sphere. Spin up points to the north pole.
+
+17
+00:03:00.859 --> 00:03:11.333
+Sigma x turns the sphere half a turn about the x axis: north goes to south, and spin up becomes spin down. Sigma y does the same about y, and sigma z about z.
+
+18
+00:03:12.833 --> 00:03:16.823
+So the blocks of the Dirac matrices are themselves turns of the spin sphere.
+
+19
+00:03:21.033 --> 00:03:27.924
+Products of the gamma matrices give exactly sixteen independent four by four matrices, and they sort by geometry.
+
+20
+00:03:29.424 --> 00:03:43.397
+One is the identity, a plain number. Four are the directions. Six are the planes. Four are three dimensional volumes. And one, gamma five, is the whole four dimensional volume of spacetime: it tells right-handed from left-handed.
+
+21
+00:03:44.897 --> 00:03:54.753
+One, four, six, four, one: sixteen in all, which is every four by four matrix there is. Dirac's matrices are a complete toolkit for the geometry of spacetime.
+
+22
+00:03:58.967 --> 00:04:01.740
+Next: Heisenberg and the uncertainty principle.

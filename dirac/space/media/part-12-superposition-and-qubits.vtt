@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.723
+In this final part: superposition, and how the arrows and matrices of this series become the bits and gates of a quantum computer.
+
+2
+00:00:12.933 --> 00:00:18.885
+In quantum mechanics the state of a system is an arrow, a vector, just like the arrows of Part one.
+
+3
+00:00:20.385 --> 00:00:29.217
+If spin up and spin down are two basis arrows, then any combination of them is also a possible state. That combination is called a superposition.
+
+4
+00:00:30.717 --> 00:00:38.803
+Alpha times zero, plus beta times one: the same adding and stretching of arrows, except that the numbers alpha and beta may be complex.
+
+5
+00:00:43.033 --> 00:00:48.409
+When you measure, you never see the superposition itself. You get one basis answer, at random.
+
+6
+00:00:49.909 --> 00:01:02.816
+The chance of each answer is the squared length of that component: alpha squared for zero, beta squared for one, and the two always add up to one. For this arrow at sixty degrees, that is twenty five and seventy five percent.
+
+7
+00:01:04.316 --> 00:01:09.756
+After the measurement the state is the answer you got: the arrow has snapped onto that basis direction.
+
+8
+00:01:13.967 --> 00:01:25.295
+An ordinary bit is zero or one. A qubit is a two level quantum system, such as a spin, an ion or a tiny superconducting circuit, that can be in any superposition of zero and one.
+
+9
+00:01:26.795 --> 00:01:38.379
+Every qubit state is a point on a sphere, the same sphere of spin directions as in Part nine: zero at the north pole, one at the south pole, and equal superpositions all around the equator.
+
+10
+00:01:42.600 --> 00:01:52.392
+A quantum computer works by turning its qubits, and every turn is a matrix: a two by two unitary matrix, which keeps the total probability equal to one.
+
+11
+00:01:53.892 --> 00:01:58.415
+The NOT gate is sigma x: half a turn about x, which swaps zero and one.
+
+12
+00:01:59.915 --> 00:02:09.109
+The Hadamard gate is one over root two, times one, one, one, minus one. It sends zero to the equator: an equal superposition of zero and one.
+
+13
+00:02:13.333 --> 00:02:21.312
+Two qubits have four basis states, zero zero, zero one, one zero and one one, so two-qubit gates are four by four matrices.
+
+14
+00:02:22.812 --> 00:02:34.823
+The controlled NOT gate flips the second qubit only when the first one is one. Apply a Hadamard to the first qubit and then the controlled NOT, and the result is zero zero plus one one, over root two.
+
+15
+00:02:36.323 --> 00:02:47.480
+This state cannot be split into one state for each qubit. The two are entangled: measure one and you know the other, however far apart they are. Even so, no usable signal travels between them.
+
+16
+00:02:51.700 --> 00:03:00.703
+With n qubits, the state is an arrow in a space of two to the power n dimensions. Fifty qubits already need about a million billion numbers to describe.
+
+17
+00:03:02.203 --> 00:03:15.515
+Clever algorithms make the components interfere, so that wrong answers cancel and right answers add up. Peter Shor showed in 1994 that this could factor large numbers far faster than any known ordinary method.
+
+18
+00:03:17.015 --> 00:03:29.516
+The difficulty is that superpositions are fragile: any stray contact with the outside world acts like a measurement. That is why quantum error correction is the central challenge in building large quantum computers.
+
+19
+00:03:33.733 --> 00:03:38.043
+We started with arrows in a plane, and a matrix as a machine that moves them.
+
+20
+00:03:39.543 --> 00:03:53.409
+Columns are where the basis lands. The determinant is the volume factor. Products are moves in a row, and their order matters. A fourth coordinate gives sliding and perspective, and in spacetime four by four matrices are turns and boosts.
+
+21
+00:03:54.909 --> 00:04:07.283
+Dirac's matrices are the directions, planes and volumes of spacetime. Matrices that do not commute give the uncertainty principle. And arrows that add are superpositions: the qubits of quantum computers.
+
+22
+00:04:08.783 --> 00:04:12.281
+Thank you for watching this series from IT Solutions USA.

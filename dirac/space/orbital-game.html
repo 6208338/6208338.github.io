@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electron Orbital Challenge: Fill the Orbitals, Name the Element</title>
+<link rel="canonical" href="https://blog.konstas.us/dirac/space/orbital-game">
+<meta name="description" content="A game in five levels: place the electrons of any element from hydrogen to lawrencium in the right orbitals (Pauli, Hund and the real exceptions like chromium and copper), name the element from its electrons, work out ions, and turn p orbitals with matrices.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Konstas — Engineering Notes">
+<meta property="og:title" content="Electron Orbital Challenge: Fill the Orbitals, Name the Element"><meta property="og:url" content="https://blog.konstas.us/dirac/space/orbital-game"><meta property="og:image" content="https://blog.konstas.us/dirac/space/media/part-1-space-and-arrows-gold.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:image" content="https://blog.konstas.us/dirac/space/media/part-1-space-and-arrows-gold.jpg"><meta name="keywords" content="Dirac equation, gamma matrices, Dirac matrices, Clifford algebra, Minkowski metric, Pauli matrices, spinor, relativistic quantum mechanics, electron spin, g-factor, hydrogen fine structure, Lamb shift, antimatter, positron, gamma5, chirality, Paul Dirac, physics video series"><meta name="author" content="I.T. Solutions USA, Corp."><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta property="og:description" content="A game in five levels: place the electrons of any element from hydrogen to lawrencium in the right orbitals (Pauli, Hund and the real exceptions like chromium and copper), name the element from its electrons, work out ions, and turn p orbitals with matrices."><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Electron Orbital Challenge: Fill the Orbitals, Name the Element"><meta name="twitter:description" content="A game in five levels: place the electrons of any element from hydrogen to lawrencium in the right orbitals (Pauli, Hund and the real exceptions like chromium and copper), name the element from its electrons, work out ions, and turn p orbitals with matrices.">
+<link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+:root{--bg:hsl(0 0% 4%);--bg-2:hsl(0 0% 6.5%);--border:hsl(0 0% 13%);--fg:hsl(0 0% 97%);
+--dim:hsl(0 0% 64%);--faint:hsl(0 0% 46%);--accent:hsl(43 45% 56%);--accent-soft:hsl(43 45% 56% / .12);
+--code:hsl(0 0% 8%);--serif:"Playfair Display",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"Menlo","SF Mono",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.68;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.site{padding-block:26px 0}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.4rem;color:var(--fg);text-decoration:none}
+.brand em{color:var(--accent);font-style:normal}
+.back{display:inline-block;margin-top:6px;color:var(--faint);font-size:.82rem;text-decoration:none;letter-spacing:.04em}
+.back:hover{color:var(--accent)}
+.phasebar{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:26px 0 2px}
+article{padding-block:4px 60px}
+h1{font-family:var(--serif);font-size:2.05rem;font-weight:800;line-height:1.12;margin:.1em 0 .5em;text-wrap:balance}
+h2{font-family:var(--sans);font-size:1.15rem;font-weight:700;margin:34px 0 10px;color:var(--fg);border-top:1px solid var(--border);padding-top:22px}
+h3{font-size:1.02rem;font-weight:650;color:var(--accent);margin:22px 0 6px}
+p{margin:0 0 15px;color:hsl(0 0% 83%)}
+p.note{color:var(--faint);font-size:.9rem;font-style:italic;border-left:2px solid var(--accent-soft);padding-left:14px}
+ul{margin:0 0 16px 20px;color:hsl(0 0% 83%)}li{margin:5px 0}
+strong{color:var(--fg)}em{color:hsl(0 0% 88%)}
+code{font-family:var(--mono);background:var(--code);padding:2px 6px;border-radius:3px;font-size:.84em;color:hsl(43 35% 70%)}
+pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:0 0 16px}
+pre code{background:none;padding:0;color:hsl(0 0% 86%);font-size:.86em;line-height:1.55}
+hr{border:0;height:1px;background:linear-gradient(90deg,var(--accent-soft),transparent);margin:26px 0}
+.tbl{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg-2);color:var(--accent);font-weight:600;letter-spacing:.02em}
+td{color:hsl(0 0% 82%)}
+footer{border-top:1px solid var(--border);margin-top:20px;padding-block:22px 46px;color:var(--faint);font-size:.8rem}
+footer a{color:var(--accent);text-decoration:none}
+
+.lead{font-family:var(--serif);font-style:italic;font-size:1.12rem;color:hsl(0 0% 88%);border:1px solid var(--border);border-radius:14px;background:radial-gradient(120% 140% at 15% 0%,var(--accent-soft),transparent 55%),var(--bg-2);padding:22px 24px;margin:18px 0 28px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding-block:4px 60px}
+.pcard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:16px 18px;text-decoration:none;transition:.18s}
+.pcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pn{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.pt{color:var(--fg);font-weight:600;font-size:1.02rem}
+</style>
+<style>
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:8px 0 20px}
+.mat{border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:12px 14px}
+.mat b{display:block;color:var(--accent);font-family:var(--serif);font-size:1.05rem;margin-bottom:6px}
+.mat table{width:auto;font-family:var(--mono);font-size:.9rem}.mat td{border:0;padding:2px 8px;text-align:right;color:hsl(0 0% 86%)}
+.mat td.z{color:var(--faint)}
+.rule{font-family:var(--serif);font-size:1.35rem;text-align:center;color:var(--accent);border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:16px;margin:10px 0 22px}
+.pcard img{width:100%;border-radius:8px;border:1px solid var(--border);display:block;margin-bottom:6px}
+.pd{color:var(--faint);font-size:.84rem;line-height:1.5}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font-size:.9rem}.nav2 a{color:var(--accent);text-decoration:none}
+.tr h3{margin-top:26px}.refs li{font-size:.88rem;color:var(--dim)}
+.tabs2{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}.tabs2 a{padding:8px 16px;border:1px solid var(--border);border-radius:999px;color:var(--dim);text-decoration:none;font-size:.9rem;font-weight:600}
+.tabs2 a.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.lec{display:grid;grid-template-columns:240px 1fr;gap:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:14px;margin:0 0 12px}
+.lec .th{position:relative;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/9;background:#000}
+.lec .th img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.lec .th span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.lec .th span i{width:56px;height:56px;border-radius:50%;background:hsl(0 0% 0% / .65);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent);font-style:normal;font-size:22px;padding-left:4px}
+.lec.open{grid-template-columns:1fr}.lec .th:hover span i{background:var(--accent);color:#000}
+.lec h3{margin:2px 0 6px;color:var(--fg)}.lec .n{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.lec p{margin:0 0 6px;font-size:.93rem}.lec .dx{color:var(--accent);font-size:.86rem}.lec .go{font-size:.84rem;color:var(--faint)}.lec .go a{color:var(--accent)}
+.legal{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;background:var(--bg-2);padding:14px 18px;font-size:.88rem;color:var(--dim);margin:14px 0 22px}
+.legal a{color:var(--accent)}
+@media(max-width:620px){.lec{grid-template-columns:1fr}}
+</style><style>
+.mx{border-collapse:separate;border-spacing:0;display:inline-table;vertical-align:middle;border-left:2px solid #d9b25f;border-right:2px solid #d9b25f;border-radius:4px;margin:2px 6px;font-family:"STIX Two Math","Cambria Math",Georgia,serif}
+.mx{width:auto!important;margin:2px 6px!important}.mx tr,.mx td{border:none!important;background:none!important}.mx td{padding:2px 9px;text-align:center;font-size:1.02rem;color:#efe9dc}.mx td.z{color:#77736a}.mx.big td{font-size:1.35rem;padding:6px 14px}
+.mx.in td{padding:4px}.mx.in input{width:64px;height:44px;font-size:1.2rem;text-align:center;background:#16140f;border:1px solid #4b4330;color:#fff;border-radius:6px}
+.mx td.clk{cursor:pointer;user-select:none}.mx td.clk:hover{background:rgba(217,178,95,.15)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:10px 0 26px}
+.acard{background:#12110d;border:1px solid #2c281e;border-radius:10px;padding:10px;text-align:center;cursor:pointer;transition:border-color .2s}.acard:hover{border-color:#d9b25f}
+.acard canvas{display:block;margin:0 auto 6px}.an{font-weight:600;color:#efe9dc;font-size:.9rem;margin:6px 0 2px}.ad{color:#a49d8c;font-size:.8rem}.po{color:#9fd8cf;font-size:.8rem}.sp{color:#e9c46a;font-weight:600}
+.acard.fam{cursor:default}.acard.fam input{width:90%}.tally{border-collapse:collapse;margin:8px 0}.tally td,.tally th{border:1px solid #2c281e;padding:4px 10px;font-size:.88rem;text-align:center}.tally td:first-child{text-align:left}
+.note{color:#a49d8c;font-size:.88rem}.ex3{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.game{background:#100f0b;border:1px solid #2c281e;border-radius:12px;padding:18px}.gbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.gbar select{background:#16140f;color:#efe9dc;border:1px solid #4b4330;border-radius:6px;padding:7px 10px;font-size:.92rem}
+.game button{background:#d9b25f;color:#151107;border:0;border-radius:7px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:.92rem}.game button.ghost{background:transparent;color:#d9b25f;border:1px solid #6b5a33}
+.seg{display:inline-flex;border:1px solid #6b5a33;border-radius:8px;overflow:hidden}.seg button{border-radius:0;background:transparent;color:#d9b25f}.seg button.on{background:#d9b25f;color:#151107}
+#qn,#sc{color:#a49d8c;font-size:.85rem}#sc{margin-left:auto}#ask{margin:8px 0 12px;line-height:1.8}.hint{display:block;color:#a49d8c;font-size:.86rem}
+#stage{display:flex;justify-content:center;margin:8px 0}#stage canvas{background:#0b0a08;border:1px solid #2c281e;border-radius:10px}
+.btns{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}#inp{text-align:center}
+.fb{min-height:30px;margin-top:12px;padding:10px 12px;border-radius:8px;line-height:1.7}.fb.yes{background:rgba(79,193,176,.12);border:1px solid #2f7a6f}.fb.no{background:rgba(224,115,90,.1);border:1px solid #7a3b2c}
+.choices{display:grid;grid-template-columns:repeat(2,auto);gap:10px;justify-content:center}.choice{background:#0b0a08!important;border:2px solid #2c281e!important;padding:6px!important;border-radius:10px!important}
+.choice.ok{border-color:#4fc1b0!important}.choice.bad{border-color:#e0735a!important;opacity:.55}.choices.el{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));max-width:640px;margin:auto}
+.choice.el{color:#efe9dc!important;display:flex;flex-direction:column;align-items:center;padding:10px!important}.choice.el .sym{font-size:1.6rem;color:#d9b25f}.choice.el .nm{font-size:.78rem;color:#a49d8c}.choice.sm{font-size:1.25rem;flex-direction:row!important;justify-content:center}
+.two{margin-top:8px}.elbig{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}.elbig .z{color:#a49d8c}.elbig .sym{font-size:2.4rem;color:#d9b25f;font-family:"Playfair Display",serif}.elbig .nm{color:#efe9dc}
+.cnt{margin-left:10px;font-weight:600}.note2{font-size:1.3rem;color:#d9b25f;margin-top:4px}
+.energy{position:relative;padding-left:26px}.eaxis{position:absolute;left:-14px;top:40%;transform:rotate(-90deg);color:#77736a;font-size:.75rem}
+.srow{display:flex;align-items:center;gap:6px;margin:5px 0}.sl{width:34px;color:#a49d8c;font-weight:600;text-align:right;margin-right:6px}
+.ob{width:52px;height:50px;background:#16140f!important;border:1px solid #4b4330!important;color:#fff!important;border-radius:6px!important;padding:2px!important;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ob span{font-size:1.15rem;letter-spacing:-2px;height:22px}.ob small{font-size:.62rem;color:#8d8676;font-weight:400}.ob.ro{cursor:default}
+</style></head><body>
+<div class="wrap">
+<header class="site"><a class="brand" href="/">Konstas<em>.</em> Engineering Notes</a><br><a class="back" href="/dirac/space/">&larr; Matrices in Space</a></header>
+<nav class="tabs2"><a href="/dirac/">The Dirac Equation &middot; 9 videos</a><a href="/dirac/space/">Matrices in Space &middot; 12 videos</a><a href="/dirac/matrices">Matrices &middot; MIT 18.06 Linear Algebra</a><a href="/dirac/space/atlas" class="on">Atlas and Games</a></nav><h1 style="margin-top:14px">Electron orbital challenge</h1><p style="margin:0 0 18px"><a href="/dirac/space/atlas">Atlas of positions</a> &middot; <a href="/dirac/space/matrix-game">Matrix challenge</a> &middot; <a href="/dirac/space/orbital-game">Electron orbital challenge</a></p>
+<p><b>Fill the orbitals</b>: the game names an element, you place its electrons. <b>Name the element</b>: the game shows the electrons, you name it. <b>Turn the orbitals</b>: a cube matrix moves the atom, and you say where the p orbital goes. That's where matrices and electrons meet.</p>
+<p class="note">The rules: fill from the lowest energy up (the rows go up in energy); each box holds at most two electrons with opposite spins (Pauli); inside a subshell, one electron per box before any pairing (Hund). Twenty elements break the simple order. The game uses the measured ground states, so chromium, copper, palladium, gold, gadolinium and the rest are scored as nature has them.</p>
+<div class="game"><div class="gbar"><div class="seg"><button data-mode="fill">Fill the orbitals</button><button data-mode="name">Name the element</button><button data-mode="turn">Turn the orbitals</button></div><select id="lv"></select><span id="qn"></span><span id="sc"></span></div>
+<div id="ask"></div><div id="stage"></div><div id="inp"></div><div id="fb" class="fb"></div></div>
+<script>// Shared math + drawing for the atlas and the matrix game. Every number shown is computed here, never typed.
+const GOLD='#d9b25f', TEAL='#4fc1b0', CORAL='#e0735a', GRID='rgba(255,255,255,.08)', AX='rgba(255,255,255,.28)', INK='#e9e4d8';
+const MX={
+  mul(A,B){return A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s+A[i][k]*B[k][j],0)));},
+  app(M,v){return M.map(r=>r.reduce((s,x,k)=>s+x*v[k],0));},
+  T(A){return A[0].map((_,j)=>A.map(r=>r[j]));},
+  det(A){if(A.length===2)return A[0][0]*A[1][1]-A[0][1]*A[1][0];
+    return A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])-A[0][1]*(A[1][0]*A[2][2]-A[1][2]*A[2][0])+A[0][2]*(A[1][0]*A[2][1]-A[1][1]*A[2][0]);},
+  I(n){return [...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>+(i===j)));},
+  eq(A,B,e=1e-9){return A.every((r,i)=>r.every((x,j)=>Math.abs(x-B[i][j])<e));},
+  orth(A){return MX.eq(MX.mul(MX.T(A),A),MX.I(A.length));},
+  rank(A){const M=A.map(r=>r.slice());let rk=0;const n=M.length,m=M[0].length;
+    for(let c=0;c<m&&rk<n;c++){let p=rk;while(p<n&&Math.abs(M[p][c])<1e-9)p++;if(p===n)continue;[M[rk],M[p]]=[M[p],M[rk]];
+      for(let i=0;i<n;i++)if(i!==rk){const f=M[i][c]/M[rk][c];for(let j=c;j<m;j++)M[i][j]-=f*M[rk][j];}rk++;}return rk;},
+  key(A){return A.map(r=>r.map(x=>Math.round(x*1000)/1000).join(',')).join(';');},
+  fmt(x){if(Math.abs(x)<1e-9)return '0';const s=x<0?'−':'',a=Math.abs(x);
+    if(Math.abs(a-Math.round(a))<1e-9)return s+Math.round(a);
+    for(const d of [2,3,4,5,6,8]){const n=a*d;if(Math.abs(n-Math.round(n))<1e-9)return s+Math.round(n)+'/'+d;}
+    if(Math.abs(a-Math.SQRT1_2)<1e-9)return s+'√2/2';if(Math.abs(a-Math.sqrt(3)/2)<1e-9)return s+'√3/2';return s+a.toFixed(3);},
+  parse(t){t=String(t).trim().replace(/−/g,'-').replace(/\s/g,'');if(t==='')return NaN;
+    const f=t.match(/^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(f)return (f[1]?-1:1)*f[2]/f[3];return /^-?\d*\.?\d+$/.test(t)?+t:NaN;},
+  html(A){return '<table class="mx">'+A.map(r=>'<tr>'+r.map(x=>`<td class="${Math.abs(x)<1e-9?'z':''}">${MX.fmt(x)}</td>`).join('')+'</tr>').join('')+'</table>';}
+};
+// --- what a matrix does, in words ---
+function deg(r){let d=Math.round(r*180/Math.PI*1000)/1000;return ((d%360)+360)%360;}
+function describe2(M){
+  const d=MX.det(M),r=MX.rank(M);
+  if(r===0)return {name:'Collapse to a point',kind:'collapse',det:d};
+  if(r===1)return {name:MX.eq(MX.mul(M,M),M)?'Projection onto a line':'Collapse onto a line',kind:'collapse',det:d};
+  if(MX.orth(M)){
+    if(d>0){const a=deg(Math.atan2(M[1][0],M[0][0]));return {name:a===0?'Identity (do nothing)':a===270?'Rotation by 270° (90° clockwise)':`Rotation by ${a}°`,kind:'rigid',det:d};}
+    const a=deg(Math.atan2(M[1][0],M[0][0]))/2;const L={0:'the x-axis',45:'the line y = x',90:'the y-axis',135:'the line y = −x'}[a];
+    return {name:'Reflection across '+(L||`the line at ${a}°`),kind:'rigid',det:d};}
+  const s=Math.sqrt(Math.abs(d)),Q=M.map(rw=>rw.map(x=>x/s));
+  if(MX.orth(Q)){const a=deg(Math.atan2(M[1][0],M[0][0]));
+    return {name:d>0?`Rotation by ${a}° and stretch ×${MX.fmt(s)==='1'?'1':(Math.abs(s-Math.SQRT2)<1e-9?'√2':MX.fmt(s))}`:`Reflection and stretch ×${Math.abs(s-Math.SQRT2)<1e-9?'√2':MX.fmt(s)}`,kind:'similar',det:d};}
+  if(M[0][1]===0&&M[1][0]===0)return {name:`Stretch: x ×${MX.fmt(M[0][0])}, y ×${MX.fmt(M[1][1])}`,kind:'stretch',det:d};
+  if(Math.abs(d)===1&&(M[0][1]===0||M[1][0]===0)&&Math.abs(M[0][0])===1&&Math.abs(M[1][1])===1)
+    return {name:(M[0][1]!==0?'Horizontal shear':'Vertical shear')+(d<0?' with a flip':'')+(M[0][0]<0&&M[1][1]<0?' and half-turn':''),kind:'shear',det:d};
+  return {name:`General mix: area ×${MX.fmt(Math.abs(d))}${d<0?', flipped':''}`,kind:'mix',det:d};
+}
+function rotInfo(R){ // proper 3x3 rotation -> angle, axis
+  const tr=R[0][0]+R[1][1]+R[2][2],a=Math.acos(Math.max(-1,Math.min(1,(tr-1)/2)));
+  if(a<1e-9)return {angle:0,axis:null};
+  let ax;if(Math.abs(a-Math.PI)<1e-9){const B=R.map((r,i)=>r.map((x,j)=>(x+(i===j?1:0))/2));ax=B.reduce((b,c)=>Math.hypot(...c)>Math.hypot(...b)?c:b,B[0]);}
+  else ax=[R[2][1]-R[1][2],R[0][2]-R[2][0],R[1][0]-R[0][1]];
+  const n=Math.hypot(...ax);ax=ax.map(x=>x/n);
+  if(Math.abs(a-Math.PI)<1e-9){const f=ax.find(x=>Math.abs(x)>1e-9);if(f<0)ax=ax.map(x=>-x);}
+  return {angle:Math.round(a*180/Math.PI),axis:ax};
+}
+function axisName(v){const m=v.map(x=>Math.round(x*Math.sqrt(3)*1e6)/1e6),k=v.filter(x=>Math.abs(x)>1e-9).length;
+  const nm=['x','y','z'];if(k===1){const i=v.findIndex(x=>Math.abs(x)>1e-9);return (v[i]<0?'−':'')+nm[i]+'-axis';}
+  const parts=v.map((x,i)=>Math.abs(x)<1e-9?null:(x<0?'−':'+')+nm[i]).filter(Boolean);let s=parts.join(' ').replace(/^\+/,'');
+  return (k===2?'edge diagonal ':'body diagonal ')+'('+s+')';}
+function describe3(M){
+  const d=MX.det(M),r=MX.rank(M);
+  if(r<3)return {name:r===0?'Collapse to a point':r===1?'Collapse onto a line':'Collapse onto a plane',kind:'collapse',det:d};
+  if(MX.orth(M)){
+    if(d>0){const q=rotInfo(M);return {name:q.angle===0?'Identity (do nothing)':`Rotation ${q.angle}° about the ${axisName(q.axis)}`,kind:'rigid',det:d};}
+    const N=M.map(r=>r.map(x=>-x)),q=rotInfo(N);
+    if(q.angle===0)return {name:'Inversion through the centre (every point to its opposite)',kind:'rigid',det:d};
+    if(q.angle===180)return {name:`Mirror in the plane perpendicular to the ${axisName(q.axis)}`,kind:'rigid',det:d};
+    return {name:`Turn ${180-q.angle}° about the ${axisName(q.axis)} and mirror across it`,kind:'rigid',det:d};}
+  return {name:`Volume ×${MX.fmt(Math.abs(d))}${d<0?', mirrored (handedness flipped)':''}`,kind:'mix',det:d};
+}
+function porbitals(M){ // columns of a signed permutation: p_j -> ±p_k
+  const n=['pₓ','pᵧ','p_z'].map((s,i)=>['p<sub>x</sub>','p<sub>y</sub>','p<sub>z</sub>'][i]);
+  return [0,1,2].map(j=>{const k=[0,1,2].find(i=>Math.abs(M[i][j])>.5);return `${n[j]}→${M[k][j]<0?'−':''}${n[k]}`;}).join(' &nbsp; ');
+}
+// --- drawing ---
+function arrow(c,x0,y0,x1,y1,col,w=2.4){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);c.strokeStyle=c.fillStyle=col;c.lineWidth=w;
+  c.beginPath();c.moveTo(x0,y0);c.lineTo(x1-Math.cos(a)*Math.min(8,L*.4),y1-Math.sin(a)*Math.min(8,L*.4));c.stroke();if(L<2)return;
+  const h=Math.min(10,L*.5);c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-h*Math.cos(a-.4),y1-h*Math.sin(a-.4));c.lineTo(x1-h*Math.cos(a+.4),y1-h*Math.sin(a+.4));c.closePath();c.fill();}
+const FPOLY=[[.15,.1],[.38,.1],[.38,.42],[.72,.42],[.72,.6],[.38,.6],[.38,.75],[.85,.75],[.85,.93],[.15,.93]];
+function canvasFit(cv,w,h){const r=window.devicePixelRatio||1;cv.width=w*r;cv.height=h*r;cv.style.width=w+'px';cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);return c;}
+function draw2(cv,M,o={}){const W=o.w||200,H=o.h||200,c=canvasFit(cv,W,H),u=o.u||W/3.6,cx=W/2,cy=H/2,P=(x,y)=>[cx+x*u,cy-y*u];
+  c.clearRect(0,0,W,H);c.lineWidth=1;c.strokeStyle=GRID;
+  for(let k=-4;k<=4;k++){c.beginPath();c.moveTo(...P(k,-4));c.lineTo(...P(k,4));c.moveTo(...P(-4,k));c.lineTo(...P(4,k));c.stroke();}
+  c.strokeStyle=AX;c.beginPath();c.moveTo(...P(-4,0));c.lineTo(...P(4,0));c.moveTo(...P(0,-4));c.lineTo(...P(0,4));c.stroke();
+  if(o.ghost!==false){c.fillStyle='rgba(255,255,255,.06)';c.strokeStyle='rgba(255,255,255,.22)';c.setLineDash([3,3]);c.beginPath();FPOLY.forEach((p,i)=>{const q=P(p[0],p[1]);i?c.lineTo(...q):c.moveTo(...q)});c.closePath();c.fill();c.stroke();c.setLineDash([]);}
+  c.strokeStyle='rgba(79,193,176,.18)';for(let k=-3;k<=3;k++){let a=MX.app(M,[k,-3]),b=MX.app(M,[k,3]);c.beginPath();c.moveTo(...P(...a));c.lineTo(...P(...b));c.stroke();a=MX.app(M,[-3,k]);b=MX.app(M,[3,k]);c.beginPath();c.moveTo(...P(...a));c.lineTo(...P(...b));c.stroke();}
+  c.fillStyle='rgba(217,178,95,.28)';c.strokeStyle=GOLD;c.lineWidth=1.6;c.beginPath();FPOLY.forEach((p,i)=>{const q=P(...MX.app(M,p));i?c.lineTo(...q):c.moveTo(...q)});c.closePath();c.fill();c.stroke();
+  const e1=MX.app(M,[1,0]),e2=MX.app(M,[0,1]);arrow(c,cx,cy,...P(...e1),GOLD,2.6);arrow(c,cx,cy,...P(...e2),TEAL,2.6);
+  c.fillStyle=INK;c.beginPath();c.arc(cx,cy,2.5,0,7);c.fill();}
+const CAM={yaw:-0.62,pitch:0.42};
+function proj3(p,o){const a=o.yaw??CAM.yaw,b=o.pitch??CAM.pitch,x1=p[0]*Math.cos(a)-p[1]*Math.sin(a),y1=p[0]*Math.sin(a)+p[1]*Math.cos(a);
+  return {x:o.cx+x1*o.u,y:o.cy-(p[2]*Math.cos(b)-y1*Math.sin(b))*o.u,z:y1*Math.cos(b)+p[2]*Math.sin(b)};}
+const CV=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],CF=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];
+function draw3(cv,M,o={}){const W=o.w||200,H=o.h||200,c=canvasFit(cv,W,H),O={cx:W/2,cy:H*.56,u:o.u||W/5.2,yaw:o.yaw,pitch:o.pitch},P=p=>proj3(p,O);
+  c.clearRect(0,0,W,H);c.lineWidth=1;
+  c.strokeStyle=GRID;for(let k=-2;k<=2;k++){let a=P([k,-2,0]),b=P([k,2,0]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();a=P([-2,k,0]);b=P([2,k,0]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();}
+  [[GOLD,[1,0,0],'x'],[TEAL,[0,1,0],'y'],[CORAL,[0,0,1],'z']].forEach(([col,v,l])=>{const a=P(v.map(x=>-x*2)),b=P(v.map(x=>x*2));c.strokeStyle=AX;c.setLineDash([2,3]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.setLineDash([]);
+    if(o.labels!==false){c.fillStyle='rgba(255,255,255,.45)';c.font='11px Inter,sans-serif';c.fillText(l,b.x+3,b.y-2);}});
+  const V=CV.map(p=>P(MX.app(M,p)));
+  CF.map(f=>({f,z:f.reduce((s,i)=>s+V[i].z,0)/4})).sort((a,b)=>b.z-a.z).forEach(({f})=>{c.beginPath();f.forEach((i,k)=>k?c.lineTo(V[i].x,V[i].y):c.moveTo(V[i].x,V[i].y));c.closePath();
+    c.fillStyle='rgba(217,178,95,.10)';c.fill();c.strokeStyle='rgba(217,178,95,.45)';c.stroke();});
+  const o0=P([0,0,0]);[[GOLD,0],[TEAL,1],[CORAL,2]].map(([col,j])=>({col,p:P(MX.app(M,[0,1,2].map(i=>+(i===j))))})).sort((a,b)=>b.p.z-a.p.z).forEach(({col,p})=>arrow(c,o0.x,o0.y,p.x,p.y,col,2.6));
+  c.fillStyle=INK;c.beginPath();c.arc(o0.x,o0.y,2.5,0,7);c.fill();}
+function drag3(cv,redraw){let d=null;cv.style.cursor='grab';cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!d)return;CAM.yaw-=(e.clientX-d[0])*.01;CAM.pitch=Math.max(-1.3,Math.min(1.3,CAM.pitch+(e.clientY-d[1])*.01));d=[e.clientX,e.clientY];redraw();});
+  cv.addEventListener('pointerup',()=>d=null);}
+// all signed permutation matrices (the 8 positions of a square, the 48 of a cube)
+function signedPerms(n){const perms=n===2?[[0,1],[1,0]]:[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],out=[];
+  perms.forEach(p=>{for(let s=0;s<(1<<n);s++){const M=MX.I(n).map(r=>r.map(()=>0));p.forEach((k,j)=>M[k][j]=(s>>j)&1?-1:1);out.push(M);}});return out;}
+function lerpM(A,t){return A.map((r,i)=>r.map((x,j)=>(1-t)*(i===j?1:0)+t*x));}
+function morph(cv,M,fn,o={},ms=1100){const t0=performance.now();cv._run=(cv._run||0)+1;const id=cv._run;
+  (function f(now){if(cv._run!==id)return;let t=Math.min(1,(now-t0)/ms);t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;fn(cv,lerpM(M,t),o);if(t<1)requestAnimationFrame(f);})(t0);}
+// p orbital lobes (two-lobed dumbbells) drawn along the transformed axes, for the electron link
+function drawP(cv,M,o={}){const W=o.w||220,H=o.h||220,c=canvasFit(cv,W,H),O={cx:W/2,cy:H/2,u:o.u||W/4.6},P=p=>proj3(p,O);c.clearRect(0,0,W,H);
+  [[1,0,0],[0,1,0],[0,0,1]].forEach(v=>{const a=P(v.map(x=>-1.6*x)),b=P(v.map(x=>1.6*x));c.strokeStyle=AX;c.setLineDash([2,3]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.setLineDash([]);});
+  const lobes=[];[[GOLD,0,'x'],[TEAL,1,'y'],[CORAL,2,'z']].forEach(([col,j,l])=>{const v=MX.app(M,[0,1,2].map(i=>+(i===j)));
+    [1,-1].forEach(sg=>{const pts=[];for(let k=0;k<=40;k++){const th=k/40*2*Math.PI,r=Math.abs(Math.cos(th))*1.15;if(Math.cos(th)*sg<0)continue;pts.push(th);}
+      lobes.push({col,sg,v,z:P(v.map(x=>x*sg*.6)).z,l});});});
+  lobes.sort((a,b)=>b.z-a.z).forEach(L=>{const o0=P([0,0,0]),tip=P(L.v.map(x=>x*L.sg*1.25)),dx=tip.x-o0.x,dy=tip.y-o0.y,len=Math.hypot(dx,dy)||1,ang=Math.atan2(dy,dx);
+    c.save();c.translate(o0.x,o0.y);c.rotate(ang);c.beginPath();c.ellipse(len*.5,0,Math.max(len*.5,6),O.u*.26,0,0,7);
+    c.fillStyle=L.sg>0?L.col+'cc':L.col+'44';c.fill();c.strokeStyle=L.col;c.lineWidth=1.2;c.stroke();c.restore();
+    if(L.sg>0){c.fillStyle=INK;c.font='12px Inter,sans-serif';c.fillText('p'+L.l,tip.x+4,tip.y);}});}
+
+(function(){
+const $=s=>document.querySelector(s),R=a=>a[Math.floor(Math.random()*a.length)];
+const EL='H Hydrogen,He Helium,Li Lithium,Be Beryllium,B Boron,C Carbon,N Nitrogen,O Oxygen,F Fluorine,Ne Neon,Na Sodium,Mg Magnesium,Al Aluminium,Si Silicon,P Phosphorus,S Sulfur,Cl Chlorine,Ar Argon,K Potassium,Ca Calcium,Sc Scandium,Ti Titanium,V Vanadium,Cr Chromium,Mn Manganese,Fe Iron,Co Cobalt,Ni Nickel,Cu Copper,Zn Zinc,Ga Gallium,Ge Germanium,As Arsenic,Se Selenium,Br Bromine,Kr Krypton,Rb Rubidium,Sr Strontium,Y Yttrium,Zr Zirconium,Nb Niobium,Mo Molybdenum,Tc Technetium,Ru Ruthenium,Rh Rhodium,Pd Palladium,Ag Silver,Cd Cadmium,In Indium,Sn Tin,Sb Antimony,Te Tellurium,I Iodine,Xe Xenon,Cs Caesium,Ba Barium,La Lanthanum,Ce Cerium,Pr Praseodymium,Nd Neodymium,Pm Promethium,Sm Samarium,Eu Europium,Gd Gadolinium,Tb Terbium,Dy Dysprosium,Ho Holmium,Er Erbium,Tm Thulium,Yb Ytterbium,Lu Lutetium,Hf Hafnium,Ta Tantalum,W Tungsten,Re Rhenium,Os Osmium,Ir Iridium,Pt Platinum,Au Gold,Hg Mercury,Tl Thallium,Pb Lead,Bi Bismuth,Po Polonium,At Astatine,Rn Radon,Fr Francium,Ra Radium,Ac Actinium,Th Thorium,Pa Protactinium,U Uranium,Np Neptunium,Pu Plutonium,Am Americium,Cm Curium,Bk Berkelium,Cf Californium,Es Einsteinium,Fm Fermium,Md Mendelevium,No Nobelium,Lr Lawrencium'.split(',').map((s,i)=>({z:i+1,sym:s.split(' ')[0],name:s.split(' ')[1]}));
+const ORDER=['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p','7s','5f','6d','7p'],CAP={s:2,p:6,d:10,f:14},L={s:0,p:1,d:2,f:3};
+// Measured ground states that break the simple filling order (NIST). Only the changed subshells are listed.
+const EXC={24:{'4s':1,'3d':5},29:{'4s':1,'3d':10},41:{'5s':1,'4d':4},42:{'5s':1,'4d':5},44:{'5s':1,'4d':7},45:{'5s':1,'4d':8},46:{'5s':0,'4d':10},47:{'5s':1,'4d':10},
+ 57:{'4f':0,'5d':1},58:{'4f':1,'5d':1},64:{'4f':7,'5d':1},78:{'6s':1,'5d':9},79:{'6s':1,'5d':10},89:{'5f':0,'6d':1},90:{'5f':0,'6d':2},91:{'5f':2,'6d':1},92:{'5f':3,'6d':1},93:{'5f':4,'6d':1},96:{'5f':7,'6d':1},103:{'6d':0,'7p':1}};
+const WHY={24:'a half-filled 3d shell (5 parallel spins) is extra stable, so one 4s electron moves to 3d',29:'a completely filled 3d shell is extra stable, so one 4s electron moves to 3d',
+ 46:'palladium puts both 5s electrons into 4d to fill it completely',47:'a full 4d shell is extra stable',79:'a full 5d shell, helped by relativity (the 6s electrons move near light speed)',78:'5d and 6s are almost equal in energy',
+ 57:'5d is slightly lower than 4f at the start of the row',64:'a half-filled 4f shell (7 parallel spins) is extra stable',96:'a half-filled 5f shell (7 parallel spins) is extra stable',103:'relativity lowers 7p below 6d'};
+function config(z,charge=0){const c={};let n=z;for(const s of ORDER){const k=Math.min(n,CAP[s[1]]);c[s]=k;n-=k;}if(EXC[z])Object.assign(c,EXC[z]);
+  let rm=charge;while(rm>0){const s=Object.keys(c).filter(k=>c[k]>0).sort((a,b)=>(+b[0]-+a[0])||(L[b[1]]-L[a[1]]))[0];c[s]--;rm--;}
+  while(rm<0){const s=ORDER.find(k=>(c[k]||0)<CAP[k[1]]);c[s]=(c[s]||0)+1;rm++;}return c;}
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).split('').map(d=>SUP[d]).join('');
+const NOBLE=[[86,'Rn'],[54,'Xe'],[36,'Kr'],[18,'Ar'],[10,'Ne'],[2,'He']];
+function notation(z,c){const tot=Object.values(c).reduce((a,b)=>a+b,0);let core=null;for(const [nz,s] of NOBLE){if(nz<tot){const nc=config(nz);if(Object.keys(nc).every(k=>!nc[k]||c[k]>=nc[k]&&(nc[k]===CAP[k[1]]))){core=[nz,s,nc];break;}}}
+  const keys=Object.keys(c).filter(k=>c[k]>0&&!(core&&core[2][k])).sort((a,b)=>(+a[0]-+b[0])||(L[a[1]]-L[b[1]]));
+  return (core?`[${core[1]}] `:'')+keys.map(k=>k+sup(c[k])).join(' ')||(core?'':'empty');}
+const DN={p:['p<sub>x</sub>','p<sub>y</sub>','p<sub>z</sub>'],d:['d<sub>xy</sub>','d<sub>yz</sub>','d<sub>z²</sub>','d<sub>xz</sub>','d<sub>x²−y²</sub>'],s:['s'],f:['−3','−2','−1','0','+1','+2','+3']};
+const LV=[{n:'1 · Hydrogen to argon (1–18)',max:18,top:'3p'},{n:'2 · Up to krypton, first transition metals (1–36)',max:36,top:'4p'},
+ {n:'3 · Up to xenon, with the exceptions (1–54)',max:54,top:'5p'},{n:'4 · The whole table to lawrencium (1–103)',max:103,top:'7p'},{n:'5 · Ions: take electrons away or add them',max:36,top:'4p',ions:true}];
+const IONS=[[11,1],[12,2],[13,3],[8,-2],[9,-1],[16,-2],[17,-1],[7,-3],[19,1],[20,2],[24,3],[25,2],[26,2],[26,3],[27,2],[28,2],[29,1],[29,2],[30,2],[22,4],[21,3],[35,-1],[34,-2],[31,3]];
+let lv=0,mode='fill',Q=null,score=0,qn=0,streak=0,tries=0,boxes={};const N=10;
+const best=()=>+(localStorage.getItem('og-best-'+lv+mode)||0);
+function shells(){return ORDER.slice(0,ORDER.indexOf(LV[lv].top)+1);}
+function chname(q){return q.charge?`${q.el.sym}${q.charge>0?(q.charge>1?sup(q.charge):'')+'⁺':(q.charge<-1?sup(-q.charge):'')+'⁻'}`:q.el.sym;}
+function newQ(){tries=0;qn++;$('#fb').innerHTML='';$('#fb').className='fb';const lvl=LV[lv];
+  if(mode==='turn')return turnQ();
+  let el,charge=0;if(lvl.ions){const [z,c]=R(IONS);el=EL[z-1];charge=c;}else el=EL[Math.floor(Math.random()*lvl.max)];
+  Q={el,charge,c:config(el.z,charge)};const ne=el.z-charge;
+  $('#qn').textContent=`Question ${qn} of ${N}`;$('#sc').textContent=`Score ${score} · streak ${streak} · best ${best()}`;
+  if(mode==='fill'){boxes={};$('#ask').innerHTML=`<div class="elbig"><span class="z">${el.z}</span><span class="sym">${chname(Q)}</span><span class="nm">${el.name}${charge?(charge>0?` ion, ${charge} electron${charge>1?'s':''} removed`:` ion, ${-charge} electron${charge<-1?'s':''} added`):''}</span></div>
+      Place <b>${ne}</b> electron${ne>1?'s':''}. Click a box: once for ↑, twice for ↑↓, three times to empty it. <span class="cnt" id="cnt"></span>`;drawBoxes(true);
+    $('#inp').innerHTML='<div class="btns"><button id="chk">Check</button><button id="hint" class="ghost">Hint</button><button id="clr" class="ghost">Clear</button><button id="skip" class="ghost">Show answer</button></div>';
+    $('#chk').onclick=checkFill;$('#hint').onclick=hintFill;$('#clr').onclick=()=>{boxes={};drawBoxes(true);};$('#skip').onclick=()=>{fillFrom(Q.c);drawBoxes(false);reveal();};
+  } else {const opts=[Q];while(opts.length<4){const z=Math.max(1,Math.min(lvl.max,el.z+R([-2,-1,1,2,-8,8,-18,18]))),e2=EL[z-1];if(!opts.some(o=>o.el.z===z&&o.charge===charge))opts.push({el:e2,charge,c:config(z,charge)});}
+    fillFrom(Q.c);$('#ask').innerHTML=`Which ${charge?'ion':'element'} has these electrons? <div class="note2">${notation(el.z,Q.c)} &middot; ${ne} electrons</div>`;drawBoxes(false);
+    $('#inp').innerHTML='<div class="choices el"></div>';opts.sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement('button');b.className='choice el';b.innerHTML=`<span class="sym">${chname(o)}</span><span class="nm">${o.el.name} · ${o.el.z}</span>`;
+      $('#inp .choices').appendChild(b);b.onclick=()=>{if(o===Q){b.classList.add('ok');good();}else{b.classList.add('bad');b.disabled=true;tries++;streak=0;$('#fb').className='fb no';
+        $('#fb').innerHTML=`${o.el.name} has ${o.el.z-o.charge} electrons: ${notation(o.el.z,o.c)}. Count the arrows again.`;}};});}}
+function fillFrom(c){boxes={};shells().forEach(s=>{const n=2*L[s[1]]+1,k=c[s]||0;for(let i=0;i<n;i++)boxes[s+i]=k>=n+i+1?2:k>i?1:0;});}
+function drawBoxes(edit){const sh=shells(),rows=sh.slice().reverse();
+  $('#stage').innerHTML='<div class="energy"><div class="eaxis">energy ↑</div>'+rows.map(s=>{const n=2*L[s[1]]+1;return `<div class="srow"><span class="sl">${s}</span>`+
+    [...Array(n)].map((_,i)=>{const v=boxes[s+i]||0;return `<button class="ob ${edit?'':'ro'}" data-k="${s+i}" title="${s} ${DN[s[1]][i].replace(/<[^>]+>/g,'')}"><span>${v===0?'':v===1?'↑':'↑↓'}</span><small>${DN[s[1]][i]}</small></button>`;}).join('')+'</div>';}).join('')+'</div>';
+  if(edit)$('#stage').querySelectorAll('.ob').forEach(b=>b.onclick=()=>{const k=b.dataset.k;boxes[k]=((boxes[k]||0)+1)%3;drawBoxes(true);});
+  const c=$('#cnt');if(c){const t=Object.values(boxes).reduce((a,b)=>a+b,0),ne=Q.el.z-Q.charge;c.textContent=`placed ${t} / ${ne}`;c.style.color=t===ne?TEAL:t>ne?CORAL:'';}}
+function counts(){const c={};shells().forEach(s=>{c[s]=0;for(let i=0;i<2*L[s[1]]+1;i++)c[s]+=boxes[s+i]||0;});return c;}
+function checkFill(){const c=counts(),ne=Q.el.z-Q.charge,t=Object.values(c).reduce((a,b)=>a+b,0);$('#fb').className='fb no';
+  if(t!==ne){$('#fb').textContent=`You placed ${t} electrons; ${Q.el.name}${Q.charge?' ion':''} has ${ne}.`;tries++;return;}
+  const hund=shells().find(s=>{const n=2*L[s[1]]+1,k=c[s];let single=0;for(let i=0;i<n;i++)if(boxes[s+i]===1)single++;return single!==Math.min(k,2*n-k);});
+  const wrong=shells().filter(s=>(c[s]||0)!==(Q.c[s]||0));
+  if(!wrong.length&&!hund)return good();tries++;streak=0;
+  if(!wrong.length&&hund){$('#fb').innerHTML=`Right numbers, but check <b>Hund's rule</b> in ${hund}: put one electron in each box (all spins ↑, parallel) before pairing any. Electrons repel, so they spread out first.`;return;}
+  const ex=EXC[Q.el.z]&&!Q.charge,w=wrong[0];
+  $('#fb').innerHTML=`${w} should hold ${Q.c[w]||0}, you have ${c[w]||0}.`+(ex?` ${Q.el.name} is one of the <b>exceptions</b>: ${WHY[Q.el.z]||'its measured ground state differs from the simple filling order'}.`:
+    Q.charge>0&&wrong.some(s=>s.endsWith('s'))?' Ions lose electrons from the <b>highest shell number first</b> (4s before 3d), even though 4s filled first.':' Fill from the lowest energy upward: the rows go up in energy.');}
+function hintFill(){const s=ORDER.find(k=>Q.c[k]&&(counts()[k]||0)!==Q.c[k]);$('#fb').className='fb';tries++;
+  $('#fb').innerHTML=s?`Look at ${s}: it should hold <b>${Q.c[s]}</b> electron${Q.c[s]>1?'s':''} (it can hold up to ${CAP[s[1]]}: ${2*L[s[1]]+1} boxes × 2 spins).`:'Every subshell count is right; check that single electrons sit in separate boxes before any pairing.';}
+function good(){const pts=tries===0?10:tries===1?6:3;score+=pts+Math.min(streak,5);streak++;if(score>best())localStorage.setItem('og-best-'+lv+mode,score);
+  const unp=Object.values(boxes).filter(v=>v===1).length,ex=mode!=='turn'&&EXC[Q.el.z]&&!Q.charge;$('#fb').className='fb yes';
+  $('#fb').innerHTML=mode==='turn'?`Correct. ${Q.msg} <button id="nx">${qn>=N?'See result':'Next'}</button>`:
+   `Correct: ${chname(Q)} = ${notation(Q.el.z,Q.c)}. ${unp} unpaired electron${unp===1?'':'s'}${unp?' (attracted by a magnet: paramagnetic)':' (not attracted: diamagnetic)'}.${ex?` One of the exceptions: ${WHY[Q.el.z]||'measured ground state'}.`:''}
+   <br><span class="po">Spin as a matrix: each ↑ counts +½ and each ↓ −½ under σ<sub>z</sub>/2 = ½${MX.html([[1,0],[0,-1]])}, total spin ${MX.fmt(unp/2)}.</span> <button id="nx">${qn>=N?'See result':'Next'}</button>`;
+  $('#nx').onclick=next;$('#nx').focus();}
+function reveal(){streak=0;$('#fb').className='fb';$('#fb').innerHTML=mode==='turn'?`Answer: ${Q.msg} <button id="nx">Next</button>`:`Answer: ${chname(Q)} = ${notation(Q.el.z,Q.c)}. <button id="nx">${qn>=N?'See result':'Next'}</button>`;$('#nx').onclick=next;}
+// matrices meet electrons: a cube position turns the p orbitals
+function turnQ(){const M=R(signedPerms(3).filter(X=>!MX.eq(X,MX.I(3)))),j=Math.floor(Math.random()*3),k=[0,1,2].find(i=>Math.abs(M[i][j])>.5),sg=M[k][j];
+  const nm=['x','y','z'],ans=(sg<0?'−':'')+'p'+nm[k],d=describe3(M);Q={M,msg:`The matrix sends p<sub>${nm[j]}</sub> to ${ans.replace(/p(.)/,'p<sub>$1</sub>')}: read column ${j+1}. (${d.name}.)`};
+  $('#qn').textContent=`Question ${qn} of ${N}`;$('#sc').textContent=`Score ${score} · streak ${streak} · best ${best()}`;
+  $('#ask').innerHTML=`An electron in the p<sub>${nm[j]}</sub> orbital. The atom is moved by this matrix: ${MX.html(M)} Where does the p<sub>${nm[j]}</sub> orbital end up? <span class="hint">p orbitals point along x, y and z, so they move exactly like the arrows. A minus sign swaps the two lobes (the wave's sign).</span>`;
+  const cv=document.createElement('canvas');$('#stage').innerHTML='';$('#stage').appendChild(cv);const o={w:300,h:280};drawP(cv,MX.I(3),o);
+  const ch=['p<sub>x</sub>','−p<sub>x</sub>','p<sub>y</sub>','−p<sub>y</sub>','p<sub>z</sub>','−p<sub>z</sub>'];$('#inp').innerHTML='<div class="choices el">'+ch.map(c=>`<button class="choice el sm">${c}</button>`).join('')+'</div>';
+  $('#inp').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.textContent;if(t===ans){b.classList.add('ok');morph(cv,M,drawP,o,1600);good();}else{b.classList.add('bad');b.disabled=true;tries++;streak=0;$('#fb').className='fb no';
+    $('#fb').innerHTML=`Not ${b.innerHTML}. Column ${j+1} of the matrix is where p<sub>${nm[j]}</sub> goes: find its non-zero entry and its sign.`;}});}
+function next(){if(qn>=N){$('#stage').innerHTML='';$('#inp').innerHTML='';$('#ask').innerHTML=`<h3>Round over: ${score} points</h3><p>Best on this level: ${best()}.</p>`;$('#fb').className='fb';
+  $('#fb').innerHTML='<button id="again">Play again</button>'+(lv<LV.length-1&&mode!=='turn'?' <button id="up" class="ghost">Next level</button>':'');$('#again').onclick=start;if($('#up'))$('#up').onclick=()=>{lv++;sync();start();};return;}newQ();}
+function start(){score=0;qn=0;streak=0;newQ();}
+function sync(){$('#lv').innerHTML=LV.map((x,i)=>`<option value="${i}"${i===lv?' selected':''}>${x.n}</option>`).join('');$('#lv').disabled=mode==='turn';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));}
+$('#lv').onchange=e=>{lv=+e.target.value;start();};document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;sync();start();});
+window.__orb={config,notation,EL};sync();start();
+})();
+</script><footer>Matrices in Space &middot; IT Solutions USA. Every matrix, count and electron configuration on this page is computed in your browser and was checked against known values before publishing. <a href="/series/">Series Library</a> &middot; <a href="/">Engineering Notes</a> &middot; <a href="/privacy">Privacy and Terms</a></footer>
+</div></body></html>

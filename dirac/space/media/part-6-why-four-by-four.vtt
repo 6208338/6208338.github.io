@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.445
+In this part we find the move that no three by three matrix can make, and the clever trick that fixes it with a fourth row and a fourth column.
+
+2
+00:00:12.667 --> 00:00:19.685
+Sliding an object, moving every point by the same amount, is called a translation. It is the simplest move there is.
+
+3
+00:00:21.185 --> 00:00:34.199
+But it moves the origin, and every matrix keeps the origin fixed: a matrix times the zero arrow is always zero. So no two by two matrix can slide the plane, and no three by three matrix can slide space.
+
+4
+00:00:38.400 --> 00:00:46.293
+Here is the trick. Place the flat plane inside three dimensional space, at height one. Every point x, y becomes x, y, one.
+
+5
+00:00:47.793 --> 00:00:56.775
+Now apply a three by three shear that tilts every vertical line, more and more with height. The origin of space stays put, so this is a genuine matrix.
+
+6
+00:00:58.275 --> 00:01:06.424
+But the plane at height one slides as a whole: every point on it moves two across and one forward. A shear one level up is a slide down here.
+
+7
+00:01:07.924 --> 00:01:12.724
+The extra coordinate, always equal to one, is called the homogeneous coordinate.
+
+8
+00:01:16.933 --> 00:01:23.717
+Now do the same in three dimensions. A point x, y, z is written with four numbers: x, y, z and one.
+
+9
+00:01:25.217 --> 00:01:38.423
+A four by four matrix then holds everything at once. The top left three by three block turns, stretches or shears. The last column, t, slides. The bottom row, zero, zero, zero, one, keeps the extra one in place.
+
+10
+00:01:39.923 --> 00:01:47.517
+So a single matrix can turn an object and move it. This one turns a quarter turn about z, then slides by two, one, three.
+
+11
+00:01:51.733 --> 00:01:56.853
+The fourth number has a meaning. A point has w equal to one, so it feels the slide.
+
+12
+00:01:58.353 --> 00:02:07.228
+A direction, like the way an arrow points or the direction of sunlight, has w equal to zero, so the slide does not touch it. A turn still does.
+
+13
+00:02:08.728 --> 00:02:14.360
+That is exactly right: carrying a flashlight across the room does not change the direction it points.
+
+14
+00:02:18.567 --> 00:02:27.889
+A rotation matrix always turns about the origin. To turn a door about its hinge, chain three moves: slide the hinge to the origin, turn, and slide back.
+
+15
+00:02:29.389 --> 00:02:36.024
+As one product: T, times R, times T inverse. Read it from right to left, and the hinge point never moves.
+
+16
+00:02:37.524 --> 00:02:46.783
+This kind of four by four matrix, a turn and a slide together, is called a pose. Every 3D program, robot and game uses it to place every object.
+
+17
+00:02:51.000 --> 00:02:54.136
+Next: how a 4×4 matrix makes perspective.

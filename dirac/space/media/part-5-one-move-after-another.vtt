@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.744
+In this part: what happens when we make one move and then another, why the order matters, and the special arrows that a matrix does not turn.
+
+2
+00:00:12.967 --> 00:00:18.769
+Making move B and then move A is itself a single move, and its matrix is the product A times B.
+
+3
+00:00:20.269 --> 00:00:24.515
+Read it from right to left: B acts first, because it sits next to the arrow.
+
+4
+00:00:26.015 --> 00:00:32.287
+To find the product, follow i hat and j hat through both moves. Where they end up are the columns of A times B.
+
+5
+00:00:36.500 --> 00:00:41.727
+With numbers, two times three equals three times two. With moves, the order usually matters.
+
+6
+00:00:43.227 --> 00:00:48.624
+On the left: first a shear, then a quarter turn. On the right: first a quarter turn, then a shear.
+
+7
+00:00:50.124 --> 00:01:00.599
+The squares end up in different places, and the two products are different matrices. Matrices do not commute, and this is the very property that made Dirac's matrices possible.
+
+8
+00:01:04.800 --> 00:01:10.965
+In space it is even clearer. Turn a book a quarter turn about x, and then about z, and it ends up one way.
+
+9
+00:01:12.465 --> 00:01:22.151
+Make the same two turns in the other order and it ends up another way. The arrow that started pointing up ends along x in one case, and along minus y in the other.
+
+10
+00:01:26.367 --> 00:01:34.687
+Most arrows are knocked off their line by a matrix. But some special arrows stay on their own line: they are only stretched. They are called eigenvectors.
+
+11
+00:01:36.187 --> 00:01:46.640
+For two, one, one, two, the arrow one, one is stretched three times, and the arrow one, minus one is left exactly as it is. The stretch factors, three and one, are the eigenvalues.
+
+12
+00:01:48.140 --> 00:01:55.180
+For a rotation in space, the axis is an eigenvector with eigenvalue one: the one direction the turn leaves alone.
+
+13
+00:01:56.680 --> 00:02:01.437
+And a quarter turn in the plane has no eigenvectors at all: every arrow is turned.
+
+14
+00:02:05.667 --> 00:02:16.440
+Eigenvectors are how matrices are understood in practice: the natural axes of a vibration, the main directions of a stress in a beam, and the stable states of a quantum system.
+
+15
+00:02:17.940 --> 00:02:21.929
+Next, we meet the one simple move that three by three matrices cannot make.
+
+16
+00:02:26.133 --> 00:02:28.757
+Next: the move that needs a fourth row and column.

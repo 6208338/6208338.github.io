@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matter, Antimatter and the Vacuum — Matrices in Space, Part 11</title>
+<link rel="canonical" href="https://blog.konstas.us/dirac/space/part-11-matter-antimatter-vacuum">
+<meta name="description" content="The positron and charge conjugation, electron–positron annihilation into two 511 keV gamma rays, PET scans, pair creation above 1.022 MeV, the restless vacuum of virtual pairs, and how it is measured: the Lamb shift, g − 2 and the Casimir effect.">
+<meta property="og:type" content="video.other"><meta property="og:site_name" content="Konstas — Engineering Notes">
+<meta property="og:title" content="Matter, Antimatter and the Vacuum — Matrices in Space, Part 11"><meta property="og:url" content="https://blog.konstas.us/dirac/space/part-11-matter-antimatter-vacuum"><meta property="og:image" content="https://blog.konstas.us/dirac/space/media/part-11-matter-antimatter-vacuum-gold.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:image" content="https://blog.konstas.us/dirac/space/media/part-11-matter-antimatter-vacuum-gold.jpg"><meta name="keywords" content="matrices, linear algebra, linear transformation, determinant, eigenvectors, rotation matrix, homogeneous coordinates, 4x4 matrix, perspective projection, Lorentz transformation, Dirac matrices, gamma matrices, uncertainty principle, Heisenberg, antimatter, positron, annihilation, vacuum, Casimir effect, superposition, qubit, quantum computer, quantum gates, entanglement, video series, Matter, Antimatter and the Vacuum"><meta name="author" content="I.T. Solutions USA, Corp."><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta property="og:description" content="The positron and charge conjugation, electron–positron annihilation into two 511 keV gamma rays, PET scans, pair creation above 1.022 MeV, the restless vacuum of virtual pairs, and how it is measured: the Lamb shift, g − 2 and the Casimir effect."><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Matter, Antimatter and the Vacuum — Matrices in Space, Part 11"><meta name="twitter:description" content="The positron and charge conjugation, electron–positron annihilation into two 511 keV gamma rays, PET scans, pair creation above 1.022 MeV, the restless vacuum of virtual pairs, and how it is measured: the Lamb shift, g − 2 and the Casimir effect.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Matter, Antimatter and the Vacuum — Matrices in Space, Part 11 of 12", "description": "The positron and charge conjugation, electron–positron annihilation into two 511 keV gamma rays, PET scans, pair creation above 1.022 MeV, the restless vacuum of virtual pairs, and how it is measured: the Lamb shift, g − 2 and the Casimir effect.", "thumbnailUrl": ["https://blog.konstas.us/dirac/space/media/part-11-matter-antimatter-vacuum-gold.jpg"], "uploadDate": "2026-12-14", "duration": "PT3M55S", "contentUrl": "https://blog.konstas.us/dirac/space/media/part-11-matter-antimatter-vacuum.mp4", "url": "https://blog.konstas.us/dirac/space/part-11-matter-antimatter-vacuum", "inLanguage": "en", "isFamilyFriendly": true, "learningResourceType": "Educational video", "educationalLevel": "Introductory to undergraduate", "creator": {"@type": "Organization", "name": "I.T. Solutions USA, Corp."}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Matrices in Space", "url": "https://blog.konstas.us/dirac/space/"}}</script>
+<link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+:root{--bg:hsl(0 0% 4%);--bg-2:hsl(0 0% 6.5%);--border:hsl(0 0% 13%);--fg:hsl(0 0% 97%);
+--dim:hsl(0 0% 64%);--faint:hsl(0 0% 46%);--accent:hsl(43 45% 56%);--accent-soft:hsl(43 45% 56% / .12);
+--code:hsl(0 0% 8%);--serif:"Playfair Display",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"Menlo","SF Mono",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.68;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.site{padding-block:26px 0}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.4rem;color:var(--fg);text-decoration:none}
+.brand em{color:var(--accent);font-style:normal}
+.back{display:inline-block;margin-top:6px;color:var(--faint);font-size:.82rem;text-decoration:none;letter-spacing:.04em}
+.back:hover{color:var(--accent)}
+.phasebar{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:26px 0 2px}
+article{padding-block:4px 60px}
+h1{font-family:var(--serif);font-size:2.05rem;font-weight:800;line-height:1.12;margin:.1em 0 .5em;text-wrap:balance}
+h2{font-family:var(--sans);font-size:1.15rem;font-weight:700;margin:34px 0 10px;color:var(--fg);border-top:1px solid var(--border);padding-top:22px}
+h3{font-size:1.02rem;font-weight:650;color:var(--accent);margin:22px 0 6px}
+p{margin:0 0 15px;color:hsl(0 0% 83%)}
+p.note{color:var(--faint);font-size:.9rem;font-style:italic;border-left:2px solid var(--accent-soft);padding-left:14px}
+ul{margin:0 0 16px 20px;color:hsl(0 0% 83%)}li{margin:5px 0}
+strong{color:var(--fg)}em{color:hsl(0 0% 88%)}
+code{font-family:var(--mono);background:var(--code);padding:2px 6px;border-radius:3px;font-size:.84em;color:hsl(43 35% 70%)}
+pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:0 0 16px}
+pre code{background:none;padding:0;color:hsl(0 0% 86%);font-size:.86em;line-height:1.55}
+hr{border:0;height:1px;background:linear-gradient(90deg,var(--accent-soft),transparent);margin:26px 0}
+.tbl{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg-2);color:var(--accent);font-weight:600;letter-spacing:.02em}
+td{color:hsl(0 0% 82%)}
+footer{border-top:1px solid var(--border);margin-top:20px;padding-block:22px 46px;color:var(--faint);font-size:.8rem}
+footer a{color:var(--accent);text-decoration:none}
+
+.lead{font-family:var(--serif);font-style:italic;font-size:1.12rem;color:hsl(0 0% 88%);border:1px solid var(--border);border-radius:14px;background:radial-gradient(120% 140% at 15% 0%,var(--accent-soft),transparent 55%),var(--bg-2);padding:22px 24px;margin:18px 0 28px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding-block:4px 60px}
+.pcard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:16px 18px;text-decoration:none;transition:.18s}
+.pcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pn{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.pt{color:var(--fg);font-weight:600;font-size:1.02rem}
+</style>
+<style>
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:8px 0 20px}
+.mat{border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:12px 14px}
+.mat b{display:block;color:var(--accent);font-family:var(--serif);font-size:1.05rem;margin-bottom:6px}
+.mat table{width:auto;font-family:var(--mono);font-size:.9rem}.mat td{border:0;padding:2px 8px;text-align:right;color:hsl(0 0% 86%)}
+.mat td.z{color:var(--faint)}
+.rule{font-family:var(--serif);font-size:1.35rem;text-align:center;color:var(--accent);border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:16px;margin:10px 0 22px}
+.pcard img{width:100%;border-radius:8px;border:1px solid var(--border);display:block;margin-bottom:6px}
+.pd{color:var(--faint);font-size:.84rem;line-height:1.5}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font-size:.9rem}.nav2 a{color:var(--accent);text-decoration:none}
+.tr h3{margin-top:26px}.refs li{font-size:.88rem;color:var(--dim)}
+.tabs2{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}.tabs2 a{padding:8px 16px;border:1px solid var(--border);border-radius:999px;color:var(--dim);text-decoration:none;font-size:.9rem;font-weight:600}
+.tabs2 a.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.lec{display:grid;grid-template-columns:240px 1fr;gap:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:14px;margin:0 0 12px}
+.lec .th{position:relative;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/9;background:#000}
+.lec .th img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.lec .th span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.lec .th span i{width:56px;height:56px;border-radius:50%;background:hsl(0 0% 0% / .65);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent);font-style:normal;font-size:22px;padding-left:4px}
+.lec.open{grid-template-columns:1fr}.lec .th:hover span i{background:var(--accent);color:#000}
+.lec h3{margin:2px 0 6px;color:var(--fg)}.lec .n{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.lec p{margin:0 0 6px;font-size:.93rem}.lec .dx{color:var(--accent);font-size:.86rem}.lec .go{font-size:.84rem;color:var(--faint)}.lec .go a{color:var(--accent)}
+.legal{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;background:var(--bg-2);padding:14px 18px;font-size:.88rem;color:var(--dim);margin:14px 0 22px}
+.legal a{color:var(--accent)}
+@media(max-width:620px){.lec{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap">
+<header class="site"><a class="brand" href="/">Konstas<em>.</em> Engineering Notes</a><br><a class="back" href="/dirac/space/">&larr; Matrices in Space</a></header>
+<nav class="tabs2"><a href="/dirac/">The Dirac Equation &middot; 9 videos</a><a href="/dirac/space/" class="on">Matrices in Space &middot; 12 videos</a><a href="/dirac/matrices">Matrices &middot; MIT 18.06 Linear Algebra</a><a href="/dirac/space/atlas">Atlas and Games</a></nav><div class="phasebar" style="margin-top:18px">Matrices in Space &middot; Part 11 of 12 &middot; 3 min 55 s</div>
+<article>
+<h1>Matter, Antimatter and the Vacuum</h1>
+<p class="lead">The positron and charge conjugation, electron–positron annihilation into two 511 keV gamma rays, PET scans, pair creation above 1.022 MeV, the restless vacuum of virtual pairs, and how it is measured: the Lamb shift, g − 2 and the Casimir effect.</p>
+<figure style="margin:0 0 22px"><video controls preload="metadata" poster="/dirac/space/media/part-11-matter-antimatter-vacuum-gold.jpg?v=2" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#000;display:block"><source src="/dirac/space/media/part-11-matter-antimatter-vacuum.mp4?v=2" type="video/mp4"><track kind="captions" src="/dirac/space/media/part-11-matter-antimatter-vacuum.vtt?v=2" srclang="en" label="English" default>Your browser does not support embedded video. <a href="/dirac/space/media/part-11-matter-antimatter-vacuum.mp4?v=2" style="color:var(--accent)">Download the video</a>.</video><figcaption style="color:var(--faint);font-size:.82rem;margin-top:8px">Part 11 of 12 &middot; narrated, with English captions &middot; 3 min 55 s</figcaption></figure>
+<h2>Full transcript</h2>
+<div class="tr"><h3>Introduction</h3>
+<p>In this part: what happens when matter meets antimatter, how particles can be made out of energy, and why physicists say the vacuum is never truly empty.</p>
+<h3>Matter and its mirror</h3>
+<p>The Dirac equation predicted that every electron has a mirror twin: the positron, with the same mass and the opposite charge. Carl Anderson found it in cosmic rays in 1932.</p>
+<p>The two are linked by a matrix too. Charge conjugation, built from the gamma matrix gamma two, turns every electron solution into a positron solution.</p>
+<h3>Annihilation</h3>
+<p>When an electron meets a positron they can annihilate: both vanish, and their mass becomes energy, most often as two gamma rays.</p>
+<p>Each particle&#x27;s mass is worth zero point five one one million electron volts. With the pair nearly at rest, the two gamma rays fly off in opposite directions, each carrying five hundred and eleven thousand electron volts.</p>
+<p>Opposite directions, because momentum is conserved: the pair started at rest, so the total momentum of the light must be zero.</p>
+<h3>Annihilation at work</h3>
+<p>This happens every day in hospitals. In a PET scan the patient receives a sugar-like tracer containing atoms that emit positrons.</p>
+<p>Each positron annihilates with an electron within about a millimetre, and a ring of detectors catches the two back-to-back gamma rays at the same instant.</p>
+<p>The line between the two hits passes through the point of annihilation. Millions of such lines build up a three dimensional picture of where the tracer went.</p>
+<h3>Light into matter</h3>
+<p>It also works in reverse. A gamma ray with more than one point zero two two million electron volts, twice the electron&#x27;s mass energy, can turn into an electron and a positron.</p>
+<p>It needs a nucleus nearby to take up some momentum. In a magnetic field, the two new particles curl in opposite directions because their charges are opposite: tracks first photographed in cloud chambers in the 1930s.</p>
+<h3>The restless vacuum</h3>
+<p>Quantum theory says that even empty space is never perfectly still. In the calculations of quantum electrodynamics, pairs of particles and antiparticles appear for an instant and disappear again.</p>
+<p>These virtual particles cannot be caught one at a time. A popular rule of thumb links them to the uncertainty principle: the more energy a fluctuation involves, the shorter it lasts.</p>
+<p>Physicists still debate how literally to picture them. But their effects are real, and they have been measured with great precision.</p>
+<h3>How we know</h3>
+<p>In 1947 Willis Lamb and Robert Retherford measured two levels of hydrogen that Dirac&#x27;s equation says should be equal. They differ by about one thousand and fifty seven megahertz: the vacuum nudges the electron.</p>
+<p>The electron&#x27;s magnet is not exactly two, as Dirac found, but slightly more, two point zero zero two three two. The tiny excess comes from the vacuum, and theory and experiment agree to better than one part in a billion.</p>
+<p>And two metal plates very close together in a vacuum are pushed toward each other: the Casimir effect, predicted by Hendrik Casimir in 1948 and measured accurately by Steve Lamoreaux in 1997. At a gap of one micrometre the pressure is about a thousandth of a pascal.</p>
+</div>
+<div class="nav2"><a href="/dirac/space/part-10-uncertainty">&larr; Part 10: Uncertainty: When Order Matters</a><a href="/dirac/space/part-12-superposition-and-qubits">Part 12: Superposition, Qubits and Quantum Computers &rarr;</a></div>
+</article>
+<footer>Matrices in Space &middot; a twelve-part narrated series by IT Solutions USA. Every matrix and number shown was computed and checked before rendering. <a href="/dirac/">The Dirac Equation</a> &middot; <a href="/series/">Series Library</a> &middot; <a href="/">Engineering Notes</a> &middot; <a href="/privacy">Privacy and Terms</a></footer>
+</div></body></html>

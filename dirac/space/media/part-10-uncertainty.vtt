@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.576
+In this part we meet Heisenberg's uncertainty principle, and see that it comes from the same fact as Part five: matrices whose order matters.
+
+2
+00:00:13.800 --> 00:00:29.181
+In 1925 the young Werner Heisenberg found a new way to calculate the light given off by atoms. Max Born recognised that Heisenberg's tables of numbers were matrices, and with Pascual Jordan they wrote quantum mechanics in matrix form.
+
+3
+00:00:30.681 --> 00:00:40.601
+In this picture, every quantity you can measure, position, momentum, energy or spin, is a matrix, and the possible results of a measurement are its eigenvalues.
+
+4
+00:00:42.101 --> 00:00:50.571
+And the central rule is a statement about order: position times momentum, minus momentum times position, equals i times h bar.
+
+5
+00:00:54.800 --> 00:00:59.259
+Here is a surprise: no ordinary square matrices can obey that rule.
+
+6
+00:01:00.759 --> 00:01:16.119
+The trace, the sum down the diagonal, of X times P equals the trace of P times X. So the trace of the left side is always zero. But the trace of i h bar times the identity is i h bar times the size of the matrix, which is not zero.
+
+7
+00:01:17.619 --> 00:01:29.651
+So position and momentum need matrices with infinitely many rows and columns. Spin, on the other hand, fits in two by two matrices, so we will use spin to see uncertainty with our own eyes.
+
+8
+00:01:33.867 --> 00:01:43.360
+The spin of an electron along x, y and z is measured by the Pauli matrices. Each has the eigenvalues plus one and minus one: spin up, or spin down.
+
+9
+00:01:44.860 --> 00:01:54.567
+Multiply sigma x and sigma z in both orders and the answers differ. Sigma x sigma z minus sigma z sigma x is minus two i sigma y.
+
+10
+00:01:56.067 --> 00:02:03.875
+In the picture of Part nine these are turns of the spin sphere about different axes, and just like the book in Part five, the order matters.
+
+11
+00:02:08.100 --> 00:02:15.247
+Prepare an electron with spin up along z. A measurement along z gives plus one every time: no uncertainty at all.
+
+12
+00:02:16.747 --> 00:02:27.904
+Now measure the same electron along x. Spin up along z is not an eigenvector of sigma x, so the answer is plus one half of the time and minus one half of the time, at random.
+
+13
+00:02:29.404 --> 00:02:39.388
+No state can be an eigenvector of both matrices at once, because they do not commute. Being sure of one means being unsure of the other. That is the uncertainty principle.
+
+14
+00:02:43.600 --> 00:02:57.723
+For position and momentum the same logic gives Heisenberg's famous inequality: the spread in position times the spread in momentum is at least h bar over two. Earle Kennard proved this exact form in 1927.
+
+15
+00:02:59.223 --> 00:03:09.655
+Squeeze a wave into a narrow region and its momentum spreads out. Let it spread out in space and its momentum becomes sharp. The product never falls below h bar over two.
+
+16
+00:03:11.155 --> 00:03:17.555
+This is not a flaw in our instruments. It is built into nature, and it comes from matrices whose order matters.
+
+17
+00:03:21.767 --> 00:03:25.052
+Next: antimatter, and the vacuum that is never empty.

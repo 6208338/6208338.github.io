@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Challenge: Find the Matrix, Find the Picture</title>
+<link rel="canonical" href="https://blog.konstas.us/dirac/space/matrix-game">
+<meta name="description" content="A game in six levels: the game moves a shape and you write the matrix, or the game gives a matrix and you pick the picture. From the 8 positions of a square to the 48 of a cube and two moves in a row.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Konstas — Engineering Notes">
+<meta property="og:title" content="Matrix Challenge: Find the Matrix, Find the Picture"><meta property="og:url" content="https://blog.konstas.us/dirac/space/matrix-game"><meta property="og:image" content="https://blog.konstas.us/dirac/space/media/part-1-space-and-arrows-gold.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:image" content="https://blog.konstas.us/dirac/space/media/part-1-space-and-arrows-gold.jpg"><meta name="keywords" content="Dirac equation, gamma matrices, Dirac matrices, Clifford algebra, Minkowski metric, Pauli matrices, spinor, relativistic quantum mechanics, electron spin, g-factor, hydrogen fine structure, Lamb shift, antimatter, positron, gamma5, chirality, Paul Dirac, physics video series"><meta name="author" content="I.T. Solutions USA, Corp."><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta property="og:description" content="A game in six levels: the game moves a shape and you write the matrix, or the game gives a matrix and you pick the picture. From the 8 positions of a square to the 48 of a cube and two moves in a row."><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Matrix Challenge: Find the Matrix, Find the Picture"><meta name="twitter:description" content="A game in six levels: the game moves a shape and you write the matrix, or the game gives a matrix and you pick the picture. From the 8 positions of a square to the 48 of a cube and two moves in a row.">
+<link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+:root{--bg:hsl(0 0% 4%);--bg-2:hsl(0 0% 6.5%);--border:hsl(0 0% 13%);--fg:hsl(0 0% 97%);
+--dim:hsl(0 0% 64%);--faint:hsl(0 0% 46%);--accent:hsl(43 45% 56%);--accent-soft:hsl(43 45% 56% / .12);
+--code:hsl(0 0% 8%);--serif:"Playfair Display",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"Menlo","SF Mono",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.68;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.site{padding-block:26px 0}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.4rem;color:var(--fg);text-decoration:none}
+.brand em{color:var(--accent);font-style:normal}
+.back{display:inline-block;margin-top:6px;color:var(--faint);font-size:.82rem;text-decoration:none;letter-spacing:.04em}
+.back:hover{color:var(--accent)}
+.phasebar{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:26px 0 2px}
+article{padding-block:4px 60px}
+h1{font-family:var(--serif);font-size:2.05rem;font-weight:800;line-height:1.12;margin:.1em 0 .5em;text-wrap:balance}
+h2{font-family:var(--sans);font-size:1.15rem;font-weight:700;margin:34px 0 10px;color:var(--fg);border-top:1px solid var(--border);padding-top:22px}
+h3{font-size:1.02rem;font-weight:650;color:var(--accent);margin:22px 0 6px}
+p{margin:0 0 15px;color:hsl(0 0% 83%)}
+p.note{color:var(--faint);font-size:.9rem;font-style:italic;border-left:2px solid var(--accent-soft);padding-left:14px}
+ul{margin:0 0 16px 20px;color:hsl(0 0% 83%)}li{margin:5px 0}
+strong{color:var(--fg)}em{color:hsl(0 0% 88%)}
+code{font-family:var(--mono);background:var(--code);padding:2px 6px;border-radius:3px;font-size:.84em;color:hsl(43 35% 70%)}
+pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:0 0 16px}
+pre code{background:none;padding:0;color:hsl(0 0% 86%);font-size:.86em;line-height:1.55}
+hr{border:0;height:1px;background:linear-gradient(90deg,var(--accent-soft),transparent);margin:26px 0}
+.tbl{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg-2);color:var(--accent);font-weight:600;letter-spacing:.02em}
+td{color:hsl(0 0% 82%)}
+footer{border-top:1px solid var(--border);margin-top:20px;padding-block:22px 46px;color:var(--faint);font-size:.8rem}
+footer a{color:var(--accent);text-decoration:none}
+
+.lead{font-family:var(--serif);font-style:italic;font-size:1.12rem;color:hsl(0 0% 88%);border:1px solid var(--border);border-radius:14px;background:radial-gradient(120% 140% at 15% 0%,var(--accent-soft),transparent 55%),var(--bg-2);padding:22px 24px;margin:18px 0 28px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding-block:4px 60px}
+.pcard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:16px 18px;text-decoration:none;transition:.18s}
+.pcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pn{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.pt{color:var(--fg);font-weight:600;font-size:1.02rem}
+</style>
+<style>
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:8px 0 20px}
+.mat{border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:12px 14px}
+.mat b{display:block;color:var(--accent);font-family:var(--serif);font-size:1.05rem;margin-bottom:6px}
+.mat table{width:auto;font-family:var(--mono);font-size:.9rem}.mat td{border:0;padding:2px 8px;text-align:right;color:hsl(0 0% 86%)}
+.mat td.z{color:var(--faint)}
+.rule{font-family:var(--serif);font-size:1.35rem;text-align:center;color:var(--accent);border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:16px;margin:10px 0 22px}
+.pcard img{width:100%;border-radius:8px;border:1px solid var(--border);display:block;margin-bottom:6px}
+.pd{color:var(--faint);font-size:.84rem;line-height:1.5}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font-size:.9rem}.nav2 a{color:var(--accent);text-decoration:none}
+.tr h3{margin-top:26px}.refs li{font-size:.88rem;color:var(--dim)}
+.tabs2{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}.tabs2 a{padding:8px 16px;border:1px solid var(--border);border-radius:999px;color:var(--dim);text-decoration:none;font-size:.9rem;font-weight:600}
+.tabs2 a.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.lec{display:grid;grid-template-columns:240px 1fr;gap:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg-2);padding:14px;margin:0 0 12px}
+.lec .th{position:relative;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/9;background:#000}
+.lec .th img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.lec .th span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.lec .th span i{width:56px;height:56px;border-radius:50%;background:hsl(0 0% 0% / .65);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent);font-style:normal;font-size:22px;padding-left:4px}
+.lec.open{grid-template-columns:1fr}.lec .th:hover span i{background:var(--accent);color:#000}
+.lec h3{margin:2px 0 6px;color:var(--fg)}.lec .n{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.lec p{margin:0 0 6px;font-size:.93rem}.lec .dx{color:var(--accent);font-size:.86rem}.lec .go{font-size:.84rem;color:var(--faint)}.lec .go a{color:var(--accent)}
+.legal{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;background:var(--bg-2);padding:14px 18px;font-size:.88rem;color:var(--dim);margin:14px 0 22px}
+.legal a{color:var(--accent)}
+@media(max-width:620px){.lec{grid-template-columns:1fr}}
+</style><style>
+.mx{border-collapse:separate;border-spacing:0;display:inline-table;vertical-align:middle;border-left:2px solid #d9b25f;border-right:2px solid #d9b25f;border-radius:4px;margin:2px 6px;font-family:"STIX Two Math","Cambria Math",Georgia,serif}
+.mx{width:auto!important;margin:2px 6px!important}.mx tr,.mx td{border:none!important;background:none!important}.mx td{padding:2px 9px;text-align:center;font-size:1.02rem;color:#efe9dc}.mx td.z{color:#77736a}.mx.big td{font-size:1.35rem;padding:6px 14px}
+.mx.in td{padding:4px}.mx.in input{width:64px;height:44px;font-size:1.2rem;text-align:center;background:#16140f;border:1px solid #4b4330;color:#fff;border-radius:6px}
+.mx td.clk{cursor:pointer;user-select:none}.mx td.clk:hover{background:rgba(217,178,95,.15)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:10px 0 26px}
+.acard{background:#12110d;border:1px solid #2c281e;border-radius:10px;padding:10px;text-align:center;cursor:pointer;transition:border-color .2s}.acard:hover{border-color:#d9b25f}
+.acard canvas{display:block;margin:0 auto 6px}.an{font-weight:600;color:#efe9dc;font-size:.9rem;margin:6px 0 2px}.ad{color:#a49d8c;font-size:.8rem}.po{color:#9fd8cf;font-size:.8rem}.sp{color:#e9c46a;font-weight:600}
+.acard.fam{cursor:default}.acard.fam input{width:90%}.tally{border-collapse:collapse;margin:8px 0}.tally td,.tally th{border:1px solid #2c281e;padding:4px 10px;font-size:.88rem;text-align:center}.tally td:first-child{text-align:left}
+.note{color:#a49d8c;font-size:.88rem}.ex3{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.game{background:#100f0b;border:1px solid #2c281e;border-radius:12px;padding:18px}.gbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.gbar select{background:#16140f;color:#efe9dc;border:1px solid #4b4330;border-radius:6px;padding:7px 10px;font-size:.92rem}
+.game button{background:#d9b25f;color:#151107;border:0;border-radius:7px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:.92rem}.game button.ghost{background:transparent;color:#d9b25f;border:1px solid #6b5a33}
+.seg{display:inline-flex;border:1px solid #6b5a33;border-radius:8px;overflow:hidden}.seg button{border-radius:0;background:transparent;color:#d9b25f}.seg button.on{background:#d9b25f;color:#151107}
+#qn,#sc{color:#a49d8c;font-size:.85rem}#sc{margin-left:auto}#ask{margin:8px 0 12px;line-height:1.8}.hint{display:block;color:#a49d8c;font-size:.86rem}
+#stage{display:flex;justify-content:center;margin:8px 0}#stage canvas{background:#0b0a08;border:1px solid #2c281e;border-radius:10px}
+.btns{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}#inp{text-align:center}
+.fb{min-height:30px;margin-top:12px;padding:10px 12px;border-radius:8px;line-height:1.7}.fb.yes{background:rgba(79,193,176,.12);border:1px solid #2f7a6f}.fb.no{background:rgba(224,115,90,.1);border:1px solid #7a3b2c}
+.choices{display:grid;grid-template-columns:repeat(2,auto);gap:10px;justify-content:center}.choice{background:#0b0a08!important;border:2px solid #2c281e!important;padding:6px!important;border-radius:10px!important}
+.choice.ok{border-color:#4fc1b0!important}.choice.bad{border-color:#e0735a!important;opacity:.55}.choices.el{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));max-width:640px;margin:auto}
+.choice.el{color:#efe9dc!important;display:flex;flex-direction:column;align-items:center;padding:10px!important}.choice.el .sym{font-size:1.6rem;color:#d9b25f}.choice.el .nm{font-size:.78rem;color:#a49d8c}.choice.sm{font-size:1.25rem;flex-direction:row!important;justify-content:center}
+.two{margin-top:8px}.elbig{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}.elbig .z{color:#a49d8c}.elbig .sym{font-size:2.4rem;color:#d9b25f;font-family:"Playfair Display",serif}.elbig .nm{color:#efe9dc}
+.cnt{margin-left:10px;font-weight:600}.note2{font-size:1.3rem;color:#d9b25f;margin-top:4px}
+.energy{position:relative;padding-left:26px}.eaxis{position:absolute;left:-14px;top:40%;transform:rotate(-90deg);color:#77736a;font-size:.75rem}
+.srow{display:flex;align-items:center;gap:6px;margin:5px 0}.sl{width:34px;color:#a49d8c;font-weight:600;text-align:right;margin-right:6px}
+.ob{width:52px;height:50px;background:#16140f!important;border:1px solid #4b4330!important;color:#fff!important;border-radius:6px!important;padding:2px!important;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ob span{font-size:1.15rem;letter-spacing:-2px;height:22px}.ob small{font-size:.62rem;color:#8d8676;font-weight:400}.ob.ro{cursor:default}
+</style></head><body>
+<div class="wrap">
+<header class="site"><a class="brand" href="/">Konstas<em>.</em> Engineering Notes</a><br><a class="back" href="/dirac/space/">&larr; Matrices in Space</a></header>
+<nav class="tabs2"><a href="/dirac/">The Dirac Equation &middot; 9 videos</a><a href="/dirac/space/">Matrices in Space &middot; 12 videos</a><a href="/dirac/matrices">Matrices &middot; MIT 18.06 Linear Algebra</a><a href="/dirac/space/atlas" class="on">Atlas and Games</a></nav><h1 style="margin-top:14px">Matrix challenge</h1><p style="margin:0 0 18px"><a href="/dirac/space/atlas">Atlas of positions</a> &middot; <a href="/dirac/space/matrix-game">Matrix challenge</a> &middot; <a href="/dirac/space/orbital-game">Electron orbital challenge</a></p>
+<p>Two ways to play. <b>Find the matrix</b>: the game moves the shape, you type the matrix. <b>Find the picture</b>: the game gives a matrix, you pick what it does. 10 questions a round; first-try answers score most, and a streak adds a bonus.</p>
+<div class="game"><div class="gbar"><div class="seg"><button data-mode="find">Find the matrix</button><button data-mode="pic">Find the picture</button></div><select id="lv"></select><span id="qn"></span><span id="sc"></span></div>
+<div id="ask"></div><div id="stage"></div><div id="inp"></div><div id="fb" class="fb"></div></div>
+<p class="note">Tip: watch the arrows, not the shape. Each arrow's landing point is one column. In 3D, drag the picture to turn it.</p>
+<script>// Shared math + drawing for the atlas and the matrix game. Every number shown is computed here, never typed.
+const GOLD='#d9b25f', TEAL='#4fc1b0', CORAL='#e0735a', GRID='rgba(255,255,255,.08)', AX='rgba(255,255,255,.28)', INK='#e9e4d8';
+const MX={
+  mul(A,B){return A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s+A[i][k]*B[k][j],0)));},
+  app(M,v){return M.map(r=>r.reduce((s,x,k)=>s+x*v[k],0));},
+  T(A){return A[0].map((_,j)=>A.map(r=>r[j]));},
+  det(A){if(A.length===2)return A[0][0]*A[1][1]-A[0][1]*A[1][0];
+    return A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])-A[0][1]*(A[1][0]*A[2][2]-A[1][2]*A[2][0])+A[0][2]*(A[1][0]*A[2][1]-A[1][1]*A[2][0]);},
+  I(n){return [...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>+(i===j)));},
+  eq(A,B,e=1e-9){return A.every((r,i)=>r.every((x,j)=>Math.abs(x-B[i][j])<e));},
+  orth(A){return MX.eq(MX.mul(MX.T(A),A),MX.I(A.length));},
+  rank(A){const M=A.map(r=>r.slice());let rk=0;const n=M.length,m=M[0].length;
+    for(let c=0;c<m&&rk<n;c++){let p=rk;while(p<n&&Math.abs(M[p][c])<1e-9)p++;if(p===n)continue;[M[rk],M[p]]=[M[p],M[rk]];
+      for(let i=0;i<n;i++)if(i!==rk){const f=M[i][c]/M[rk][c];for(let j=c;j<m;j++)M[i][j]-=f*M[rk][j];}rk++;}return rk;},
+  key(A){return A.map(r=>r.map(x=>Math.round(x*1000)/1000).join(',')).join(';');},
+  fmt(x){if(Math.abs(x)<1e-9)return '0';const s=x<0?'−':'',a=Math.abs(x);
+    if(Math.abs(a-Math.round(a))<1e-9)return s+Math.round(a);
+    for(const d of [2,3,4,5,6,8]){const n=a*d;if(Math.abs(n-Math.round(n))<1e-9)return s+Math.round(n)+'/'+d;}
+    if(Math.abs(a-Math.SQRT1_2)<1e-9)return s+'√2/2';if(Math.abs(a-Math.sqrt(3)/2)<1e-9)return s+'√3/2';return s+a.toFixed(3);},
+  parse(t){t=String(t).trim().replace(/−/g,'-').replace(/\s/g,'');if(t==='')return NaN;
+    const f=t.match(/^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(f)return (f[1]?-1:1)*f[2]/f[3];return /^-?\d*\.?\d+$/.test(t)?+t:NaN;},
+  html(A){return '<table class="mx">'+A.map(r=>'<tr>'+r.map(x=>`<td class="${Math.abs(x)<1e-9?'z':''}">${MX.fmt(x)}</td>`).join('')+'</tr>').join('')+'</table>';}
+};
+// --- what a matrix does, in words ---
+function deg(r){let d=Math.round(r*180/Math.PI*1000)/1000;return ((d%360)+360)%360;}
+function describe2(M){
+  const d=MX.det(M),r=MX.rank(M);
+  if(r===0)return {name:'Collapse to a point',kind:'collapse',det:d};
+  if(r===1)return {name:MX.eq(MX.mul(M,M),M)?'Projection onto a line':'Collapse onto a line',kind:'collapse',det:d};
+  if(MX.orth(M)){
+    if(d>0){const a=deg(Math.atan2(M[1][0],M[0][0]));return {name:a===0?'Identity (do nothing)':a===270?'Rotation by 270° (90° clockwise)':`Rotation by ${a}°`,kind:'rigid',det:d};}
+    const a=deg(Math.atan2(M[1][0],M[0][0]))/2;const L={0:'the x-axis',45:'the line y = x',90:'the y-axis',135:'the line y = −x'}[a];
+    return {name:'Reflection across '+(L||`the line at ${a}°`),kind:'rigid',det:d};}
+  const s=Math.sqrt(Math.abs(d)),Q=M.map(rw=>rw.map(x=>x/s));
+  if(MX.orth(Q)){const a=deg(Math.atan2(M[1][0],M[0][0]));
+    return {name:d>0?`Rotation by ${a}° and stretch ×${MX.fmt(s)==='1'?'1':(Math.abs(s-Math.SQRT2)<1e-9?'√2':MX.fmt(s))}`:`Reflection and stretch ×${Math.abs(s-Math.SQRT2)<1e-9?'√2':MX.fmt(s)}`,kind:'similar',det:d};}
+  if(M[0][1]===0&&M[1][0]===0)return {name:`Stretch: x ×${MX.fmt(M[0][0])}, y ×${MX.fmt(M[1][1])}`,kind:'stretch',det:d};
+  if(Math.abs(d)===1&&(M[0][1]===0||M[1][0]===0)&&Math.abs(M[0][0])===1&&Math.abs(M[1][1])===1)
+    return {name:(M[0][1]!==0?'Horizontal shear':'Vertical shear')+(d<0?' with a flip':'')+(M[0][0]<0&&M[1][1]<0?' and half-turn':''),kind:'shear',det:d};
+  return {name:`General mix: area ×${MX.fmt(Math.abs(d))}${d<0?', flipped':''}`,kind:'mix',det:d};
+}
+function rotInfo(R){ // proper 3x3 rotation -> angle, axis
+  const tr=R[0][0]+R[1][1]+R[2][2],a=Math.acos(Math.max(-1,Math.min(1,(tr-1)/2)));
+  if(a<1e-9)return {angle:0,axis:null};
+  let ax;if(Math.abs(a-Math.PI)<1e-9){const B=R.map((r,i)=>r.map((x,j)=>(x+(i===j?1:0))/2));ax=B.reduce((b,c)=>Math.hypot(...c)>Math.hypot(...b)?c:b,B[0]);}
+  else ax=[R[2][1]-R[1][2],R[0][2]-R[2][0],R[1][0]-R[0][1]];
+  const n=Math.hypot(...ax);ax=ax.map(x=>x/n);
+  if(Math.abs(a-Math.PI)<1e-9){const f=ax.find(x=>Math.abs(x)>1e-9);if(f<0)ax=ax.map(x=>-x);}
+  return {angle:Math.round(a*180/Math.PI),axis:ax};
+}
+function axisName(v){const m=v.map(x=>Math.round(x*Math.sqrt(3)*1e6)/1e6),k=v.filter(x=>Math.abs(x)>1e-9).length;
+  const nm=['x','y','z'];if(k===1){const i=v.findIndex(x=>Math.abs(x)>1e-9);return (v[i]<0?'−':'')+nm[i]+'-axis';}
+  const parts=v.map((x,i)=>Math.abs(x)<1e-9?null:(x<0?'−':'+')+nm[i]).filter(Boolean);let s=parts.join(' ').replace(/^\+/,'');
+  return (k===2?'edge diagonal ':'body diagonal ')+'('+s+')';}
+function describe3(M){
+  const d=MX.det(M),r=MX.rank(M);
+  if(r<3)return {name:r===0?'Collapse to a point':r===1?'Collapse onto a line':'Collapse onto a plane',kind:'collapse',det:d};
+  if(MX.orth(M)){
+    if(d>0){const q=rotInfo(M);return {name:q.angle===0?'Identity (do nothing)':`Rotation ${q.angle}° about the ${axisName(q.axis)}`,kind:'rigid',det:d};}
+    const N=M.map(r=>r.map(x=>-x)),q=rotInfo(N);
+    if(q.angle===0)return {name:'Inversion through the centre (every point to its opposite)',kind:'rigid',det:d};
+    if(q.angle===180)return {name:`Mirror in the plane perpendicular to the ${axisName(q.axis)}`,kind:'rigid',det:d};
+    return {name:`Turn ${180-q.angle}° about the ${axisName(q.axis)} and mirror across it`,kind:'rigid',det:d};}
+  return {name:`Volume ×${MX.fmt(Math.abs(d))}${d<0?', mirrored (handedness flipped)':''}`,kind:'mix',det:d};
+}
+function porbitals(M){ // columns of a signed permutation: p_j -> ±p_k
+  const n=['pₓ','pᵧ','p_z'].map((s,i)=>['p<sub>x</sub>','p<sub>y</sub>','p<sub>z</sub>'][i]);
+  return [0,1,2].map(j=>{const k=[0,1,2].find(i=>Math.abs(M[i][j])>.5);return `${n[j]}→${M[k][j]<0?'−':''}${n[k]}`;}).join(' &nbsp; ');
+}
+// --- drawing ---
+function arrow(c,x0,y0,x1,y1,col,w=2.4){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);c.strokeStyle=c.fillStyle=col;c.lineWidth=w;
+  c.beginPath();c.moveTo(x0,y0);c.lineTo(x1-Math.cos(a)*Math.min(8,L*.4),y1-Math.sin(a)*Math.min(8,L*.4));c.stroke();if(L<2)return;
+  const h=Math.min(10,L*.5);c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-h*Math.cos(a-.4),y1-h*Math.sin(a-.4));c.lineTo(x1-h*Math.cos(a+.4),y1-h*Math.sin(a+.4));c.closePath();c.fill();}
+const FPOLY=[[.15,.1],[.38,.1],[.38,.42],[.72,.42],[.72,.6],[.38,.6],[.38,.75],[.85,.75],[.85,.93],[.15,.93]];
+function canvasFit(cv,w,h){const r=window.devicePixelRatio||1;cv.width=w*r;cv.height=h*r;cv.style.width=w+'px';cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);return c;}
+function draw2(cv,M,o={}){const W=o.w||200,H=o.h||200,c=canvasFit(cv,W,H),u=o.u||W/3.6,cx=W/2,cy=H/2,P=(x,y)=>[cx+x*u,cy-y*u];
+  c.clearRect(0,0,W,H);c.lineWidth=1;c.strokeStyle=GRID;
+  for(let k=-4;k<=4;k++){c.beginPath();c.moveTo(...P(k,-4));c.lineTo(...P(k,4));c.moveTo(...P(-4,k));c.lineTo(...P(4,k));c.stroke();}
+  c.strokeStyle=AX;c.beginPath();c.moveTo(...P(-4,0));c.lineTo(...P(4,0));c.moveTo(...P(0,-4));c.lineTo(...P(0,4));c.stroke();
+  if(o.ghost!==false){c.fillStyle='rgba(255,255,255,.06)';c.strokeStyle='rgba(255,255,255,.22)';c.setLineDash([3,3]);c.beginPath();FPOLY.forEach((p,i)=>{const q=P(p[0],p[1]);i?c.lineTo(...q):c.moveTo(...q)});c.closePath();c.fill();c.stroke();c.setLineDash([]);}
+  c.strokeStyle='rgba(79,193,176,.18)';for(let k=-3;k<=3;k++){let a=MX.app(M,[k,-3]),b=MX.app(M,[k,3]);c.beginPath();c.moveTo(...P(...a));c.lineTo(...P(...b));c.stroke();a=MX.app(M,[-3,k]);b=MX.app(M,[3,k]);c.beginPath();c.moveTo(...P(...a));c.lineTo(...P(...b));c.stroke();}
+  c.fillStyle='rgba(217,178,95,.28)';c.strokeStyle=GOLD;c.lineWidth=1.6;c.beginPath();FPOLY.forEach((p,i)=>{const q=P(...MX.app(M,p));i?c.lineTo(...q):c.moveTo(...q)});c.closePath();c.fill();c.stroke();
+  const e1=MX.app(M,[1,0]),e2=MX.app(M,[0,1]);arrow(c,cx,cy,...P(...e1),GOLD,2.6);arrow(c,cx,cy,...P(...e2),TEAL,2.6);
+  c.fillStyle=INK;c.beginPath();c.arc(cx,cy,2.5,0,7);c.fill();}
+const CAM={yaw:-0.62,pitch:0.42};
+function proj3(p,o){const a=o.yaw??CAM.yaw,b=o.pitch??CAM.pitch,x1=p[0]*Math.cos(a)-p[1]*Math.sin(a),y1=p[0]*Math.sin(a)+p[1]*Math.cos(a);
+  return {x:o.cx+x1*o.u,y:o.cy-(p[2]*Math.cos(b)-y1*Math.sin(b))*o.u,z:y1*Math.cos(b)+p[2]*Math.sin(b)};}
+const CV=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],CF=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];
+function draw3(cv,M,o={}){const W=o.w||200,H=o.h||200,c=canvasFit(cv,W,H),O={cx:W/2,cy:H*.56,u:o.u||W/5.2,yaw:o.yaw,pitch:o.pitch},P=p=>proj3(p,O);
+  c.clearRect(0,0,W,H);c.lineWidth=1;
+  c.strokeStyle=GRID;for(let k=-2;k<=2;k++){let a=P([k,-2,0]),b=P([k,2,0]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();a=P([-2,k,0]);b=P([2,k,0]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();}
+  [[GOLD,[1,0,0],'x'],[TEAL,[0,1,0],'y'],[CORAL,[0,0,1],'z']].forEach(([col,v,l])=>{const a=P(v.map(x=>-x*2)),b=P(v.map(x=>x*2));c.strokeStyle=AX;c.setLineDash([2,3]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.setLineDash([]);
+    if(o.labels!==false){c.fillStyle='rgba(255,255,255,.45)';c.font='11px Inter,sans-serif';c.fillText(l,b.x+3,b.y-2);}});
+  const V=CV.map(p=>P(MX.app(M,p)));
+  CF.map(f=>({f,z:f.reduce((s,i)=>s+V[i].z,0)/4})).sort((a,b)=>b.z-a.z).forEach(({f})=>{c.beginPath();f.forEach((i,k)=>k?c.lineTo(V[i].x,V[i].y):c.moveTo(V[i].x,V[i].y));c.closePath();
+    c.fillStyle='rgba(217,178,95,.10)';c.fill();c.strokeStyle='rgba(217,178,95,.45)';c.stroke();});
+  const o0=P([0,0,0]);[[GOLD,0],[TEAL,1],[CORAL,2]].map(([col,j])=>({col,p:P(MX.app(M,[0,1,2].map(i=>+(i===j))))})).sort((a,b)=>b.p.z-a.p.z).forEach(({col,p})=>arrow(c,o0.x,o0.y,p.x,p.y,col,2.6));
+  c.fillStyle=INK;c.beginPath();c.arc(o0.x,o0.y,2.5,0,7);c.fill();}
+function drag3(cv,redraw){let d=null;cv.style.cursor='grab';cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!d)return;CAM.yaw-=(e.clientX-d[0])*.01;CAM.pitch=Math.max(-1.3,Math.min(1.3,CAM.pitch+(e.clientY-d[1])*.01));d=[e.clientX,e.clientY];redraw();});
+  cv.addEventListener('pointerup',()=>d=null);}
+// all signed permutation matrices (the 8 positions of a square, the 48 of a cube)
+function signedPerms(n){const perms=n===2?[[0,1],[1,0]]:[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],out=[];
+  perms.forEach(p=>{for(let s=0;s<(1<<n);s++){const M=MX.I(n).map(r=>r.map(()=>0));p.forEach((k,j)=>M[k][j]=(s>>j)&1?-1:1);out.push(M);}});return out;}
+function lerpM(A,t){return A.map((r,i)=>r.map((x,j)=>(1-t)*(i===j?1:0)+t*x));}
+function morph(cv,M,fn,o={},ms=1100){const t0=performance.now();cv._run=(cv._run||0)+1;const id=cv._run;
+  (function f(now){if(cv._run!==id)return;let t=Math.min(1,(now-t0)/ms);t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;fn(cv,lerpM(M,t),o);if(t<1)requestAnimationFrame(f);})(t0);}
+// p orbital lobes (two-lobed dumbbells) drawn along the transformed axes, for the electron link
+function drawP(cv,M,o={}){const W=o.w||220,H=o.h||220,c=canvasFit(cv,W,H),O={cx:W/2,cy:H/2,u:o.u||W/4.6},P=p=>proj3(p,O);c.clearRect(0,0,W,H);
+  [[1,0,0],[0,1,0],[0,0,1]].forEach(v=>{const a=P(v.map(x=>-1.6*x)),b=P(v.map(x=>1.6*x));c.strokeStyle=AX;c.setLineDash([2,3]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.setLineDash([]);});
+  const lobes=[];[[GOLD,0,'x'],[TEAL,1,'y'],[CORAL,2,'z']].forEach(([col,j,l])=>{const v=MX.app(M,[0,1,2].map(i=>+(i===j)));
+    [1,-1].forEach(sg=>{const pts=[];for(let k=0;k<=40;k++){const th=k/40*2*Math.PI,r=Math.abs(Math.cos(th))*1.15;if(Math.cos(th)*sg<0)continue;pts.push(th);}
+      lobes.push({col,sg,v,z:P(v.map(x=>x*sg*.6)).z,l});});});
+  lobes.sort((a,b)=>b.z-a.z).forEach(L=>{const o0=P([0,0,0]),tip=P(L.v.map(x=>x*L.sg*1.25)),dx=tip.x-o0.x,dy=tip.y-o0.y,len=Math.hypot(dx,dy)||1,ang=Math.atan2(dy,dx);
+    c.save();c.translate(o0.x,o0.y);c.rotate(ang);c.beginPath();c.ellipse(len*.5,0,Math.max(len*.5,6),O.u*.26,0,0,7);
+    c.fillStyle=L.sg>0?L.col+'cc':L.col+'44';c.fill();c.strokeStyle=L.col;c.lineWidth=1.2;c.stroke();c.restore();
+    if(L.sg>0){c.fillStyle=INK;c.font='12px Inter,sans-serif';c.fillText('p'+L.l,tip.x+4,tip.y);}});}
+
+(function(){
+const $=s=>document.querySelector(s),R=a=>a[Math.floor(Math.random()*a.length)];
+const pm1=()=>R([0,1,-1]),HALF=[-2,-1,-0.5,0.5,1,2,0,0];
+const LV=[
+ {n:'1 · The 8 positions of a square',dim:2,gen:()=>R(signedPerms(2))},
+ {n:'2 · Any 2×2 with 0, 1, −1',dim:2,gen:()=>[[pm1(),pm1()],[pm1(),pm1()]]},
+ {n:'3 · Stretches, shears and halves',dim:2,gen:()=>{let M;do M=[[R(HALF),R(HALF)],[R(HALF),R(HALF)]];while(Math.abs(MX.det(M))<.25);return M;}},
+ {n:'4 · Two moves in a row (order matters)',dim:2,two:true,gen:()=>R(signedPerms(2).concat([[[1,1],[0,1]],[[1,0],[1,1]],[[2,0],[0,1]],[[1,0],[0,0]]]))},
+ {n:'5 · The 48 positions of a cube',dim:3,gen:()=>R(signedPerms(3))},
+ {n:'6 · Any 3×3 with 0, 1, −1',dim:3,gen:()=>{let M;do M=[[pm1(),pm1(),pm1()],[pm1(),pm1(),pm1()],[pm1(),pm1(),pm1()]];while(MX.det(M)===0);return M;}}];
+let lv=0,mode='find',Q=null,score=0,streak=0,qn=0,tries=0;const N=10;
+const best=()=>+(localStorage.getItem('mg-best-'+lv+mode)||0);
+function newQ(){const L=LV[lv];tries=0;qn++;$('#fb').innerHTML='';$('#fb').className='fb';
+  if(L.two){const A=L.gen(),B=L.gen();Q={A,B,M:MX.mul(B,A)};}else Q={M:L.gen()};
+  $('#qn').textContent=`Question ${qn} of ${N}`;$('#sc').textContent=`Score ${score} · streak ${streak} · best ${best()}`;
+  const dim=L.dim,f=dim===2?draw2:draw3;
+  if(mode==='find'){
+    $('#ask').innerHTML=L.two?`First do <b>A</b>, then do <b>B</b>. Type the single matrix that does both.<div class="two">A = ${MX.html(Q.A)} &nbsp; then &nbsp; B = ${MX.html(Q.B)}</div>`:
+      `Where did the arrows land? Type the matrix that moved the space. <span class="hint">Column 1 = where the <b style="color:${GOLD}">gold</b> arrow went, column 2 = <b style="color:${TEAL}">teal</b>${dim===3?`, column 3 = <b style="color:${CORAL}">coral</b>`:''}.</span>`;
+    const cv=document.createElement('canvas');$('#stage').innerHTML='';$('#stage').appendChild(cv);const o={w:dim===2?340:360,h:dim===2?340:320,u:dim===2?62:undefined};
+    morph(cv,Q.M,f,o,1400);if(dim===3)drag3(cv,()=>f(cv,Q.M,o));
+    $('#inp').innerHTML='<table class="mx big in">'+Q.M.map((r,i)=>'<tr>'+r.map((_,j)=>`<td><input inputmode="decimal" autocomplete="off" data-i="${i}" data-j="${j}"></td>`).join('')+'</tr>').join('')+'</table>'+
+      '<div class="btns"><button id="chk">Check</button><button id="hint" class="ghost">Hint</button><button id="skip" class="ghost">Show answer</button></div>';
+    $('#inp').querySelector('input').focus();$('#inp').querySelectorAll('input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')check();});
+    $('#chk').onclick=check;$('#hint').onclick=hint;$('#skip').onclick=()=>reveal(false);
+  } else {
+    $('#ask').innerHTML=`Which picture shows what this matrix does? ${MX.html(Q.M)}`;$('#inp').innerHTML='';
+    const opts=[Q.M],tryAdd=X=>{if(X&&!opts.some(Y=>MX.eq(X,Y)))opts.push(X);};
+    tryAdd(MX.T(Q.M));tryAdd(Q.M.map(r=>r.map(x=>-x)));tryAdd(Q.M.map(r=>r.slice().reverse()));tryAdd(Q.M.slice().reverse());tryAdd(Q.M.map((r,i)=>r.map((x,j)=>j===0?-x:x)));
+    while(opts.length<4)tryAdd(LV[lv].gen());const four=opts.slice(0,4).sort(()=>Math.random()-.5);
+    $('#stage').innerHTML='<div class="choices"></div>';four.forEach(X=>{const b=document.createElement('button');b.className='choice';const cv=document.createElement('canvas');b.appendChild(cv);
+      $('#stage .choices').appendChild(b);f(cv,X,{w:dim===2?190:200,h:dim===2?190:180,u:dim===2?40:undefined});
+      b.onclick=()=>{if(b.disabled)return;if(MX.eq(X,Q.M)){b.classList.add('ok');good();[...document.querySelectorAll('.choice')].forEach(c=>c.disabled=true);}
+        else{b.classList.add('bad');b.disabled=true;tries++;streak=0;const d=dim===2?describe2(X):describe3(X);$('#fb').className='fb no';
+          $('#fb').innerHTML=`Not that one: that picture is ${MX.html(X)} (${d.name.toLowerCase()}). Look at column 1: the <b style="color:${GOLD}">gold</b> arrow must land at (${Q.M.map(r=>MX.fmt(r[0])).join(', ')}).`;}};});
+  }}
+function read(){const v=[...$('#inp').querySelectorAll('input')].map(x=>MX.parse(x.value));const n=Q.M.length;return [...Array(n)].map((_,i)=>v.slice(i*n,i*n+n));}
+function check(){const A=read();if(A.flat().some(isNaN)){$('#fb').className='fb no';$('#fb').textContent='Fill every box with a number (fractions like 1/2 or −1 are fine).';return;}
+  if(MX.eq(A,Q.M))return good();tries++;streak=0;
+  const wrongCols=Q.M[0].map((_,j)=>Q.M.some((r,i)=>Math.abs(r[j]-A[i][j])>1e-9)?j+1:0).filter(Boolean);
+  const swapped=MX.eq(A,MX.T(Q.M));$('#fb').className='fb no';
+  $('#fb').innerHTML=(swapped?'You wrote the rows as columns. A matrix lists where each arrow lands <b>down a column</b>.':
+    Q.A&&MX.eq(A,MX.mul(Q.A,Q.B))?'That is B then A. Order matters: "A then B" is written B·A, the first move on the right.':
+    `Column${wrongCols.length>1?'s':''} ${wrongCols.join(' and ')} ${wrongCols.length>1?'are':'is'} off.`)+(tries>=3?' <button class="ghost" id="sk2">Show answer</button>':' Try again.');
+  if(tries>=3)$('#sk2').onclick=()=>reveal(false);}
+function hint(){const j=Math.min(tries,Q.M.length-1),col=[GOLD,TEAL,CORAL][j];$('#fb').className='fb';
+  $('#fb').innerHTML=Q.A?'Do it arrow by arrow: push each basis arrow through A, then push the result through B. Or multiply B·A row by column.':
+    `The <b style="color:${col}">${['gold','teal','coral'][j]}</b> arrow started at (${Q.M.map((_,i)=>+(i===j)).join(', ')}) and landed at (${Q.M.map(r=>MX.fmt(r[j])).join(', ')}). That is column ${j+1}.`;tries++;}
+function good(){const pts=tries===0?10:tries===1?6:3;score+=pts+Math.min(streak,5);streak++;if(score>best())localStorage.setItem('mg-best-'+lv+mode,score);
+  const d=LV[lv].dim===2?describe2(Q.M):describe3(Q.M);$('#fb').className='fb yes';
+  $('#fb').innerHTML=`Correct, +${pts+Math.min(streak-1,5)}. ${MX.html(Q.M)} is <b>${d.name.toLowerCase()}</b> (det ${MX.fmt(d.det)}).${LV[lv].dim===3&&MX.orth(Q.M)&&Q.M.flat().every(x=>Math.abs(x)%1===0)?`<br>An electron's p orbitals follow along: ${porbitals(Q.M)}.`:''} <button id="nx">${qn>=N?'See result':'Next'}</button>`;
+  $('#nx').onclick=next;$('#nx').focus();}
+function reveal(){streak=0;const d=LV[lv].dim===2?describe2(Q.M):describe3(Q.M);$('#fb').className='fb';
+  $('#fb').innerHTML=`Answer: ${MX.html(Q.M)} ${d.name.toLowerCase()}. <button id="nx">${qn>=N?'See result':'Next'}</button>`;$('#nx').onclick=next;}
+function next(){if(qn>=N){$('#stage').innerHTML='';$('#inp').innerHTML='';$('#ask').innerHTML=`<h3>Round over: ${score} points</h3><p>Best on this level: ${best()}.</p>`;
+  $('#fb').innerHTML='<button id="again">Play again</button>'+(lv<LV.length-1?' <button id="up" class="ghost">Next level</button>':'');$('#fb').className='fb';
+  $('#again').onclick=start;if($('#up'))$('#up').onclick=()=>{lv++;sync();start();};return;}newQ();}
+function start(){score=0;streak=0;qn=0;newQ();}
+function sync(){$('#lv').innerHTML=LV.map((L,i)=>`<option value="${i}"${i===lv?' selected':''}>${L.n}</option>`).join('');
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));}
+$('#lv').onchange=e=>{lv=+e.target.value;start();};document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;sync();start();});
+sync();start();
+})();
+</script><footer>Matrices in Space &middot; IT Solutions USA. Every matrix, count and electron configuration on this page is computed in your browser and was checked against known values before publishing. <a href="/series/">Series Library</a> &middot; <a href="/">Engineering Notes</a> &middot; <a href="/privacy">Privacy and Terms</a></footer>
+</div></body></html>

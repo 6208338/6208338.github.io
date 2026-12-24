@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.213
+In this part the fourth dimension is time. We see what a four by four matrix does to spacetime, and why it is the language of relativity.
+
+2
+00:00:13.433 --> 00:00:26.148
+In relativity, an event is a place and a moment: t, x, y and z. So the moves of spacetime are four by four matrices acting on four numbers, and this time the fourth number is real, not a bookkeeping trick.
+
+3
+00:00:27.648 --> 00:00:35.349
+We draw time going up and one direction of space across. Light, with its speed set to one, travels along the diagonal lines.
+
+4
+00:00:39.567 --> 00:00:47.567
+A turn in space leaves time alone. Its four by four matrix has a one for time, and the familiar three by three rotation in the corner.
+
+5
+00:00:49.067 --> 00:00:53.568
+It keeps lengths in space: x squared plus y squared plus z squared.
+
+6
+00:00:57.800 --> 00:01:11.069
+Now a new kind of move. A boost says how the same events look to someone moving at a steady speed. For six tenths of the speed of light, the matrix mixes t and x with the numbers one point two five and minus point seven five.
+
+7
+00:01:12.569 --> 00:01:22.233
+Watch the grid. The time axis tips toward a light line, and the space axis tips toward it too. The grid squeezes along one diagonal and stretches along the other.
+
+8
+00:01:23.733 --> 00:01:31.328
+But the light lines do not move. Light has the same speed for everyone, which is Einstein's postulate, built into the matrix.
+
+9
+00:01:35.533 --> 00:01:42.467
+A turn keeps distance. A boost keeps a different quantity: t squared minus x squared, called the spacetime interval.
+
+10
+00:01:43.967 --> 00:01:56.831
+The event at t equal to two, x equal to one, has interval four minus one: three. After the boost it sits at t equal to one point seven five, x equal to minus point two five, and the interval is still three.
+
+11
+00:01:58.331 --> 00:02:07.547
+Events with the same interval lie on a hyperbola, and a boost slides them along it. Turns move points around circles; boosts move them along hyperbolas.
+
+12
+00:02:11.767 --> 00:02:19.681
+The interval comes from one more four by four matrix, the metric, eta: one, minus one, minus one, minus one down the diagonal.
+
+13
+00:02:21.181 --> 00:02:32.253
+A four by four matrix is a Lorentz transformation exactly when it keeps eta: lambda transposed, times eta, times lambda, equals eta. Turns and boosts both pass the test.
+
+14
+00:02:33.753 --> 00:02:39.151
+These signs, one plus and three minus, are the very signs in the rule for Dirac's matrices.
+
+15
+00:02:43.367 --> 00:02:46.033
+Next: the Dirac matrices as geometry.

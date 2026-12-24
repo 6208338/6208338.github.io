@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:04.968
+This is a series about matrices, and about what they do to space.
+
+2
+00:00:06.468 --> 00:00:16.367
+Not as tables of numbers, but as movements: stretching, turning, flipping and slanting. We will end with the four by four matrices of the Dirac equation, and what they mean.
+
+3
+00:00:20.567 --> 00:00:25.345
+Start with a line. One number tells you where you are on it: that is one dimension.
+
+4
+00:00:26.845 --> 00:00:32.157
+A flat plane needs two numbers: how far across, and how far up. That is two dimensions.
+
+5
+00:00:33.657 --> 00:00:37.561
+The room around you needs three: across, forward and up. Three dimensions.
+
+6
+00:00:39.061 --> 00:00:45.440
+Relativity adds a fourth, time. A place together with a moment is an event, and an event needs four numbers.
+
+7
+00:00:49.667 --> 00:00:55.640
+Pick one point and call it the origin. An arrow from the origin to any other point is called a vector.
+
+8
+00:00:57.140 --> 00:01:02.239
+In the plane, the arrow to the point three across and two up is written as a column: three, two.
+
+9
+00:01:03.739 --> 00:01:08.667
+The two numbers are its coordinates: how far to go along x, and how far along y.
+
+10
+00:01:12.867 --> 00:01:19.608
+Two arrows matter more than all the others. i hat points one step along x, and j hat points one step along y.
+
+11
+00:01:21.108 --> 00:01:27.657
+Every arrow in the plane is built from them. Three, two means: three steps of i hat, then two steps of j hat.
+
+12
+00:01:29.157 --> 00:01:35.835
+In three dimensions a third arrow, k hat, points one step up, and every arrow in space is a mix of the three.
+
+13
+00:01:40.067 --> 00:01:45.912
+Arrows can be added: put the second one at the tip of the first, and the sum runs from the start to the end.
+
+14
+00:01:47.412 --> 00:01:54.537
+And they can be stretched: two times an arrow points the same way and is twice as long, and minus one times it points backwards.
+
+15
+00:01:56.037 --> 00:02:02.032
+Adding and stretching are the only two moves of this whole subject. Every matrix is built to respect them.
+
+16
+00:02:06.233 --> 00:02:13.380
+A matrix is a grid of numbers. But the best way to think of it is as a machine: you feed it an arrow, and it gives you back an arrow.
+
+17
+00:02:14.880 --> 00:02:20.171
+It does this to every arrow at once, so it moves the whole plane, and the grid lines move with it.
+
+18
+00:02:21.671 --> 00:02:29.137
+In the next part we see the secret that makes any matrix easy to picture: its columns are simply where i hat and j hat land.
+
+19
+00:02:33.367 --> 00:02:35.799
+Next: a matrix moves the whole plane.

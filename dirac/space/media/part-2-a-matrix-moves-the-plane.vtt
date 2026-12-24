@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:06.739
+In this part we watch a two by two matrix move the plane, and learn to read any matrix at a glance.
+
+2
+00:00:10.967 --> 00:00:16.044
+A matrix can stretch, turn, flip or slant the plane, but it always keeps three things.
+
+3
+00:00:17.544 --> 00:00:19.421
+The origin stays where it is.
+
+4
+00:00:20.921 --> 00:00:22.927
+Straight grid lines stay straight.
+
+5
+00:00:24.427 --> 00:00:28.949
+And lines that were parallel and evenly spaced stay parallel and evenly spaced.
+
+6
+00:00:30.449 --> 00:00:36.636
+Moves that keep these three rules are called linear, and every linear move of the plane is a two by two matrix.
+
+7
+00:00:40.867 --> 00:00:44.493
+Here is the secret. Watch where i hat and j hat go.
+
+8
+00:00:45.993 --> 00:00:50.559
+For this matrix, i hat lands on the point three, one. That is the first column.
+
+9
+00:00:52.059 --> 00:00:55.621
+And j hat lands on one, two. That is the second column.
+
+10
+00:00:57.121 --> 00:01:03.073
+So a matrix is simply a record of where the two basis arrows end up. Everything else follows from that.
+
+11
+00:01:07.300 --> 00:01:12.228
+Take the arrow two, one. It means two steps of i hat plus one step of j hat.
+
+12
+00:01:13.728 --> 00:01:20.363
+After the move it is still two of the new i hat plus one of the new j hat, because the grid lines stay evenly spaced.
+
+13
+00:01:21.863 --> 00:01:35.132
+Two times three, one is six, two. One times one, two is one, two. Add them: six plus one is seven, and two plus two is four. So the answer is seven, four. That is exactly what multiplying a matrix by a vector means.
+
+14
+00:01:39.333 --> 00:01:46.075
+Now we can read any matrix. Two, zero, zero, one and a half stretches x by two and y by one and a half.
+
+15
+00:01:47.575 --> 00:01:54.572
+Zero, one, minus one, zero, read down the columns, sends i hat straight up and j hat to the left: a quarter turn.
+
+16
+00:01:56.072 --> 00:02:02.280
+One, zero, one, one keeps i hat but tips j hat over: a shear, like pushing the top of a deck of cards.
+
+17
+00:02:03.780 --> 00:02:08.175
+And minus one, zero, zero, one sends i hat backwards: a mirror flip.
+
+18
+00:02:12.400 --> 00:02:19.653
+A turn by any angle theta sends i hat to cos theta, sin theta, and j hat to minus sin theta, cos theta.
+
+19
+00:02:21.153 --> 00:02:27.532
+Those two columns are the rotation matrix. Lengths and angles are kept: the grid turns without stretching.
+
+20
+00:02:29.032 --> 00:02:34.109
+It is the matrix that turns a game character, a robot arm, or the camera of a satellite.
+
+21
+00:02:38.333 --> 00:02:40.808
+Next: the determinant, and undoing a move.

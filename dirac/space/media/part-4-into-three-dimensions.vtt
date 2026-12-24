@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.107
+In this part we step up to three dimensions. The same ideas carry over, with a cube in place of a square, and volume in place of area.
+
+2
+00:00:13.333 --> 00:00:19.776
+A three by three matrix moves all of space. Its three columns are where i hat, j hat and k hat land.
+
+3
+00:00:21.276 --> 00:00:26.268
+This one keeps i hat, sends j hat straight up, and sends k hat to minus y.
+
+4
+00:00:27.768 --> 00:00:32.696
+Read the columns and you can already see what it does: a quarter turn about the x axis.
+
+5
+00:00:36.900 --> 00:00:46.500
+A turn about the z axis leaves k hat alone and turns the floor. Its matrix has the two by two rotation in the top corner, and a one on the diagonal for z.
+
+6
+00:00:48.000 --> 00:00:56.832
+A turn about x leaves i hat alone, and a turn about y leaves j hat alone. Every rotation in space can be built from turns like these.
+
+7
+00:00:58.332 --> 00:01:02.321
+The axis of a rotation is the one direction that does not move.
+
+8
+00:01:06.533 --> 00:01:12.955
+A diagonal matrix stretches each axis on its own: here x by one and a half, and z by one half.
+
+9
+00:01:14.455 --> 00:01:18.721
+A shear slides the top of the cube sideways, like a leaning stack of books.
+
+10
+00:01:20.221 --> 00:01:28.989
+And a projection flattens space onto the floor: every point keeps its x and y and loses its height, like a shadow cast by a light straight overhead.
+
+11
+00:01:33.200 --> 00:01:38.149
+In three dimensions the determinant measures volume: how much the unit cube grows.
+
+12
+00:01:39.649 --> 00:01:50.849
+The stretch gives one and a half, times one, times one half: a volume of three quarters. The shear keeps the volume at one. The projection flattens the cube to zero volume, so it cannot be undone.
+
+13
+00:01:52.349 --> 00:02:00.349
+And as in the plane, a negative determinant means space has been turned inside out, the way a mirror turns a right hand into a left hand.
+
+14
+00:02:04.567 --> 00:02:11.692
+Every 3D program uses these matrices: to turn a model, aim a camera, point a telescope, or keep a drone level.
+
+15
+00:02:13.192 --> 00:02:21.000
+But there is one very simple move that no three by three matrix can make. Finding it, and fixing it, leads to four by four matrices.
+
+16
+00:02:25.200 --> 00:02:28.080
+Next: combining moves, and arrows that do not turn.
