@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://ikonstas70.github.io/articles/csr-cloud-lab">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSR Cloud Lab: Ten CCIE Routers on Azure, Driven from iTerm2 — Konstas Engineering Notes</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Ten Cisco CSR1000v routers on one Azure server for CCIE R&amp;S practice: QEMU/KVM, dot1q trunking on Linux bridges, a TFTP management VRF, an iTerm2 console with SEND TO ALL, a control panel, and a stop-when-idle cost model of about $6 a month.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ikonstas70.github.io/articles/csr-cloud-lab">
+<meta property="og:title" content="CSR Cloud Lab: Ten CCIE Routers on Azure, Driven from iTerm2">
+<meta property="og:description" content="Ten Cisco CSR1000v routers on one Azure server for CCIE R&amp;S practice, billed only while you lab, driven from one iTerm2 window.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="/ioannis-portrait.jpg" alt="Ioannis Konstas" style="float:left;width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid hsl(43 45% 56% / .85);box-shadow:0 0 0 4px hsl(43 45% 56% / .12), 0 3px 14px rgb(0 0 0 / .5);margin:0 18px 6px 0;">
+    <a class="brand" href="/">Konstas<em>.</em>Engineering Notes</a>
+    <div class="tagline">Networking &middot; Cybersecurity &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/">Articles</a>
+      <a href="/bgp/">BGP</a>
+      <a href="/data-science/">Data Science</a>
+      <a href="/ethical-hacking/">Ethical Hacking</a>
+      <a href="/index-az">Index</a>
+      <a href="/mitre-attack/">MITRE ATT&amp;CK</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/readings">Readings</a>
+      <a href="/search">Search</a>
+      <a href="/awareness/">Security Awareness</a>
+      <a href="/articles/sentinel-platform">SENTINEL</a>
+      <a href="/stack">Stack</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">CCIE Lab</span>
+    <h1>CSR Cloud Lab: Ten CCIE Routers on Azure, Driven from iTerm2</h1>
+    <p class="meta">Articles &middot; October 2026 &middot; Ioannis Konstas</p>
+
+<blockquote>Ten Cisco CSR1000v routers on a single Azure server, built for CCIE R&amp;S practice. The routers run only while I lab, cost about $6 a month while stopped, and are driven from one iTerm2 window with a console tab per router, a SEND TO ALL bar and a control panel.</blockquote>
+<p>The lab replaces an ESXi host and SuperPuTTY. Everything I relied on there had to survive the move: dot1q subinterfaces on a shared segment, serial consoles on fixed ports, sessions that never idle out, and a TFTP server for configs. The difference is cost: the hardware is rented by the hour and switched off when I stop typing.</p>
+
+<h2 id="architecture">Architecture</h2>
+<figure style="margin:22px 0 28px">
+<svg viewBox="0 0 760 360" role="img" aria-label="Every console runs through SSH to one Azure server" style="width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:hsl(0 0% 6%)" font-family="Inter, -apple-system, sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="hsl(43 45% 56%)"/></marker></defs>
+<text x="24" y="34" font-size="15" font-weight="600" fill="hsl(0 0% 97%)">Every console runs through SSH to one Azure server</text>
+<rect x="24" y="64" width="220" height="92" rx="8" fill="hsl(43 45% 56% / .12)" stroke="hsl(43 45% 56%)" stroke-width="2"/>
+<text x="40" y="88" font-weight="600" fill="hsl(0 0% 97%)">Mac mini (hub)</text>
+<text x="40" y="108" font-size="11.5" fill="hsl(0 0% 85%)">iTerm2: R1–R10 + SEND TO ALL</text>
+<text x="40" y="124" font-size="11.5" fill="hsl(0 0% 85%)">Control panel</text>
+<text x="40" y="140" font-size="11.5" fill="hsl(0 0% 85%)">lab.sh · Azure CLI · tunnel</text>
+<rect x="24" y="240" width="220" height="76" rx="8" fill="none" stroke="hsl(0 0% 40%)"/>
+<text x="40" y="264" font-weight="600" fill="hsl(0 0% 97%)">Laptop</text>
+<text x="40" y="284" font-size="11.5" fill="hsl(0 0% 85%)">Same consoles, same window</text>
+<text x="40" y="300" font-size="11.5" fill="hsl(0 0% 62%)">Takes over any router it opens</text>
+<rect x="340" y="48" width="396" height="288" rx="8" fill="hsl(0 0% 9%)" stroke="hsl(0 0% 30%)"/>
+<text x="356" y="72" font-weight="600" fill="hsl(0 0% 97%)">Azure · one VM (8 vCPU / 32 GB, Ubuntu)</text>
+<rect x="356" y="88" width="364" height="160" rx="8" fill="none" stroke="hsl(0 0% 40%)"/>
+<text x="372" y="112" font-weight="600" fill="hsl(0 0% 97%)">QEMU/KVM: CSR01–CSR10, 3 GB each</text>
+<text x="372" y="132" font-size="11.5" fill="hsl(0 0% 85%)">Serial consoles on localhost ports 2801–2810</text>
+<text x="372" y="148" font-size="11.5" fill="hsl(0 0% 85%)">br-g1: Gi1 trunk, every dot1q VLAN</text>
+<text x="372" y="164" font-size="11.5" fill="hsl(0 0% 85%)">br-g2: Gi2 in VRF MGMT + TFTP server</text>
+<text x="372" y="180" font-size="11.5" fill="hsl(0 0% 85%)">br-g3: Gi3 spare</text>
+<text x="372" y="196" font-size="11.5" fill="hsl(0 0% 85%)">KSM page sharing + swap</text>
+<text x="372" y="232" font-size="11.5" fill="hsl(0 0% 62%)">Firewall: SSH only, key only, listed sources</text>
+<rect x="356" y="264" width="364" height="56" rx="8" fill="none" stroke="hsl(0 0% 40%)"/>
+<text x="372" y="288" font-weight="600" fill="hsl(0 0% 97%)">Golden image in storage</text>
+<text x="372" y="306" font-size="11.5" fill="hsl(0 0% 62%)">Clean CSR 17.3.3 base, kept when the lab is deleted</text>
+<g fill="none" stroke="hsl(43 45% 56%)" stroke-width="1.25"><path d="M244 110H356" marker-end="url(#a)"/><path d="M244 146H340" marker-end="url(#a)"/><path d="M244 278H300V230H356" stroke-dasharray="4 4" marker-end="url(#a)"/></g>
+<text x="300" y="102" text-anchor="middle" font-size="11.5" fill="hsl(0 0% 62%)">SSH tunnel</text>
+<text x="292" y="164" text-anchor="middle" font-size="11.5" fill="hsl(0 0% 62%)">start / stop</text>
+</svg>
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px">Only the Mac mini talks to Azure's control plane. Router consoles are reached only over SSH; nothing on the server listens on the internet except SSH.</figcaption>
+</figure>
+
+<h2 id="server">The server and the routers</h2>
+<p>Each router is a QEMU/KVM guest booted from a thin qcow2 overlay of one golden CSR 17.3.3 image, so ten routers cost one base image plus their own changes. Every guest gets exactly three NICs and its serial console on a local telnet port.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>How it is built</th></tr></thead>
+<tbody>
+<tr><td>Router guest</td><td><code>qemu-system-x86_64 -enable-kvm -machine pc,mem-merge=on -cpu host -smp 1 -m 3072</code>, <code>-nic none</code> plus three explicit NICs, so the interfaces are exactly Gi1–Gi3</td></tr>
+<tr><td>Console</td><td><code>-serial telnet:127.0.0.1:28xx,server,nowait</code>: CSR01 = 2801 … CSR10 = 2810, one session per console</td></tr>
+<tr><td>Gi1 → <code>br-g1</code></td><td>The shared lab segment: every router's dot1q subinterfaces</td></tr>
+<tr><td>Gi2 → <code>br-g2</code></td><td>Management in <code>vrf definition MGMT</code>, a /24 of its own, TFTP server on the host</td></tr>
+<tr><td>Bridges</td><td><code>stp_state 0</code>, <code>mcast_snooping 0</code>, no VLAN filtering: the cloud equivalent of an ESXi vSwitch in promiscuous mode with VLAN 4095</td></tr>
+<tr><td>NICs</td><td><code>virtio-net-pci,ctrl_vlan=off,ctrl_rx=off</code></td></tr>
+<tr><td>Memory</td><td>3 GB per router; KSM merges identical pages across the ten guests (about 13 GB saved); swap as headroom</td></tr>
+</tbody>
+</table></div>
+<figure style="margin:22px 0 28px">
+<svg viewBox="0 0 760 300" role="img" aria-label="All ten routers share one trunk; management rides its own VRF" style="width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:hsl(0 0% 6%)" font-family="Inter, -apple-system, sans-serif" font-size="13">
+<text x="24" y="30" font-size="15" font-weight="600" fill="hsl(0 0% 97%)">All ten routers share one trunk; management rides its own VRF</text>
+<line x1="40" y1="72" x2="726" y2="72" stroke="hsl(43 45% 56%)" stroke-width="3"/>
+<text x="40" y="60" font-size="11.5" fill="hsl(0 0% 62%)">br-g1 · Gi1 802.1Q trunk: every lab VLAN as Gi1.x subinterfaces, one L2 segment</text>
+<line x1="40" y1="190" x2="726" y2="190" stroke="hsl(0 0% 45%)" stroke-width="3"/>
+<line x1="68" y1="72" x2="68" y2="104" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><line x1="68" y1="140" x2="68" y2="190" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><rect x="40" y="104" width="56" height="36" rx="7" fill="hsl(0 0% 9%)" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><text x="68" y="127" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R1</text><line x1="138" y1="72" x2="138" y2="104" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><line x1="138" y1="140" x2="138" y2="190" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><rect x="110" y="104" width="56" height="36" rx="7" fill="hsl(0 0% 9%)" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><text x="138" y="127" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R2</text><line x1="208" y1="72" x2="208" y2="104" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><line x1="208" y1="140" x2="208" y2="190" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><rect x="180" y="104" width="56" height="36" rx="7" fill="hsl(0 0% 9%)" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><text x="208" y="127" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R3</text><line x1="278" y1="72" x2="278" y2="104" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><line x1="278" y1="140" x2="278" y2="190" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><rect x="250" y="104" width="56" height="36" rx="7" fill="hsl(0 0% 9%)" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><text x="278" y="127" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R4</text><line x1="348" y1="72" x2="348" y2="104" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><line x1="348" y1="140" x2="348" y2="190" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><rect x="320" y="104" width="56" height="36" rx="7" fill="hsl(0 0% 9%)" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><text x="348" y="127" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R5</text><line x1="418" y1="72" x2="418" y2="104" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><line x1="418" y1="140" x2="418" y2="190" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><rect x="390" y="104" width="56" height="36" rx="7" fill="hsl(0 0% 9%)" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><text x="418" y="127" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R6</text><line x1="488" y1="72" x2="488" y2="104" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><line x1="488" y1="140" x2="488" y2="190" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><rect x="460" y="104" width="56" height="36" rx="7" fill="hsl(0 0% 9%)" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><text x="488" y="127" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R7</text><line x1="558" y1="72" x2="558" y2="104" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><line x1="558" y1="140" x2="558" y2="190" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><rect x="530" y="104" width="56" height="36" rx="7" fill="hsl(0 0% 9%)" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><text x="558" y="127" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R8</text><line x1="628" y1="72" x2="628" y2="104" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><line x1="628" y1="140" x2="628" y2="190" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><rect x="600" y="104" width="56" height="36" rx="7" fill="hsl(0 0% 9%)" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><text x="628" y="127" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R9</text><line x1="698" y1="72" x2="698" y2="104" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><line x1="698" y1="140" x2="698" y2="190" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><rect x="670" y="104" width="56" height="36" rx="7" fill="hsl(0 0% 9%)" stroke="hsl(43 45% 56%)" stroke-width="1.25"/><text x="698" y="127" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R10</text>
+<text x="40" y="212" font-size="11.5" fill="hsl(0 0% 62%)">br-g2 · Gi2 in VRF MGMT</text>
+<text x="726" y="212" text-anchor="end" font-size="11.5" fill="hsl(0 0% 62%)">br-g3 · Gi3 spare</text>
+<line x1="383" y1="190" x2="383" y2="232" stroke="hsl(0 0% 45%)" stroke-width="1.25"/>
+<rect x="273" y="232" width="220" height="48" rx="8" fill="none" stroke="hsl(0 0% 45%)" stroke-width="1.25"/>
+<text x="383" y="252" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">TFTP server on the lab host</text>
+<text x="383" y="270" text-anchor="middle" font-size="11.5" fill="hsl(0 0% 62%)">synced both ways with a Mac folder</text>
+</svg>
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px"><b>Lab topology.</b> Gi1 of every router sits on one Linux bridge that passes all 802.1Q tags, so any lab can build its own VLANs with subinterfaces. Gi2 lives in a separate management VRF used only for TFTP, so lab routing never touches it.</figcaption>
+</figure>
+<p><strong>The one trap worth knowing:</strong> default virtio NICs filter VLANs in the guest driver. OSPF hellos on a Gi1 subinterface were visible on the bridge with tcpdump, yet no router ever answered. Turning off <code>ctrl_vlan</code> and <code>ctrl_rx</code> passes tagged frames through untouched, exactly as on ESXi.</p>
+<p>A <strong>gold standard</strong> is applied to every router after boot: Gi2 in the MGMT VRF with its address, <code>ip tftp source-interface GigabitEthernet2</code>, <code>exec-timeout 0 0</code> on the console and VTY lines, and <code>no iox</code>, which stops the CSR app-hosting service from spamming the console and saves CPU. The lab configs live on a separate management network, so nothing in a lab can collide with it.</p>
+
+<h2 id="cost">Cost model</h2>
+<p>The design rule is simple: pay for compute only while typing. The server is deallocated, not just shut down, whenever the lab is not in use, which leaves only the disk and the static IP on the bill.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>State</th><th>Approximate cost</th></tr></thead>
+<tbody>
+<tr><td>Server on (8 vCPU / 32 GB)</td><td>$0.38 per hour</td></tr>
+<tr><td>Server off: disk and IP only</td><td>about $6 per month</td></tr>
+<tr><td>Two hours of lab a day</td><td>about $29 per month</td></tr>
+<tr><td>Lab deleted, golden image kept</td><td>a few cents per month</td></tr>
+</tbody>
+</table></div>
+<p>Ten routers cost the same as seven: the bill is for the server, not per router. An <strong>idle auto-stop</strong> watches the bytes received on every console socket; after 55 quiet minutes a notification warns, and at 60 every router runs <code>write memory</code>, the configs are copied home, and the server is deallocated. A daily email reports yesterday's hours and the month to date.</p>
+
+<h2 id="console">The iTerm2 console</h2>
+<p>The console is one iTerm2 window that behaves like SuperPuTTY, with two additions I always wanted. One click on a Dock icon starts the server if needed and opens it.</p>
+<ul>
+<li><strong>A tab per router</strong>, named R1–R10, built from iTerm2 dynamic profiles. Each tab runs a small script that first takes the console over, then connects.</li>
+<li><strong>SEND TO ALL</strong> under every tab: type once and the command reaches every router at the same moment through the iTerm2 Python API (<code>async_send_text</code> to all sessions in parallel). <code>/to 1 3 8</code> narrows the targets.</li>
+<li><strong>Control panel</strong> in the iTerm2 sidebar: a small local web page with a light per router (up, booting, off), start and stop buttons, a server on/off switch, tab navigation, and the cost for today, the month and the credit left.</li>
+<li><strong>Look</strong>: green on black, Menlo 7, no dimming of inactive panes, compact tabs so all ten fit.</li>
+</ul>
+<figure style="margin:22px 0 28px">
+<svg viewBox="0 0 760 170" role="img" aria-label="A console tab reaches its router over one SSH tunnel" style="width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:hsl(0 0% 6%)" font-family="Inter, -apple-system, sans-serif" font-size="13">
+<defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="hsl(43 45% 56%)"/></marker></defs>
+<text x="24" y="34" font-size="15" font-weight="600" fill="hsl(0 0% 97%)">A console tab reaches its router over one SSH tunnel</text>
+<rect x="24" y="64" width="124" height="56" rx="8" fill="none" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><text x="86.0" y="88" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">iTerm2 tab R3</text><text x="86.0" y="106" text-anchor="middle" font-size="11" fill="hsl(0 0% 62%)">telnet localhost:2803</text><path d="M148 92H174" stroke="hsl(43 45% 56%)" stroke-width="1.25" marker-end="url(#c)"/><rect x="174" y="64" width="124" height="56" rx="8" fill="none" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><text x="236.0" y="88" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">SSH tunnel</text><text x="236.0" y="106" text-anchor="middle" font-size="11" fill="hsl(0 0% 62%)">one master, 10 ports</text><path d="M298 92H324" stroke="hsl(43 45% 56%)" stroke-width="1.25" marker-end="url(#c)"/><rect x="324" y="64" width="124" height="56" rx="8" fill="none" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><text x="386.0" y="88" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">Lab server</text><text x="386.0" y="106" text-anchor="middle" font-size="11" fill="hsl(0 0% 62%)">localhost:2803</text><path d="M448 92H474" stroke="hsl(43 45% 56%)" stroke-width="1.25" marker-end="url(#c)"/><rect x="474" y="64" width="124" height="56" rx="8" fill="none" stroke="hsl(0 0% 45%)" stroke-width="1.25"/><text x="536.0" y="88" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">QEMU serial</text><text x="536.0" y="106" text-anchor="middle" font-size="11" fill="hsl(0 0% 62%)">console of CSR03</text><path d="M598 92H624" stroke="hsl(43 45% 56%)" stroke-width="1.25" marker-end="url(#c)"/><rect x="624" y="64" width="124" height="56" rx="8" fill="hsl(43 45% 56% / .12)" stroke="hsl(43 45% 56%)" stroke-width="2"/><text x="686.0" y="88" text-anchor="middle" font-weight="600" fill="hsl(0 0% 97%)">R3</text><text x="686.0" y="106" text-anchor="middle" font-size="11" fill="hsl(0 0% 62%)">R3# prompt</text>
+<text x="24" y="150" font-size="11.5" fill="hsl(0 0% 62%)">Opening a tab first drops any other session on that console, then connects. Nothing but SSH is exposed.</text>
+</svg>
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px"><b>Console path.</b> Router N always answers on port 2800 + N, exactly like the old terminal-server setup.</figcaption>
+</figure>
+<figure style="margin:22px 0 28px;max-width:420px">
+<img alt="Control panel: previous and next router arrows, cost today, this month and credit left, a red SERVER OFF switch, START and STOP buttons, and one row per router CSR01 to CSR10 with start button, status light and stop button" src="/articles/csr-cloud-lab/panel.jpg" width="800" height="432" loading="lazy" style="width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px"><b>Control panel</b> in the iTerm2 sidebar, shown enlarged with the server off: cost line, server switch, start/stop all, and a row per router.</figcaption>
+</figure>
+<p><strong>Console takeover.</strong> A serial console accepts one session. When I open a router from the laptop, the server drops whoever held it (<code>ss -K</code> on that socket) and connects the new session, so a crashed or forgotten session never locks a router.</p>
+
+<h2 id="operations">Operations</h2>
+<ul>
+<li><strong>Daily use</strong>: click the icon, lab, click the server switch off (or let the idle timer do it). Start-up takes about five minutes.</li>
+<li><strong>Persistence</strong>: routers keep whatever they saved with <code>write memory</code>; a full save also copies every running config to TFTP and into an encrypted backup.</li>
+<li><strong>Security</strong>: the server accepts SSH only, by key, from listed sources; consoles listen on the server's loopback; the cloud account uses MFA.</li>
+<li><strong>Backups</strong>: every script and config is kept in a private repository, encrypted with git-crypt, with the key held offline.</li>
+</ul>
+<p><strong>Lessons from the build:</strong> deallocate rather than stop, or the compute keeps billing; any script using <code>set -e</code> must not let a <code>kill</code> of a stale PID abort a shutdown; a tunnel restart drops every console and looks exactly like an idle timeout; and a cloud CLI login protected by MFA eventually expires, so the off switch needs either a fresh sign-in or a scoped service account.</p>
+
+    <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis Konstas; compiled and finalized with AI assistance.</p>
+  </main>
+
+  <footer class="site">
+    <p>&copy; 2026 Ioannis Konstas &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+  </footer>
+</div>
+</body>
+</html>
