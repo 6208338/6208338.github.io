@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.324
+Part two. Reading the Target Before Touching It.
+
+2
+00:00:03.674 --> 00:00:06.511
+Open-source intelligence and passive reconnaissance.
+
+3
+00:00:08.633 --> 00:00:14.799
+You will learn passive versus active recon, what DNS and WHOIS reveal, and how to shrink your own footprint.
+
+4
+00:00:16.900 --> 00:00:19.993
+Footprinting builds a profile of the target before attacking.
+
+5
+00:00:20.343 --> 00:00:25.591
+Passive recon uses third parties and sends nothing to the target, so it is almost invisible.
+
+6
+00:00:25.941 --> 00:00:29.995
+Active recon queries the target directly: faster, but observable.
+
+7
+00:00:30.345 --> 00:00:35.230
+DNS and WHOIS sketch the network; job ads and social media sketch the people.
+
+8
+00:00:37.333 --> 00:00:45.888
+Each source leaks something, and each has a defence: prune DNS, use registrar privacy, remove stale pages, and brief staff on what not to post.
+
+9
+00:00:48.000 --> 00:00:51.648
+You cannot stop the world from looking. You can reduce what it sees.
+
+10
+00:00:51.998 --> 00:00:55.646
+Footprint yourself continuously, before an adversary does it for you.

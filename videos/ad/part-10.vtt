@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.812
+Part ten. Stealing a Logged-In Session.
+
+2
+00:00:03.162 --> 00:00:05.914
+Tokens, cookies and the authenticated state.
+
+3
+00:00:08.033 --> 00:00:12.428
+You will learn how sessions are stolen and forged, and how to defend them end to end.
+
+4
+00:00:14.533 --> 00:00:20.379
+After login, the server issues a session token: a cookie that says this person already authenticated.
+
+5
+00:00:20.729 --> 00:00:26.361
+Hold that token and you are the user, no password needed, and multi-factor is already behind you.
+
+6
+00:00:26.711 --> 00:00:33.281
+Tokens are stolen by sniffing, by cross-site scripting, or forced by fixation; weak IDs can simply be guessed.
+
+7
+00:00:33.631 --> 00:00:37.813
+The attacker inherits the victim's privileges for as long as the token is valid.
+
+8
+00:00:39.933 --> 00:00:46.675
+The defences: long random tokens, TLS, and cookies marked HttpOnly, Secure and SameSite.
+
+9
+00:00:48.800 --> 00:00:54.069
+Regenerate the session ID on login to defeat fixation, and expire sessions promptly.
+
+10
+00:00:54.419 --> 00:00:58.899
+For high-value actions, demand a fresh check: the token alone should not be enough.

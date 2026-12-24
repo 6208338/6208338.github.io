@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.132
+Phase ten, the final phase: wireless.
+
+2
+00:00:03.482 --> 00:00:09.434
+This is the one surface a wired lab cannot reach, so we cover the technique and the detection that answers it.
+
+3
+00:00:11.567 --> 00:00:13.999
+Wireless attacks go after the air itself.
+
+4
+00:00:14.349 --> 00:00:22.114
+Capturing the handshake a device uses to join a network, cracking the key offline, or standing up a rogue access point to lure clients.
+
+5
+00:00:22.464 --> 00:00:26.240
+Our lab has no radio to capture with, so this is a concept tour.
+
+6
+00:00:28.367 --> 00:00:34.127
+The tools are familiar — capture the handshake, crack it against a word list, or run an evil-twin access point.
+
+7
+00:00:34.477 --> 00:00:38.658
+But all of them need a monitor-mode adapter, and our virtual machine has none.
+
+8
+00:00:39.008 --> 00:00:41.909
+So here the technique stands in for the demonstration.
+
+9
+00:00:44.033 --> 00:00:47.127
+The detection angle is different from everything before it.
+
+10
+00:00:47.477 --> 00:00:52.554
+Wireless attacks live below the IP layer, so a normal network sensor is blind to them.
+
+11
+00:00:52.904 --> 00:01:01.757
+A wireless intrusion system watches the radio — for deauthentication floods, for access points that should not exist, for clients joining the wrong network.
+
+12
+00:01:03.867 --> 00:01:05.147
+Three takeaways.
+
+13
+00:01:05.497 --> 00:01:09.337
+Wireless attacks target the air, beneath the layer most sensors watch.
+
+14
+00:01:09.687 --> 00:01:14.508
+Capturing a handshake usually means forcing a disconnect first — and that is detectable.
+
+15
+00:01:14.858 --> 00:01:19.893
+Watch the radio, not just the wire. That closes the SENTINEL detection-coverage series.

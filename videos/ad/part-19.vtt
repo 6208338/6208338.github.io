@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.663
+Part nineteen. Absorbing the Flood.
+
+2
+00:00:03.013 --> 00:00:05.295
+Denial of service and resilient design.
+
+3
+00:00:07.400 --> 00:00:13.245
+You will distinguish DoS from DDoS, learn the three attack families, and plan detection and response.
+
+4
+00:00:15.367 --> 00:00:19.697
+Denial of service attacks availability: it makes a service unusable.
+
+5
+00:00:20.047 --> 00:00:26.319
+A distributed attack uses thousands of compromised machines, a botnet, so it is bigger and harder to block.
+
+6
+00:00:26.669 --> 00:00:35.352
+Volumetric attacks fill the pipe; protocol attacks exhaust state like a SYN flood; application attacks force costly work with cheap requests.
+
+7
+00:00:35.702 --> 00:00:41.014
+The distributed and application kinds are built to look like normal traffic from everywhere at once.
+
+8
+00:00:43.133 --> 00:00:50.280
+The counters are layered: scrubbing upstream, SYN cookies and rate limits at the edge, autoscaling, and anomaly detection.
+
+9
+00:00:52.400 --> 00:00:57.008
+You cannot just block the attacker. You must absorb the flood and scale faster than they do.
+
+10
+00:00:57.358 --> 00:01:01.091
+Arrange scrubbing and a rehearsed plan before the attack, not during it.

@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.351
+From IT Solutions USA, this is the SENTINEL Detection Coverage series.
+
+2
+00:00:05.701 --> 00:00:07.365
+Phase one: reconnaissance.
+
+3
+00:00:07.715 --> 00:00:11.917
+We map a hardened host from the inside, and we watch what the defender sees.
+
+4
+00:00:14.033 --> 00:00:16.743
+Reconnaissance is the attacker’s very first move.
+
+5
+00:00:17.093 --> 00:00:21.829
+Before spending effort on a target, you find out which services it actually exposes.
+
+6
+00:00:22.179 --> 00:00:28.472
+We do three things: check whether the host is alive, discover which ports are open, and fingerprint whatever is listening.
+
+7
+00:00:30.600 --> 00:00:37.299
+First, a simple ping. The host answers nothing — every packet is dropped, so we tell our scanner to skip the liveness check.
+
+8
+00:00:37.649 --> 00:00:40.486
+Then a full sweep of all sixty-five thousand ports.
+
+9
+00:00:40.836 --> 00:00:48.580
+Only five come back open, and each one is tcp-wrapped: the connection completes, then the service closes before it says a single word.
+
+10
+00:00:48.930 --> 00:00:55.309
+Every other port — more than sixty-five thousand of them — is silently filtered. This is a well-defended perimeter.
+
+11
+00:00:57.433 --> 00:01:01.209
+Here is the detection angle, and it is the whole point of this series.
+
+12
+00:01:01.559 --> 00:01:06.274
+One source touching hundreds of ports in seconds is the classic port-scan signature.
+
+13
+00:01:06.624 --> 00:01:14.155
+A scan detector like Snort or Suricata flags the sweep; Wazuh correlates the burst of denied connections from the firewall log.
+
+14
+00:01:14.505 --> 00:01:17.918
+The host survived the scan — but the scan was never invisible.
+
+15
+00:01:20.033 --> 00:01:21.313
+Three takeaways.
+
+16
+00:01:21.663 --> 00:01:26.911
+Filtered is not closed. A host that stays quiet makes an attacker’s first move expensive.
+
+17
+00:01:27.261 --> 00:01:33.299
+tcp-wrapped services deny fingerprinting entirely — the handshake completes, but nothing is revealed.
+
+18
+00:01:33.649 --> 00:01:39.857
+And detecting the attempt matters as much as surviving it. In phase two, we turn the vulnerability scanner loose.

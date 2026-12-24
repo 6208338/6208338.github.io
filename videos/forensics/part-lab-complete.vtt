@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.900
+This is the whole case, worked end to end, in one terminal.
+
+2
+00:00:04.250 --> 00:00:08.879
+Every command is real, and every line of output is what the lab actually returned.
+
+3
+00:00:11.000 --> 00:00:13.581
+We begin by proving the evidence is intact.
+
+4
+00:00:13.931 --> 00:00:20.267
+The image’s sha-256 matches its stored hash: O K. Nothing we do from here changes it.
+
+5
+00:00:20.617 --> 00:00:25.801
+The partition map shows one Linux file system, starting at sector two thousand and forty-eight.
+
+6
+00:00:26.151 --> 00:00:29.053
+That offset feeds every Sleuth Kit command that follows.
+
+7
+00:00:29.403 --> 00:00:32.880
+Walking the file system, the suspicious files surface at once.
+
+8
+00:00:33.230 --> 00:00:40.206
+A hidden ledger, an authorized-keys file that should not be interesting, the shell history, the auth log, and a browser database.
+
+9
+00:00:40.556 --> 00:00:47.532
+Two deleted entries remain as orphans, but ext4 has zeroed their pointers, so reading them returns zero bytes.
+
+10
+00:00:47.882 --> 00:00:52.106
+A raw keyword search still locates the hidden ledger at a known byte offset.
+
+11
+00:00:52.456 --> 00:00:57.470
+We hash every file, so each one can be proven unchanged or matched against a known set.
+
+12
+00:00:57.820 --> 00:01:04.390
+Now the story. The authentication log shows three failures in eleven seconds, then a success from the same address.
+
+13
+00:01:04.740 --> 00:01:08.858
+Eighty-five seconds later that account reads the shadow file as root.
+
+14
+00:01:09.208 --> 00:01:15.992
+The browser history, time-stamped, lines up with it: a payload pulled at nine past, a paste site opened at fifteen past.
+
+15
+00:01:16.342 --> 00:01:18.902
+That is the download, and the way the data left.
+
+16
+00:01:19.252 --> 00:01:24.820
+The shell history was cleared with history minus c, but that only clears memory, not the file on disk.
+
+17
+00:01:25.170 --> 00:01:29.906
+Recovered, it spells out the attack: fetch, copy out to the attacker, delete the original.
+
+18
+00:01:30.256 --> 00:01:34.053
+A planted SSH key would have let them back in without a password at all.
+
+19
+00:01:34.403 --> 00:01:41.592
+Every source — files, logs, the ssh daemon — collapses into one timeline of thirty-seven events on a single clock.
+
+20
+00:01:41.942 --> 00:01:47.766
+And a manifest hashes all of it, so another analyst can reproduce every step and reach the same conclusion.
+
+21
+00:01:49.867 --> 00:01:54.432
+One address, one tight window, corroborated by four independent artifacts.
+
+22
+00:01:54.782 --> 00:02:00.094
+That is a digital forensic investigation, from a sealed image to a report that holds up.

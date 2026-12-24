@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.449
+Before the files, there is a map.
+
+2
+00:00:02.799 --> 00:00:05.935
+The partition table says where each volume starts and ends.
+
+3
+00:00:08.067 --> 00:00:10.499
+We read that map to find our one partition.
+
+4
+00:00:10.849 --> 00:00:14.923
+It is a Linux file system beginning at sector two thousand and forty-eight.
+
+5
+00:00:15.273 --> 00:00:18.409
+That starting offset is the key to everything that follows.
+
+6
+00:00:18.759 --> 00:00:22.087
+Give it to the next tools and they look in exactly the right place.
+
+7
+00:00:24.200 --> 00:00:26.397
+Skip the map and you read the wrong bytes.
+
+8
+00:00:26.747 --> 00:00:30.097
+One number — the offset — keeps the whole examination honest.

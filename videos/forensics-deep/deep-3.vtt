@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.644
+This deep dive is about what can and cannot be recovered.
+
+2
+00:00:03.994 --> 00:00:08.559
+In this case the deleted content is gone, and we will show exactly how we know.
+
+3
+00:00:10.667 --> 00:00:15.787
+Minus d lists only deleted entries. There are two, inodes 19 and 28.
+
+4
+00:00:16.137 --> 00:00:18.675
+Their names are gone. Only the entries remain.
+
+5
+00:00:20.800 --> 00:00:30.293
+Inode 19 is not allocated. Its size is zero, it has no links, and under Direct Blocks there is nothing. The file system cleared the pointers to its data.
+
+6
+00:00:30.643 --> 00:00:41.566
+The times survive, though. It was last modified on the fifteenth of November at 14:02. The Deleted line is when the entry was removed, here the moment the lab image was built.
+
+7
+00:00:43.667 --> 00:00:46.440
+Reading inode 19 returns zero bytes.
+
+8
+00:00:46.790 --> 00:00:50.374
+With no pointers, the file system cannot say where the data was.
+
+9
+00:00:52.500 --> 00:01:02.057
+A raw search ignores the file system altogether. It finds the ledger text at byte 141,565,952.
+
+10
+00:01:02.407 --> 00:01:12.989
+That byte is in block 34306, the same block istat reported for the live hidden file. So this hit is the live file, not recovered deleted data.
+
+11
+00:01:15.100 --> 00:01:17.703
+The deleted document contained the word Falcon.
+
+12
+00:01:18.053 --> 00:01:23.599
+Counting matches for it across the whole image gives zero. Its content is not on this disk any more.
+
+13
+00:01:25.700 --> 00:01:30.201
+A carving tool was also run over the whole image, looking for known file types.
+
+14
+00:01:30.551 --> 00:01:34.626
+Its own audit log ends with the result: zero files extracted.
+
+15
+00:01:36.733 --> 00:01:39.848
+The file command identifies a file by its content.
+
+16
+00:01:40.198 --> 00:01:47.473
+The picture called vacation dot j p g is reported as plain text. The browser history is a SQLite database.
+
+17
+00:01:49.600 --> 00:01:54.421
+A hex dump shows why. The first bytes of the so-called photo are readable words.
+
+18
+00:01:54.771 --> 00:01:57.929
+A real JPEG begins with the bytes F F, D 8.
+
+19
+00:02:00.033 --> 00:02:04.236
+Compare the database. It begins with the words SQLite format 3.
+
+20
+00:02:04.586 --> 00:02:09.066
+That fixed opening is a file signature, and it is what the file command reads.
+
+21
+00:02:11.167 --> 00:02:18.399
+hashdeep writes the size, the MD5, the SHA-256 and the name of every file under a folder.
+
+22
+00:02:18.749 --> 00:02:24.317
+That list can be compared against sets of known files, to set aside the ordinary and flag the known bad.
+
+23
+00:02:26.433 --> 00:02:30.935
+Two files were deleted, and three different methods agree that their content is gone.
+
+24
+00:02:31.285 --> 00:02:34.357
+What a file is comes from its bytes, never from its name.

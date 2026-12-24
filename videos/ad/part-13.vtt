@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.217
+Part thirteen. When Input Rewrites the Query.
+
+2
+00:00:03.567 --> 00:00:06.170
+Injection, from first quote to full database.
+
+3
+00:00:08.300 --> 00:00:13.911
+You will learn how injection works, its in-band, blind and error-based variants, and the definitive fix.
+
+4
+00:00:16.033 --> 00:00:21.111
+SQL injection happens when input is concatenated straight into a database query.
+
+5
+00:00:21.461 --> 00:00:27.946
+The input then changes the query's meaning: a login that is always true, or a UNION that returns other tables.
+
+6
+00:00:28.296 --> 00:00:37.000
+In-band injection shows results directly; error-based leaks through messages; blind injection infers data from boolean responses or timing.
+
+7
+00:00:37.350 --> 00:00:41.211
+A single injectable parameter can expose an entire database.
+
+8
+00:00:43.333 --> 00:00:49.371
+The one true fix is the parameterised query: the structure is fixed, so input can only ever be data.
+
+9
+00:00:51.500 --> 00:00:56.663
+Validation and least-privilege database accounts add depth, and a firewall is a backstop.
+
+10
+00:00:57.013 --> 00:01:01.023
+But the parameterised query is the control that actually closes the hole.

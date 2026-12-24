@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.025
+Sometimes you cannot take the machine away.
+
+2
+00:00:03.375 --> 00:00:06.298
+Then you collect what matters from it while it is still running.
+
+3
+00:00:08.400 --> 00:00:12.155
+The order is deliberate: the facts that change fastest come first.
+
+4
+00:00:12.505 --> 00:00:16.195
+Who is logged in, and from where. What is listening on the network.
+
+5
+00:00:16.545 --> 00:00:20.492
+What is running, including one process with a name nobody recognises.
+
+6
+00:00:20.842 --> 00:00:25.151
+Each answer goes straight into a file, and every file is hashed before we leave.
+
+7
+00:00:27.267 --> 00:00:31.171
+Live triage changes the machine a little, and we accept that knowingly.
+
+8
+00:00:31.521 --> 00:00:35.894
+What makes it defensible is the record: each command, its output, and a hash.

@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.239
+An attacker who knows a little will try to clean up.
+
+2
+00:00:03.589 --> 00:00:07.642
+The last command in this session was history minus c — clear the shell history.
+
+3
+00:00:09.767 --> 00:00:13.628
+But that clears the copy in memory, not the file already written to disk.
+
+4
+00:00:13.978 --> 00:00:16.389
+We recover it, and it reads like a confession.
+
+5
+00:00:16.739 --> 00:00:23.011
+Pull down a payload, make it runnable, copy a sensitive file out to the attacker’s address, then delete the original.
+
+6
+00:00:23.361 --> 00:00:26.134
+The attempt to erase is itself part of the record.
+
+7
+00:00:28.267 --> 00:00:30.677
+Anti-forensics rarely erases cleanly.
+
+8
+00:00:31.027 --> 00:00:34.185
+What survives usually tells you exactly what they wanted gone.

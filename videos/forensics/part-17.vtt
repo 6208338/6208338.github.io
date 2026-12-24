@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.857
+Disks hold what was stored. The network holds what was said.
+
+2
+00:00:05.967 --> 00:00:08.825
+We open a saved capture and sort it by protocol.
+
+3
+00:00:09.175 --> 00:00:14.039
+Name lookups, T C P sessions, a little neighbour discovery and address resolution.
+
+4
+00:00:14.389 --> 00:00:19.168
+Then we pull the DNS queries — the names the host asked for before it connected anywhere.
+
+5
+00:00:19.518 --> 00:00:22.675
+Each one is a destination the machine intended to reach.
+
+6
+00:00:24.800 --> 00:00:27.339
+Packets do not forget, and they do not embellish.
+
+7
+00:00:27.689 --> 00:00:31.145
+They record intent in the plainest form the investigation has.

@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.876
+Part eleven. The Platform Under the App.
+
+2
+00:00:03.226 --> 00:00:05.807
+Web servers, defaults and misconfiguration.
+
+3
+00:00:07.933 --> 00:00:12.093
+You will separate server flaws from application flaws, and harden the platform.
+
+4
+00:00:14.200 --> 00:00:18.445
+This part attacks the web server itself, not the application running on it.
+
+5
+00:00:18.795 --> 00:00:25.558
+A server falls to misconfiguration, missing patches, exposed admin interfaces, and leftover default content.
+
+6
+00:00:25.908 --> 00:00:32.927
+Directory listing exposes hidden files; default apps ship with known credentials; traversal escapes the web root.
+
+7
+00:00:33.277 --> 00:00:37.714
+Attackers fingerprint the version and cross-reference it against public vulnerabilities.
+
+8
+00:00:39.833 --> 00:00:46.169
+The hardening is concrete: disable listing, remove defaults, suppress banners, restrict methods, and patch on a clock.
+
+9
+00:00:48.300 --> 00:00:52.865
+Server flaws and application flaws are separate problems, and both must be fixed.
+
+10
+00:00:53.215 --> 00:00:55.605
+Then scan yourself the way an attacker would.

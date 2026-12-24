@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.452
+An email shows you a friendly name and a subject.
+
+2
+00:00:03.802 --> 00:00:07.002
+Underneath, it carries a record of every server it passed through.
+
+3
+00:00:09.133 --> 00:00:14.360
+This is a separate sample message, built for the lab. We read its Received chain from the bottom up.
+
+4
+00:00:14.710 --> 00:00:18.891
+Each relay stamped the hop before it, so the last line is the true origin.
+
+5
+00:00:19.241 --> 00:00:22.441
+Here it traces past a relay back to a single workstation.
+
+6
+00:00:22.791 --> 00:00:25.778
+That first-hop address is where the message really began.
+
+7
+00:00:27.900 --> 00:00:30.759
+The From line is a claim. The headers are a receipt.
+
+8
+00:00:31.109 --> 00:00:33.157
+When they disagree, the receipt wins.

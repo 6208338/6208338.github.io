@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.711
+Open V M S tutorials, part two. Files and directories.
+
+2
+00:00:05.061 --> 00:00:10.458
+Everything in this part was typed at the dollar prompt of the lab, and the output you see is what it printed.
+
+3
+00:00:12.567 --> 00:00:17.281
+We start by making a subdirectory called lab, and moving into it with set default.
+
+4
+00:00:17.631 --> 00:00:24.501
+Show default confirms where we are. Notice the V M S form: a device, then the directory in square brackets.
+
+5
+00:00:24.851 --> 00:00:29.971
+To make a file, we open it for writing under a logical name, write three records, and close it.
+
+6
+00:00:30.321 --> 00:00:33.393
+Type prints it back: three lines, in the order we wrote them.
+
+7
+00:00:35.500 --> 00:00:41.729
+Here is the habit that surprises newcomers. V M S never overwrites a file. It writes a new version.
+
+8
+00:00:42.079 --> 00:00:46.005
+Copying notes onto itself gives us version two beside version one.
+
+9
+00:00:46.355 --> 00:00:49.277
+Purge removes the older versions and keeps the newest.
+
+10
+00:00:49.627 --> 00:00:53.531
+Protection is set for four classes: system, owner, group and world.
+
+11
+00:00:53.881 --> 00:00:58.340
+We give the world read access, and directory slash protection shows the result.
+
+12
+00:01:00.467 --> 00:01:03.688
+Search finds a string in a file, and prints the matching record.
+
+13
+00:01:04.038 --> 00:01:08.006
+Sort writes a new file with the records in order: alpha, beta, gamma.
+
+14
+00:01:08.356 --> 00:01:12.623
+And differences compares the two, listing each file and the lines that changed.
+
+15
+00:01:14.733 --> 00:01:19.405
+Dump shows the file as it sits on disk, in hexadecimal with the text beside it.
+
+16
+00:01:19.755 --> 00:01:26.454
+You can see the record lengths stored in front of each line. That is R M S, the record management services, at work.
+
+17
+00:01:26.804 --> 00:01:31.604
+Backup packs files into a save set, and backup slash list reads the save set back.
+
+18
+00:01:33.733 --> 00:01:35.205
+Three things to remember.
+
+19
+00:01:35.555 --> 00:01:41.059
+Every file has a version number. Saving creates a new version, and purge removes the old ones.
+
+20
+00:01:41.409 --> 00:01:45.569
+Protection has four classes, each with read, write, execute and delete.
+
+21
+00:01:45.919 --> 00:01:50.890
+And open, write and close work through a logical name, which is the subject of the next part.
+
+22
+00:01:53.000 --> 00:01:58.397
+In the next part: logical names, the idea that makes V M S file handling so flexible.

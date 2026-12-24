@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.135
+This deep dive reads three sources the intruder left behind.
+
+2
+00:00:04.485 --> 00:00:09.541
+The authentication log, the browser history, and one small file in the user’s home folder.
+
+3
+00:00:11.667 --> 00:00:17.640
+The log has five lines. Each has a time, the program that wrote it with its process number, and a message.
+
+4
+00:00:17.990 --> 00:00:22.577
+Three failed passwords for j smith arrive from one address, a few seconds apart.
+
+5
+00:00:24.700 --> 00:00:29.308
+Pulling out the source address and counting shows all three failures came from the same place.
+
+6
+00:00:29.658 --> 00:00:33.626
+On a real server this one line usually separates noise from an attack.
+
+7
+00:00:35.733 --> 00:00:39.957
+At 02:11:15 a password is accepted from that address.
+
+8
+00:00:40.307 --> 00:00:50.483
+At 02:12:40, eighty-five seconds later, sudo records j smith running cat on the shadow file as root. That file holds every account’s password hash.
+
+9
+00:00:52.600 --> 00:00:57.485
+The browser history is a SQLite database, so we ask it for its own structure first.
+
+10
+00:00:57.835 --> 00:01:01.526
+One table, called urls, with an address, a title and a visit time.
+
+11
+00:01:03.633 --> 00:01:07.665
+Four visits, sorted by time. News the morning before, then webmail.
+
+12
+00:01:08.015 --> 00:01:13.221
+Then, on the night of the break-in, a file called payload from a bad site, and a paste site.
+
+13
+00:01:15.333 --> 00:01:19.451
+Narrowing the query to after two in the morning leaves the two visits that matter.
+
+14
+00:01:19.801 --> 00:01:23.534
+The download is about a minute before the first failed password in the log.
+
+15
+00:01:25.667 --> 00:01:29.720
+The user’s dot s s h folder holds one file, authorized keys.
+
+16
+00:01:30.070 --> 00:01:33.654
+Its date is the eighteenth of November at 02:16.
+
+17
+00:01:35.767 --> 00:01:38.689
+It contains one key, labelled intruder at evil.
+
+18
+00:01:39.039 --> 00:01:44.223
+Whoever holds the matching private key can log in as this user with no password at all.
+
+19
+00:01:46.333 --> 00:01:51.667
+One more Linux habit. Files whose names begin with a dot do not appear in an ordinary listing.
+
+20
+00:01:52.017 --> 00:01:56.305
+With minus a they do: here, a hidden ledger beside the ordinary documents.
+
+21
+00:01:58.433 --> 00:02:04.343
+The log gives the break-in, the browser gives the download and the paste site, and the key gives the way back in.
+
+22
+00:02:04.693 --> 00:02:08.447
+Each one carries a time, which is what the next deep dive puts in order.

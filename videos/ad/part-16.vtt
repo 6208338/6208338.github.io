@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.708
+Part sixteen. Things That Were Never Meant to Be Online.
+
+2
+00:00:04.058 --> 00:00:06.447
+Embedded, industrial and building systems.
+
+3
+00:00:08.567 --> 00:00:14.199
+You will understand why these devices are uniquely exposed, their weaknesses, and how to defend them.
+
+4
+00:00:16.300 --> 00:00:24.236
+Cameras and sensors, and the industrial systems behind power and water, are computers built for function and longevity, not security.
+
+5
+00:00:24.586 --> 00:00:29.941
+Many cannot be patched, run for decades, and speak protocols that assume a trusted private wire.
+
+6
+00:00:30.291 --> 00:00:36.093
+Default credentials are endemic, firmware is stale, and many protocols have no authentication at all.
+
+7
+00:00:36.443 --> 00:00:42.502
+A compromised web server leaks data; a compromised controller can stop a turbine or open a valve.
+
+8
+00:00:44.633 --> 00:00:52.313
+So segmentation is the primary control: isolate these devices, change defaults, and monitor their quiet, predictable networks.
+
+9
+00:00:54.433 --> 00:00:59.404
+In operational technology, safety and availability outrank confidentiality.
+
+10
+00:00:59.754 --> 00:01:03.487
+And a control system should never be exposed directly to the internet.

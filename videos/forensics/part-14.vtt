@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.516
+A running program can call itself anything it likes.
+
+2
+00:00:05.633 --> 00:00:07.660
+This one calls itself lab beacon.
+
+3
+00:00:08.010 --> 00:00:13.834
+But the link the kernel keeps to its real program says otherwise: it is an ordinary system tool, renamed.
+
+4
+00:00:14.184 --> 00:00:18.920
+The same name and process number turn up again in the memory capture taken a minute later.
+
+5
+00:00:19.270 --> 00:00:26.225
+That is as far as this lab goes. Finding code injected into another process needs deeper tooling than this capture allowed.
+
+6
+00:00:28.333 --> 00:00:30.424
+Trust the kernel’s record over the label.
+
+7
+00:00:30.774 --> 00:00:32.886
+And say plainly where your tools stopped.

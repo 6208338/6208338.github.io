@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.836
+The first rule of forensics is also the hardest to keep.
+
+2
+00:00:04.186 --> 00:00:07.407
+Do nothing to the evidence that you cannot undo or explain.
+
+3
+00:00:09.533 --> 00:00:11.944
+We lay out the case the same way every time.
+
+4
+00:00:12.294 --> 00:00:17.627
+A folder for the sealed evidence, one for working copies, one for output, one for the report.
+
+5
+00:00:17.977 --> 00:00:22.991
+The disk is a five-hundred-megabyte Linux drive from a host we believe was broken into.
+
+6
+00:00:23.341 --> 00:00:27.394
+We image it once, hash it, and from here on never touch the original again.
+
+7
+00:00:29.500 --> 00:00:32.764
+Separation and a copy are what make the rest defensible.
+
+8
+00:00:33.114 --> 00:00:36.549
+If a step cannot be repeated, it does not belong in the report.

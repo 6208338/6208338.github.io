@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.135
+Phase two of the SENTINEL series: vulnerability scanning.
+
+2
+00:00:04.485 --> 00:00:09.690
+We take the open ports from phase one and ask whether any of them can actually be exploited.
+
+3
+00:00:11.800 --> 00:00:14.872
+A vulnerability scan goes beyond which ports are open.
+
+4
+00:00:15.222 --> 00:00:18.635
+It runs scripted checks for known weaknesses against each service.
+
+5
+00:00:18.985 --> 00:00:24.489
+We aim nmap’s vulnerability scripts at all five open ports — and no root access is needed.
+
+6
+00:00:26.600 --> 00:00:29.651
+The scanner launches more than a hundred vulnerability scripts.
+
+7
+00:00:30.001 --> 00:00:32.753
+But every one of the five ports is tcp-wrapped.
+
+8
+00:00:33.103 --> 00:00:37.348
+The handshake completes, then the service closes before a single probe can land.
+
+9
+00:00:37.698 --> 00:00:39.981
+The result: no vulnerabilities found.
+
+10
+00:00:42.100 --> 00:00:43.849
+Here is the detection angle.
+
+11
+00:00:44.199 --> 00:00:46.610
+Finding nothing does not mean sending nothing.
+
+12
+00:00:46.960 --> 00:00:54.512
+Those hundred-plus probes carry recognisable CVE and protocol signatures that an intrusion sensor logs even when they fail.
+
+13
+00:00:54.862 --> 00:00:57.315
+Silence from the target, noise on the wire.
+
+14
+00:00:59.433 --> 00:01:00.713
+Three takeaways.
+
+15
+00:01:01.063 --> 00:01:03.837
+A scanner is only as good as the surface it can reach.
+
+16
+00:01:04.187 --> 00:01:10.011
+When services refuse to talk, even a full sweep comes back empty — and that is a defensive win.
+
+17
+00:01:10.361 --> 00:01:16.334
+But the attempt is loud, and loud is detectable. In phase three, we bring out the exploitation framework.

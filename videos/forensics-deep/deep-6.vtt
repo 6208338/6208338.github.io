@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.031
+This deep dive was run on the lab machine itself, not on the intrusion case.
+
+2
+00:00:05.381 --> 00:00:09.903
+It covers live triage, a memory capture, and what could and could not be read from it.
+
+3
+00:00:12.033 --> 00:00:17.793
+Triage starts with sessions. Two logins by the analyst account, both from the same private address.
+
+4
+00:00:18.143 --> 00:00:21.002
+The first two lines are the machine’s own boot records.
+
+5
+00:00:23.133 --> 00:00:28.765
+Next, sockets: what is listening, over T C P and U D P, and which process owns each one.
+
+6
+00:00:29.115 --> 00:00:38.225
+One service accepts connections from the network: s s h d, on port 22. The name resolver listens only on the machine’s own loopback address.
+
+7
+00:00:40.333 --> 00:00:43.277
+Then processes, newest last, with their start times.
+
+8
+00:00:43.627 --> 00:00:47.681
+Among the triage script’s own commands is one that calls itself lab beacon.
+
+9
+00:00:49.800 --> 00:00:56.051
+Every Linux process has a link called e x e, kept by the kernel, pointing at the program it is running.
+
+10
+00:00:56.401 --> 00:01:04.785
+For process 28092 it points to the ordinary sleep tool. The name lab beacon is only a label the process gave itself.
+
+11
+00:01:06.900 --> 00:01:10.761
+Everything collected was saved to nine files and hashed on the spot.
+
+12
+00:01:11.111 --> 00:01:15.357
+Checking those hashes later proves the triage record itself has not been altered.
+
+13
+00:01:17.467 --> 00:01:22.011
+Now memory. An open-source kernel module wrote the machine’s memory to one file.
+
+14
+00:01:22.361 --> 00:01:28.825
+It is 4,289,003,744 bytes, and it is read-only.
+
+15
+00:01:30.933 --> 00:01:36.352
+The capture begins with the four letters E M i L. That is the signature of the LiME format.
+
+16
+00:01:36.702 --> 00:01:40.286
+Each block of memory in the file starts with a small header like this one.
+
+17
+00:01:42.400 --> 00:01:45.685
+The capture is hashed like any other evidence, and the hash checks.
+
+18
+00:01:47.800 --> 00:01:54.563
+Before the capture, a lab process was started holding a marker and a made-up key. Neither exists anywhere as a file.
+
+19
+00:01:54.913 --> 00:01:59.990
+A raw search of the capture finds them. These three hits are the process’s own command line.
+
+20
+00:02:02.100 --> 00:02:07.455
+Volatility’s banner scan does work on this capture. It finds kernel version strings in memory.
+
+21
+00:02:07.805 --> 00:02:14.909
+The running kernel, version 147, is there, along with strings for a second version, 149.
+
+22
+00:02:17.033 --> 00:02:23.135
+Listing processes is another matter. It needs a symbol table for this exact kernel, and none was available.
+
+23
+00:02:23.485 --> 00:02:29.458
+The tool says so, and stops. So does this analysis: no process list, and no checks for injected code.
+
+24
+00:02:31.567 --> 00:02:36.900
+One thing raw search can still do: the name lab beacon and its process number appear in the capture.
+
+25
+00:02:37.250 --> 00:02:39.767
+They match what triage recorded a minute earlier.
+
+26
+00:02:41.900 --> 00:02:44.908
+Triage and the capture are real, hashed, and limited.
+
+27
+00:02:45.258 --> 00:02:49.994
+The limits are part of the finding: what the tools could not read is stated, not filled in.

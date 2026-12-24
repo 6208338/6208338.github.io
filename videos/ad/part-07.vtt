@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.537
+Part seven. Access, Escalation, Persistence.
+
+2
+00:00:03.887 --> 00:00:06.063
+The compromise chain on a single host.
+
+3
+00:00:08.167 --> 00:00:14.076
+You will follow the full compromise chain, understand password attacks and escalation, and protect the logs.
+
+4
+00:00:16.200 --> 00:00:21.192
+Systems store passwords as hashes, ideally salted so identical passwords differ.
+
+5
+00:00:21.542 --> 00:00:26.790
+Attackers crack stolen hashes offline with wordlists, brute force, or precomputed tables.
+
+6
+00:00:27.140 --> 00:00:31.087
+On Windows, pass-the-hash replays a captured hash without ever cracking it.
+
+7
+00:00:31.437 --> 00:00:37.709
+A foothold is rarely admin, so attackers escalate privilege, then persist across reboots, then wipe the logs.
+
+8
+00:00:39.833 --> 00:00:47.321
+Each step has a control: multi-factor and least privilege up front, endpoint detection for persistence, and remote logging for the end.
+
+9
+00:00:49.433 --> 00:00:53.572
+Credential theft beats password strength, so multi-factor matters most.
+
+10
+00:00:53.922 --> 00:00:59.746
+And ship your logs off the host in real time: an attacker who owns the box still cannot rewrite history.

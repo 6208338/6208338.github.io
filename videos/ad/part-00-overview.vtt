@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.113
+The Attack and Defense Series, from IT Solutions USA.
+
+2
+00:00:04.463 --> 00:00:07.279
+Thinking like an attacker, defending like an auditor.
+
+3
+00:00:09.400 --> 00:00:12.749
+To defend a system, you have to understand how it is attacked.
+
+4
+00:00:13.099 --> 00:00:15.169
+The series is built in six acts.
+
+5
+00:00:15.519 --> 00:00:19.017
+Ground rules first: permission, scope, and the attack lifecycle.
+
+6
+00:00:19.367 --> 00:00:24.210
+Then seeing the target: reconnaissance, mapping, enumeration, and weakness analysis.
+
+7
+00:00:24.560 --> 00:00:27.888
+Then getting in: people, hosts, malware, the wire, and sessions.
+
+8
+00:00:28.238 --> 00:00:32.419
+Then the application layer: web servers, web applications, and injection.
+
+9
+00:00:32.769 --> 00:00:37.292
+Then beyond the office network: wireless, mobile, embedded systems, and the cloud.
+
+10
+00:00:37.642 --> 00:00:42.015
+And finally defense and resilience: the perimeter, floods, and cryptography.
+
+11
+00:00:44.133 --> 00:00:50.832
+Every part gives you the objectives, the key ideas in plain language, a reference card, and the defender's countermeasures.
+
+12
+00:00:51.182 --> 00:00:56.622
+Exercises are written for an isolated lab, against systems you own or are authorised to test.
+
+13
+00:00:56.972 --> 00:01:02.071
+Authorisation and isolation are not formalities. They are what make the work legitimate.
+
+14
+00:01:04.200 --> 00:01:08.381
+Start with part one, permission and scope, or go straight to the technique you need.

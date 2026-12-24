@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.308
+Open V M S tutorials, part six. The system, the network, and the gaps.
+
+2
+00:00:05.658 --> 00:00:09.370
+This part looks at the machine itself, and ends with a count of what worked.
+
+3
+00:00:11.500 --> 00:00:17.665
+Show devices lists the system disk first: V D A zero, mounted, with the volume label and the free blocks.
+
+4
+00:00:18.015 --> 00:00:22.111
+Below it are the operator console, the null device, and the network devices.
+
+5
+00:00:22.461 --> 00:00:26.045
+Show network reports the T C P I P services product.
+
+6
+00:00:26.395 --> 00:00:32.774
+The interfaces exist, but in this lab they are down, because the emulated machine was started without a network.
+
+7
+00:00:34.900 --> 00:00:41.044
+Product show product lists installed software the way V M S does: one product, the base system, installed.
+
+8
+00:00:41.394 --> 00:00:44.530
+Show license lists the licences registered on the node.
+
+9
+00:00:44.880 --> 00:00:51.152
+And set process slash name renames our own process. Show process confirms the new name: lab user.
+
+10
+00:00:53.267 --> 00:00:55.720
+Request sends a message to the operator.
+
+11
+00:00:56.070 --> 00:01:03.281
+A moment later the operator communication process prints it on the console, framed in percent signs. That is O P COM.
+
+12
+00:01:03.631 --> 00:01:08.772
+Mount reports the system volume mounted, and allocate reserves a device for our process.
+
+13
+00:01:09.122 --> 00:01:14.690
+Ping runs, but every request times out, for the same reason as before: there is no network in this lab.
+
+14
+00:01:16.800 --> 00:01:20.512
+So how complete is the lab? Here is the count from the recording.
+
+15
+00:01:20.862 --> 00:01:29.886
+One hundred and thirty command lines were typed, and one hundred and seventeen ran clean. Some of the rest were mistakes in my own test, not faults in the system.
+
+16
+00:01:30.236 --> 00:01:39.836
+These features are not in this release: custom name tables, the table structure display, analyse R M S file, piping into search, and the sis gen parameter display.
+
+17
+00:01:40.186 --> 00:01:45.199
+The interactive programs, such as the editor and mail, were not exercised in this recording.
+
+18
+00:01:47.300 --> 00:01:49.668
+Three things to remember from the whole series.
+
+19
+00:01:50.018 --> 00:01:56.802
+For everyday D C L, the lab behaves like the manuals: files, logical names, symbols, functions and procedures.
+
+20
+00:01:57.152 --> 00:02:04.235
+It is an early release. When an example copied from a manual fails with unrecognised qualifier, the feature is simply missing.
+
+21
+00:02:04.585 --> 00:02:10.835
+And the written companion to these videos is on the blog, with section numbers that match the Open V M S manual.
+
+22
+00:02:12.967 --> 00:02:17.831
+Thank you for watching. The notes are at blog dot I T dash solutions U S A dot com.

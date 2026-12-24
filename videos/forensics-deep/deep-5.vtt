@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.815
+This deep dive turns separate findings into one sequence.
+
+2
+00:00:04.165 --> 00:00:07.834
+First with a tool, then by hand for the source the tool did not read.
+
+3
+00:00:09.967 --> 00:00:16.409
+Plaso works in two stages. The first reads the image into a storage file, here t l 2 dot plaso.
+
+4
+00:00:16.759 --> 00:00:21.090
+The second sorts that storage into a spreadsheet-style file anyone can open.
+
+5
+00:00:23.200 --> 00:00:28.640
+The first line of the file names its columns: date, time, timezone, then four letters, M A C B.
+
+6
+00:00:28.990 --> 00:00:34.409
+They stand for modified, accessed, changed and born: which of a file’s four times a row is about.
+
+7
+00:00:36.533 --> 00:00:43.147
+Counting rows by source: 32 come from file times, four from the SSH log and one from the sudo log.
+
+8
+00:00:43.497 --> 00:00:47.507
+The remaining line is the header itself. That makes 37 events.
+
+9
+00:00:49.633 --> 00:00:54.113
+Filtering to the minutes after 02:10 gives seven rows, already in order.
+
+10
+00:00:54.463 --> 00:01:01.077
+Three failures, the accepted password, a change to the notes file, the sudo command, and the change to authorized keys.
+
+11
+00:01:03.200 --> 00:01:07.189
+The visits recorded inside the browser database are not in this timeline.
+
+12
+00:01:07.539 --> 00:01:12.467
+So we query the database ourselves, in the same time format, and line it up by hand.
+
+13
+00:01:14.600 --> 00:01:19.229
+Last, the attacker’s address. It appears on four lines of the authentication log.
+
+14
+00:01:21.333 --> 00:01:25.301
+And on one line of the shell history: the command that copies a file out.
+
+15
+00:01:25.651 --> 00:01:28.083
+Two independent files name the same address.
+
+16
+00:01:30.200 --> 00:01:39.949
+In order: download at 02:09, break-in at 02:11, root at 02:12, paste site at 02:15, key planted at 02:16.
+
+17
+00:01:40.299 --> 00:01:42.881
+About six minutes, from three sources that agree.

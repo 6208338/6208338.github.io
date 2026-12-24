@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.412
+Open V M S tutorials, part three. Logical names.
+
+2
+00:00:04.762 --> 00:00:09.626
+This part follows chapter eleven of the written notes, and tests each idea on the lab.
+
+3
+00:00:11.733 --> 00:00:16.021
+A logical name is a name that stands for a device, a directory or a file.
+
+4
+00:00:16.371 --> 00:00:20.553
+Define creates one. Here, work disk stands for our login directory.
+
+5
+00:00:20.903 --> 00:00:25.724
+Show logical prints the translation, and the table it lives in: the process table.
+
+6
+00:00:26.074 --> 00:00:31.322
+With slash full we also see the access mode. Names made at the prompt are supervisor mode.
+
+7
+00:00:31.672 --> 00:00:38.200
+The system makes names for us too. Sis login sits in the job table, and sis system points at the system programs.
+
+8
+00:00:40.300 --> 00:00:45.655
+Give a logical name more than one equivalence, separated by commas, and it becomes a search list.
+
+9
+00:00:46.005 --> 00:00:49.333
+The system tries each place in order until it finds the file.
+
+10
+00:00:49.683 --> 00:00:55.976
+Inside a procedure, the lexical function F translate logical name returns the translation as a string.
+
+11
+00:00:56.326 --> 00:00:57.947
+Deassign removes a name.
+
+12
+00:00:58.297 --> 00:01:01.945
+After that, show logical answers: no logical name match.
+
+13
+00:01:04.067 --> 00:01:08.461
+Not everything in the notes works here, and it is better to show that than to hide it.
+
+14
+00:01:08.811 --> 00:01:16.534
+Creating your own name table is valid on Open V M S. On this version of Open V M X the qualifier is not recognised.
+
+15
+00:01:16.884 --> 00:01:21.705
+So defining a name in that table fails as well: no logical name table match.
+
+16
+00:01:22.055 --> 00:01:27.389
+And show logical slash structure, which draws the table hierarchy, is not implemented either.
+
+17
+00:01:27.739 --> 00:01:35.355
+When you see unrecognised qualifier on a line copied exactly from a manual, the lab is missing the feature. You did not mistype it.
+
+18
+00:01:37.467 --> 00:01:38.939
+Three things to remember.
+
+19
+00:01:39.289 --> 00:01:45.774
+Define makes a name, show logical reads it, and deassign removes it. The default table is your process table.
+
+20
+00:01:46.124 --> 00:01:49.324
+Several equivalence names make a search list, tried in order.
+
+21
+00:01:49.674 --> 00:01:58.314
+And custom name tables are part of real Open V M S, but not of this release of the lab. The written notes cover them in section eleven point seven.
+
+22
+00:02:00.433 --> 00:02:06.513
+In the next part: symbols, and the lexical functions that turn D C L into a small programming language.

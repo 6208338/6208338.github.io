@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.492
+Some evidence does not wait.
+
+2
+00:00:02.842 --> 00:00:06.447
+What a machine holds in memory is gone the moment it loses power.
+
+3
+00:00:08.567 --> 00:00:11.361
+So in the field, memory is captured before the disk.
+
+4
+00:00:11.711 --> 00:00:17.791
+Here an open-source kernel module writes the lab machine’s memory to a file: a little over four gigabytes.
+
+5
+00:00:18.141 --> 00:00:21.405
+We hash it immediately, exactly as we did the disk image.
+
+6
+00:00:21.755 --> 00:00:25.083
+The first four bytes confirm the format the capture was written in.
+
+7
+00:00:27.200 --> 00:00:29.760
+A memory capture is evidence like any other.
+
+8
+00:00:30.110 --> 00:00:33.395
+It gets a hash, a place in the case folder, and the same care.

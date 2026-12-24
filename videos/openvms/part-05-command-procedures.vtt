@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.604
+Open V M S tutorials, part five. Command procedures.
+
+2
+00:00:04.954 --> 00:00:12.143
+A command procedure is a file of D C L commands. V M S runs it line by line, the way a shell runs a script.
+
+3
+00:00:14.267 --> 00:00:17.424
+Here is a complete procedure, eleven lines long.
+
+4
+00:00:17.774 --> 00:00:19.886
+Every line starts with a dollar sign.
+
+5
+00:00:20.236 --> 00:00:24.225
+On error, then go to done: if anything fails, jump to the label done.
+
+6
+00:00:24.575 --> 00:00:28.266
+Count starts at zero. Loop is a label, and each pass adds one.
+
+7
+00:00:28.616 --> 00:00:32.883
+Go sub calls the subroutine show it, which writes the pass number and returns.
+
+8
+00:00:33.233 --> 00:00:36.838
+The if statement sends us round again while count is less than three.
+
+9
+00:00:38.967 --> 00:00:44.215
+An at sign runs a procedure. The output is three lines: pass one, pass two, pass three.
+
+10
+00:00:44.565 --> 00:00:48.191
+To see how it got there, turn on verification with set verify.
+
+11
+00:00:48.541 --> 00:00:54.600
+Now every line is printed as it executes: the error handler, the counter, the label, the call into the subroutine.
+
+12
+00:00:54.950 --> 00:01:00.987
+Set no verify turns the listing off again. It is the first tool to reach for when a procedure misbehaves.
+
+13
+00:01:03.100 --> 00:01:08.796
+Reading a file mirrors writing one. Open it for reading, read a record into a symbol, and close it.
+
+14
+00:01:09.146 --> 00:01:12.965
+The first record of our notes file comes back: gamma, third line.
+
+15
+00:01:13.315 --> 00:01:16.237
+Spawn runs a command in a subprocess and returns.
+
+16
+00:01:16.587 --> 00:01:19.425
+Wait pauses for a length of time, here two seconds.
+
+17
+00:01:19.775 --> 00:01:23.913
+And show queue lists the batch and print queues. Both are started on this system.
+
+18
+00:01:26.033 --> 00:01:27.505
+Three things to remember.
+
+19
+00:01:27.855 --> 00:01:32.399
+Labels end with a colon. Go to jumps, go sub calls, and return comes back.
+
+20
+00:01:32.749 --> 00:01:39.405
+On error and on control Y decide what happens when something goes wrong, and set verify shows each line as it runs.
+
+21
+00:01:39.755 --> 00:01:46.817
+Restartable batch jobs and clean-up are covered in sections thirteen point nine and thirteen point ten of the written notes.
+
+22
+00:01:48.933 --> 00:01:54.011
+In the last part, we look at the system and the network, and we count what worked and what did not.

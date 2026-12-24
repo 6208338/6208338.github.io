@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.004
+Part fourteen. The Network With No Cable.
+
+2
+00:00:03.354 --> 00:00:06.490
+Wireless encryption, handshakes and rogue access points.
+
+3
+00:00:08.600 --> 00:00:15.469
+You will understand Wi-Fi security from WEP to WPA3, the handshake attack, and how to secure it.
+
+4
+00:00:17.600 --> 00:00:22.549
+A wireless network broadcasts into the air, so an attacker only needs to be in range.
+
+5
+00:00:22.899 --> 00:00:30.238
+WEP is trivially broken, WPA2 is strong but attackable, and WPA3 fixes the main weakness.
+
+6
+00:00:30.588 --> 00:00:37.692
+Against WPA2 the attacker captures the join handshake, often forcing a reconnect with deauthentication frames.
+
+7
+00:00:38.042 --> 00:00:44.506
+The handshake cannot be reversed, but it can be tested offline against a wordlist, so passphrase strength is everything.
+
+8
+00:00:46.633 --> 00:00:53.055
+An evil twin clones a trusted network's name, and WPS offers a shortcut past the passphrase entirely.
+
+9
+00:00:55.167 --> 00:01:02.335
+Use WPA3 or a long random passphrase, prefer enterprise authentication, and disable WPS.
+
+10
+00:01:02.685 --> 00:01:07.314
+Then segment the wireless network and watch for rogue access points and deauth floods.

@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.793
+Open V M S tutorials, part one. The lab.
+
+2
+00:00:04.143 --> 00:00:10.586
+Before we type a single D C L command, we need a system to type it on. This part builds one, on a Mac mini.
+
+3
+00:00:12.700 --> 00:00:16.732
+The Mac mini has an Apple M four processor, which is an ARM chip.
+
+4
+00:00:17.082 --> 00:00:19.365
+Parallels runs a virtual machine on it.
+
+5
+00:00:19.715 --> 00:00:24.067
+That machine runs Ubuntu twenty-four oh four for ARM, with the build tools.
+
+6
+00:00:24.417 --> 00:00:27.937
+Inside Ubuntu, Q E M U emulates a small computer.
+
+7
+00:00:28.287 --> 00:00:33.769
+And that computer boots Open V M X: a Linux kernel underneath, and D C L on top.
+
+8
+00:00:34.119 --> 00:00:42.973
+One thing to be clear about. Open V M X is an independent open-source project. It behaves like V M S, but it is not Open V M S.
+
+9
+00:00:45.100 --> 00:00:46.700
+The build is two commands.
+
+10
+00:00:47.050 --> 00:00:49.098
+First, clone the source from GitHub.
+
+11
+00:00:49.448 --> 00:00:56.808
+Then one Docker build. It compiles a Linux kernel with the V M S executive as a module, and every D C L utility.
+
+12
+00:00:57.158 --> 00:01:01.211
+When it finishes, it writes about one gigabyte of results into the dist folder.
+
+13
+00:01:01.561 --> 00:01:06.169
+The files that matter are the kernel, the start-up image, and a ready-made system disk.
+
+14
+00:01:08.300 --> 00:01:11.073
+The first boot fails, and the failure is worth seeing.
+
+15
+00:01:11.423 --> 00:01:16.970
+Fatal, sysinit: no system disk. Like real V M S, this system will not start without one.
+
+16
+00:01:17.320 --> 00:01:21.395
+The build already made a distribution disk, so we copy it to a working disk.
+
+17
+00:01:21.745 --> 00:01:24.390
+Then we boot again, this time with the disk attached.
+
+18
+00:01:24.740 --> 00:01:30.991
+Now the start-up runs, the operator console comes alive, and we get a welcome banner and a username prompt.
+
+19
+00:01:31.341 --> 00:01:34.349
+We sign in as SYSTEM, and there it is: the dollar prompt.
+
+20
+00:01:36.467 --> 00:01:38.429
+Three commands tell us what we have.
+
+21
+00:01:38.779 --> 00:01:45.265
+Show system lists the processes: start-up, the operator communication process, job control, and our own session.
+
+22
+00:01:45.615 --> 00:01:50.351
+Show C P U reports an ARM sixty-four machine with two active processors.
+
+23
+00:01:50.701 --> 00:01:54.690
+And show memory reports just under one gigabyte, almost all of it free.
+
+24
+00:01:56.800 --> 00:01:58.272
+Three things to remember.
+
+25
+00:01:58.622 --> 00:02:06.387
+Open V M X is V M S-like software on a Linux kernel. It is not Open V M S, and it is still before version one.
+
+26
+00:02:06.737 --> 00:02:10.620
+It builds on ARM, so an Apple silicon Mac runs it natively.
+
+27
+00:02:10.970 --> 00:02:16.815
+And without a system disk there is no boot. Copy the distribution disk once, and keep using the working copy.
+
+28
+00:02:18.933 --> 00:02:24.352
+In the next part, we create files and directories, and see how V M S keeps every version.

@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.111
+A file system is a careful librarian.
+
+2
+00:00:03.461 --> 00:00:07.706
+It keeps a record of every file, even the ones meant to stay out of sight.
+
+3
+00:00:09.833 --> 00:00:13.439
+We walk that record recursively, without ever mounting the disk.
+
+4
+00:00:13.789 --> 00:00:17.693
+A user folder, a notes file, a hidden ledger beginning with a dot.
+
+5
+00:00:18.043 --> 00:00:22.288
+An authorized-keys file — which should not be interesting, and here very much is.
+
+6
+00:00:22.638 --> 00:00:27.929
+The shell history and the authentication log, and two starred entries: files that were deleted.
+
+7
+00:00:30.033 --> 00:00:34.279
+A leading dot hides a file from a file browser, never from the examiner.
+
+8
+00:00:34.629 --> 00:00:37.253
+In one listing we already know where to look next.

@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.431
+Every investigation starts with a simple promise.
+
+2
+00:00:03.781 --> 00:00:05.957
+Look at the evidence without changing it.
+
+3
+00:00:06.307 --> 00:00:11.043
+This series follows one lab case from a sealed disk image to a report that holds up.
+
+4
+00:00:13.167 --> 00:00:15.108
+The work moves through four movements.
+
+5
+00:00:15.458 --> 00:00:18.274
+Acquire a perfect copy and prove it is perfect.
+
+6
+00:00:18.624 --> 00:00:21.760
+Examine the volume, the file system, and what was deleted.
+
+7
+00:00:22.110 --> 00:00:25.481
+Reconstruct the intrusion from logs, history and timelines.
+
+8
+00:00:25.831 --> 00:00:29.201
+Then report it so another analyst can reproduce every step.
+
+9
+00:00:31.333 --> 00:00:36.645
+Every tool here is open source. Every piece of evidence is synthetic and built for the lab.
+
+10
+00:00:36.995 --> 00:00:40.131
+What you see on screen is the real output, not a mock-up.
+
+11
+00:00:42.233 --> 00:00:45.007
+Start with part one: do no harm to the evidence.

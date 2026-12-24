@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.409
+Part twenty. The Math That Holds It All Together.
+
+2
+00:00:03.759 --> 00:00:06.170
+Cryptography and how it fails in practice.
+
+3
+00:00:08.300 --> 00:00:13.932
+You will understand symmetric, asymmetric and hashing, how crypto is used, and how it is misused.
+
+4
+00:00:16.033 --> 00:00:18.081
+Cryptography rests on three tools.
+
+5
+00:00:18.431 --> 00:00:27.029
+Symmetric encryption uses one shared key and is fast; asymmetric uses a key pair and solves key exchange; hashing is one-way, for integrity.
+
+6
+00:00:27.379 --> 00:00:35.933
+TLS combines all three: asymmetric to authenticate and exchange a key, symmetric to protect the session, hashing to guarantee integrity.
+
+7
+00:00:36.283 --> 00:00:39.825
+A public key infrastructure binds keys to real identities.
+
+8
+00:00:41.933 --> 00:00:48.269
+The math is rarely broken. Systems fail on weak algorithms, bad key management, and rolling your own crypto.
+
+9
+00:00:50.400 --> 00:00:57.227
+Use strong standard algorithms and vetted libraries, and manage keys properly: strong randomness, a keystore, rotation.
+
+10
+00:00:57.577 --> 00:01:02.675
+And plan for agility, because the ground shifts, and harvested data can be decrypted later.

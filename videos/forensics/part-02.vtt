@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.089
+A forensic copy is not a normal copy.
+
+2
+00:00:03.439 --> 00:00:07.578
+It captures every bit, including the space the file system calls empty.
+
+3
+00:00:09.700 --> 00:00:13.668
+Once the image exists, we take its fingerprint with a cryptographic hash.
+
+4
+00:00:14.018 --> 00:00:16.791
+This long number depends on every bit in the image.
+
+5
+00:00:17.141 --> 00:00:20.085
+Change a single one and the hash changes completely.
+
+6
+00:00:20.435 --> 00:00:24.382
+We verify it now, and we can verify it again months later in court.
+
+7
+00:00:26.500 --> 00:00:29.721
+O K is the most important word in the investigation.
+
+8
+00:00:30.071 --> 00:00:33.079
+It proves the image we analyse is the image we seized.

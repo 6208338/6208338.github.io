@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.068
+Part five. From Version Number to Weakness.
+
+2
+00:00:03.418 --> 00:00:05.551
+Turning an inventory into a risk list.
+
+3
+00:00:07.667 --> 00:00:14.493
+You will run and read a vulnerability assessment, use CVE and CVSS, and tell a finding from a false positive.
+
+4
+00:00:16.600 --> 00:00:22.339
+Vulnerability analysis matches the versions you enumerated against databases of known flaws.
+
+5
+00:00:22.689 --> 00:00:28.534
+A CVE names a specific vulnerability; CVSS scores its severity from zero to ten.
+
+6
+00:00:28.884 --> 00:00:36.180
+But score is only a start. A medium flaw on an internet-facing server can outrank a critical one on an isolated host.
+
+7
+00:00:36.530 --> 00:00:41.373
+Scanners are literal and produce false positives, so every finding needs validation.
+
+8
+00:00:43.500 --> 00:00:49.345
+Read each finding by its real priority: severity, times exposure, times exploitability.
+
+9
+00:00:51.467 --> 00:00:56.373
+The goal is not zero findings. It is a short, honest queue, worked in priority order.
+
+10
+00:00:56.723 --> 00:01:00.393
+Scan continuously, with credentials, and measure time to remediate.

@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.068
+Part one. Permission Is the Whole Difference.
+
+2
+00:00:03.418 --> 00:00:05.573
+Scope, law and the attack lifecycle.
+
+3
+00:00:07.700 --> 00:00:13.033
+You will learn the hacker classes, the five phases of an attack, and why authorisation is everything.
+
+4
+00:00:15.133 --> 00:00:21.277
+An authorised security tester uses an attacker's techniques with written permission and a defensive purpose.
+
+5
+00:00:21.627 --> 00:00:25.830
+The difference from a criminal is not skill. It is authorisation and scope.
+
+6
+00:00:26.180 --> 00:00:32.495
+Attacks follow five phases: reconnaissance, scanning, gaining access, maintaining access, and clearing tracks.
+
+7
+00:00:32.845 --> 00:00:36.130
+A defender who knows the sequence can break the chain at any step.
+
+8
+00:00:38.233 --> 00:00:48.559
+Here is the chain, and the control that breaks each link: minimise exposure, firewall the surface, patch and least-privilege, monitor for persistence, and log where the attacker cannot reach.
+
+9
+00:00:50.667 --> 00:00:56.363
+Authorisation must be written and bounded. Testing outside scope is a crime, whatever the intent.
+
+10
+00:00:56.713 --> 00:01:01.577
+In this lab the scope is only the emulated targets, on a network with no way out.

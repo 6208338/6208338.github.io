@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.153
+Part fifteen. The Computer in Every Pocket.
+
+2
+00:00:03.503 --> 00:00:06.319
+Mobile platforms, apps and device management.
+
+3
+00:00:08.433 --> 00:00:13.383
+You will understand the mobile threat model, the app-level weaknesses, and how to defend both.
+
+4
+00:00:15.500 --> 00:00:20.961
+A phone is a full computer that is lost, stolen, and carried onto hostile networks constantly.
+
+5
+00:00:21.311 --> 00:00:27.690
+Mobile systems isolate apps in sandboxes and gate them with permissions, which is strong until something breaks it.
+
+6
+00:00:28.040 --> 00:00:34.312
+Apps leak by storing secrets in the clear, skipping TLS validation, or trusting client-side checks.
+
+7
+00:00:34.662 --> 00:00:39.825
+Because the app runs on a device the attacker may control, nothing on the device can be trusted.
+
+8
+00:00:41.933 --> 00:00:48.312
+The defences: keystore storage, TLS pinning, server-side authorisation, and least-privilege permissions.
+
+9
+00:00:50.433 --> 00:00:56.727
+For the device: lock, encrypt, patch, install only from the official store, and manage fleets with remote wipe.
+
+10
+00:00:57.077 --> 00:01:00.639
+Always assume the client device may be fully in the attacker's hands.

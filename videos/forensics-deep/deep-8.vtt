@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.991
+This last deep dive reads what the intruder tried to remove, and then closes the case properly.
+
+2
+00:00:08.100 --> 00:00:10.596
+The user’s shell history holds seven commands.
+
+3
+00:00:10.946 --> 00:00:19.159
+A download with w get, a change of permissions, a copy to the attacker’s address with s c p, a delete, and finally history minus c.
+
+4
+00:00:21.267 --> 00:00:23.720
+History minus c is line seven, the last.
+
+5
+00:00:24.070 --> 00:00:29.083
+It clears the history held in memory. It does not remove lines already written to this file.
+
+6
+00:00:31.200 --> 00:00:36.981
+Two lines tell the story of the data. One copies budget q 4 dot t x t to the attacker.
+
+7
+00:00:37.331 --> 00:00:38.761
+The next deletes it.
+
+8
+00:00:40.867 --> 00:00:47.565
+Listing the two folders confirms it. Documents holds only the notes and the personal file. Downloads is empty.
+
+9
+00:00:47.915 --> 00:00:51.094
+Neither the budget file nor the payload is on the disk any more.
+
+10
+00:00:53.200 --> 00:00:57.531
+To close the case, every evidence and output file is hashed into one manifest.
+
+11
+00:00:57.881 --> 00:01:08.441
+One of these hashes, beginning e 3 b 0, is the well-known SHA-256 of an empty file: the photo recovery that returned nothing, recorded as it is.
+
+12
+00:01:10.567 --> 00:01:13.447
+Checking the manifest recomputes all seven hashes.
+
+13
+00:01:13.797 --> 00:01:19.941
+All O K. Anyone given the image and this file can confirm they hold the same evidence and the same results.
+
+14
+00:01:22.067 --> 00:01:26.931
+The attempt to cover tracks became evidence, and the failed recovery stayed in the record.
+
+15
+00:01:27.281 --> 00:01:32.273
+A report that another analyst can reproduce, line by line, is the one that holds up.

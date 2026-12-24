@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.132
+A file name is a label, and labels lie.
+
+2
+00:00:03.482 --> 00:00:07.087
+Something renamed to dot j p g may not be an image at all.
+
+3
+00:00:09.200 --> 00:00:14.981
+So we hash every file, with both md5 and sha256, into a manifest.
+
+4
+00:00:15.331 --> 00:00:20.793
+Those hashes let us prove a file is unchanged, or match it against known-good and known-bad sets.
+
+5
+00:00:21.143 --> 00:00:24.748
+Then we ask each file what it actually is, by reading its signature.
+
+6
+00:00:25.098 --> 00:00:29.749
+One here calls itself a vacation photo, and is really plain text in disguise.
+
+7
+00:00:31.867 --> 00:00:35.152
+Content decides type. Hashes decide identity.
+
+8
+00:00:35.502 --> 00:00:38.745
+Together they cut thousands of files down to the few that matter.

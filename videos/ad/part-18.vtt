@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.263
+Part eighteen. Slipping Past the Perimeter, and Being Seen Anyway.
+
+2
+00:00:04.613 --> 00:00:07.151
+Firewalls, intrusion detection and decoys.
+
+3
+00:00:09.267 --> 00:00:15.368
+You will learn how these controls work, the common evasion techniques, and how to tune defences that resist them.
+
+4
+00:00:17.500 --> 00:00:26.311
+A firewall allows or denies by rule; an intrusion system detects or blocks attacks; a honeypot is a decoy that nothing legitimate should ever touch.
+
+5
+00:00:26.661 --> 00:00:32.421
+Detection is signature-based, precise but blind to novelty, or anomaly-based, broader but noisier.
+
+6
+00:00:32.771 --> 00:00:39.341
+Attackers evade by fragmenting packets, tunnelling inside allowed protocols, and obfuscating known-bad strings.
+
+7
+00:00:39.691 --> 00:00:45.217
+Evasion exploits the gap between what the sensor inspects and what the target actually processes.
+
+8
+00:00:47.333 --> 00:00:54.352
+But evasion is never total. Egress filtering catches outbound tunnels, and full reassembly defeats fragmentation.
+
+9
+00:00:56.467 --> 00:01:01.480
+Layer the controls so evading one still trips another, and correlate everything in one place.
+
+10
+00:01:01.830 --> 00:01:05.393
+A single evaded sensor is not a single evaded defence.

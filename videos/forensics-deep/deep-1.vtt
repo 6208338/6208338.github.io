@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.092
+This deep dive covers the first two parts of the series in full.
+
+2
+00:00:04.442 --> 00:00:09.263
+We look at how the case is laid out, what the image is, and how its hashes are made and checked.
+
+3
+00:00:11.367 --> 00:00:16.209
+The case folder keeps things apart: evidence, working files, output and the report.
+
+4
+00:00:16.559 --> 00:00:19.631
+Nothing we produce is ever written into the evidence folder.
+
+5
+00:00:21.733 --> 00:00:23.995
+Inside evidence there are two files.
+
+6
+00:00:24.345 --> 00:00:37.017
+The image is exactly 536,870,912 bytes. Beside it sits a small file holding its hash, owned by root, so the analyst account cannot rewrite it.
+
+7
+00:00:39.133 --> 00:00:41.864
+The file command reads the first sector of the image.
+
+8
+00:00:42.214 --> 00:00:50.299
+It reports a partition table with one partition of type 83 hex, a Linux partition, starting at sector 2048.
+
+9
+00:00:52.400 --> 00:00:59.888
+Now the fingerprint. sha256sum reads every byte of the image and prints sixty-four hexadecimal characters.
+
+10
+00:01:00.238 --> 00:01:04.334
+Change one bit anywhere in the image and this value changes completely.
+
+11
+00:01:06.467 --> 00:01:11.651
+The minus c option reads the stored hash, recomputes it from the image, and compares the two.
+
+12
+00:01:12.001 --> 00:01:15.670
+O K means they match: the image is unchanged since it was sealed.
+
+13
+00:01:17.800 --> 00:01:22.856
+Some tools and older case records still use MD5, so we record that as well.
+
+14
+00:01:23.206 --> 00:01:30.758
+MD5 alone is no longer considered strong enough. It sits beside SHA-256, not in place of it.
+
+15
+00:01:32.867 --> 00:01:39.288
+Finally, the forensic toolkit’s own view of the image: raw format, with sectors of 512 bytes.
+
+16
+00:01:39.638 --> 00:01:48.299
+That sector size is what turns sector 2048 into a byte offset: one million, forty-eight thousand, five hundred and seventy-six.
+
+17
+00:01:50.400 --> 00:01:54.389
+The image is sealed with two hashes, and the seal can be checked at any time.
+
+18
+00:01:54.739 --> 00:01:58.238
+Every later command works on this copy, through a known offset.

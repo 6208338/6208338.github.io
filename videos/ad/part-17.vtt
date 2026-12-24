@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.836
+Part seventeen. Shared Responsibility, Shared Risk.
+
+2
+00:00:04.186 --> 00:00:06.277
+Where cloud breaches really come from.
+
+3
+00:00:08.400 --> 00:00:13.477
+You will understand the cloud models, shared responsibility, and how cloud actually fails.
+
+4
+00:00:15.600 --> 00:00:21.509
+In the cloud, security is shared: the provider secures the infrastructure, and you secure what you put on it.
+
+5
+00:00:21.859 --> 00:00:26.766
+Most cloud breaches are not provider failures. They are customer misconfigurations.
+
+6
+00:00:27.116 --> 00:00:33.217
+A public storage bucket, an over-privileged account, a leaked access key: any one can expose everything.
+
+7
+00:00:33.567 --> 00:00:38.965
+Because the control plane is an API reachable from anywhere, there is often no network to cross.
+
+8
+00:00:41.067 --> 00:00:47.275
+So treat identity as the perimeter: least privilege, multi-factor everywhere, and short-lived credentials.
+
+9
+00:00:49.400 --> 00:00:54.456
+Make storage private by default, audit continuously, and protect the metadata service.
+
+10
+00:00:54.806 --> 00:00:58.006
+Automate the checks, because the surface changes by the minute.

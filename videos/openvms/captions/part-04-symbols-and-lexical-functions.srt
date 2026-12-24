@@ -1,0 +1,107 @@
+1
+00:00:00,700 --> 00:00:05,137
+OpenVMS tutorials, part four. Symbols and lexical functions.
+
+2
+00:00:05,487 --> 00:00:10,821
+A logical name stands for a place. A symbol stands for a command, a number, or a piece of text.
+
+3
+00:00:12,933 --> 00:00:17,264
+Colon, equals, equals defines a global symbol from the text that follows.
+
+4
+00:00:17,614 --> 00:00:21,646
+Now typing DI runs the whole directory command with its qualifiers.
+
+5
+00:00:21,996 --> 00:00:29,420
+A plain equals sign stores a value. Count is the number five, and show symbol prints it in decimal, hexadecimal and octal.
+
+6
+00:00:29,770 --> 00:00:34,463
+Inquire asks the person at the terminal a question, and stores the answer in a symbol.
+
+7
+00:00:36,567 --> 00:00:40,663
+Lexical functions all start with F$, and each returns a value.
+
+8
+00:00:41,013 --> 00:00:44,639
+F$EDIT trims, upper-cases and compresses a string in one call.
+
+9
+00:00:44,989 --> 00:00:51,027
+F$ELEMENT picks one item out of a list. Counting starts at zero, so element one of A, B, C is B.
+
+10
+00:00:51,377 --> 00:00:56,518
+F$EXTRACT takes a substring, F$LENGTH counts characters, and F$LOCATE finds a position.
+
+11
+00:00:56,868 --> 00:01:01,455
+And F$FAO formats text with directives, here a string and an unsigned number.
+
+12
+00:01:03,567 --> 00:01:06,127
+Other functions report on the system itself.
+
+13
+00:01:06,477 --> 00:01:11,319
+F$TIME returns the date and time, and F$CVTIME can return just the weekday.
+
+14
+00:01:11,669 --> 00:01:15,360
+F$GETSYI returns the node name and the version.
+
+15
+00:01:15,710 --> 00:01:20,531
+F$GETJPI returns facts about a process, here the user name.
+
+16
+00:01:20,881 --> 00:01:25,340
+And F$PRIVILEGE answers true or false: does this process hold the privilege?
+
+17
+00:01:27,467 --> 00:01:30,624
+The file functions are the ones you use most in procedures.
+
+18
+00:01:30,974 --> 00:01:36,307
+F$SEARCH finds a file and returns its full specification, or an empty string if there is none.
+
+19
+00:01:36,657 --> 00:01:40,711
+F$PARSE pulls one field out of a file specification, such as the name.
+
+20
+00:01:41,061 --> 00:01:43,706
+F$FILE_ATTRIBUTES reads a property of the file.
+
+21
+00:01:44,056 --> 00:01:49,667
+F$MESSAGE turns a status code into its text. Code one is normal successful completion.
+
+22
+00:01:50,017 --> 00:01:55,734
+One call did not work in this lab: asking for the free blocks on SYS$DISK returned no such device.
+
+23
+00:01:57,867 --> 00:01:59,339
+Three things to remember.
+
+24
+00:01:59,689 --> 00:02:06,921
+Two equals signs make a global symbol, one makes a local symbol. With a colon in front, the rest of the line is taken as text.
+
+25
+00:02:07,271 --> 00:02:10,876
+A lexical function returns a value you can store, test or print.
+
+26
+00:02:11,226 --> 00:02:15,301
+And of thirty-five lexical calls tried in this lab, thirty-two answered.
+
+27
+00:02:17,433 --> 00:02:21,679
+In the next part, we put symbols and functions to work inside a command procedure.

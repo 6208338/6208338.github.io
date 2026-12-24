@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.516
+Part four. Making Systems Introduce Themselves.
+
+2
+00:00:03.866 --> 00:00:06.789
+Names, shares and accounts given away by default.
+
+3
+00:00:08.900 --> 00:00:13.721
+You will list users and shares from exposed protocols, and close the leaks they depend on.
+
+4
+00:00:15.833 --> 00:00:20.633
+Scanning says a port is open. Enumeration asks the service to describe itself.
+
+5
+00:00:20.983 --> 00:00:26.018
+It pulls out usernames, groups, shares and versions: the raw material for the next attack.
+
+6
+00:00:26.368 --> 00:00:34.197
+NetBIOS and SMB leak names and shares; SNMP with a default string leaks the whole device; LDAP leaks the directory.
+
+7
+00:00:34.547 --> 00:00:38.131
+It is more intrusive than scanning, and far more likely to be logged.
+
+8
+00:00:40.233 --> 00:00:48.617
+Each protocol has a fix: disable null sessions, drop default SNMP strings, require authentication on LDAP, and suppress banners.
+
+9
+00:00:50.733 --> 00:00:54.851
+Enumeration is the bridge from there is a host here to here is how I get in.
+
+10
+00:00:55.201 --> 00:00:58.422
+A service should answer only what it must, to whoever it must.

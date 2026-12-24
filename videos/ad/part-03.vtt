@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.513
+Part three. Mapping What Answers.
+
+2
+00:00:02.863 --> 00:00:05.679
+Host discovery, port states and service versions.
+
+3
+00:00:07.800 --> 00:00:13.880
+You will discover live hosts and open ports, learn the TCP scan types, and read a scan as a defender.
+
+4
+00:00:16.000 --> 00:00:19.776
+Scanning turns a footprint into a concrete list of reachable services.
+
+5
+00:00:20.126 --> 00:00:25.267
+Host discovery finds what is alive; port scanning finds what each host is listening on.
+
+6
+00:00:25.617 --> 00:00:32.593
+A SYN-ACK means the port is open, a reset means closed, and silence usually means a firewall is filtering.
+
+7
+00:00:32.943 --> 00:00:36.997
+Version detection then reads the banner to learn the exact software build.
+
+8
+00:00:39.100 --> 00:00:45.180
+Here is the response table: open, closed, filtered. A filtered port is a firewall doing its job.
+
+9
+00:00:47.300 --> 00:00:54.105
+Every open port is an obligation. Close what you do not need, firewall the rest, and gate admin behind a VPN.
+
+10
+00:00:54.455 --> 00:00:57.037
+A port that is not exposed cannot be scanned.

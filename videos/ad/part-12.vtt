@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.367
+Part twelve. The Web Application Attack Surface.
+
+2
+00:00:03.717 --> 00:00:05.978
+How modern web apps fail, by category.
+
+3
+00:00:08.100 --> 00:00:13.327
+You will map the main attack classes, understand injection and cross-site scripting, and defend them.
+
+4
+00:00:15.433 --> 00:00:20.724
+The application is the richest attack surface: custom code exposed straight to the internet.
+
+5
+00:00:21.074 --> 00:00:26.087
+The OWASP Top Ten catalogues the recurring classes, and almost all share one root cause.
+
+6
+00:00:26.437 --> 00:00:29.851
+The application trusts input, or context, that it should not.
+
+7
+00:00:30.201 --> 00:00:39.331
+Injection makes input into a command; cross-site scripting runs script in another user's browser; broken access control reaches data that is not yours.
+
+8
+00:00:41.433 --> 00:00:47.961
+The defences map one to one: parameterise queries, encode output, and authorise every object on the server.
+
+9
+00:00:50.067 --> 00:00:53.096
+Never trust a hidden field or a client-side check.
+
+10
+00:00:53.446 --> 00:00:57.286
+Secure development, not a bolted-on scan, is the real control.

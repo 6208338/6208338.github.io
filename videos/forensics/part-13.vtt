@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.473
+A memory capture is a machine stopped in mid-thought.
+
+2
+00:00:05.600 --> 00:00:11.637
+Before the capture, a lab process was started holding a marker and a made-up key, nowhere on disk as a file.
+
+3
+00:00:11.987 --> 00:00:15.401
+A raw search of the capture finds that marker seventeen times.
+
+4
+00:00:15.751 --> 00:00:19.889
+Nine of those hits are the command line of the process itself, key included.
+
+5
+00:00:20.239 --> 00:00:27.770
+The usual next step is a tool that rebuilds the process list. On this capture it could not: it had no symbol table for this kernel.
+
+6
+00:00:29.900 --> 00:00:32.972
+So this part shows what raw search can prove, and no more.
+
+7
+00:00:33.322 --> 00:00:36.543
+Secrets that never touch the disk can still be read from memory.

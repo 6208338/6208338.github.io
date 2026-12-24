@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.620
+Part nine. Listening on the Wire.
+
+2
+00:00:02.970 --> 00:00:04.847
+Traffic that was never meant for you.
+
+3
+00:00:06.967 --> 00:00:12.449
+You will learn passive and active sniffing, why a switch is not a boundary, and how encryption defends you.
+
+4
+00:00:14.567 --> 00:00:19.281
+Sniffing captures network traffic. On a shared medium it is silent and passive.
+
+5
+00:00:19.631 --> 00:00:24.709
+On a switched network the attacker must intervene, poisoning the address resolution protocol.
+
+6
+00:00:25.059 --> 00:00:31.160
+By forging ARP replies, the attacker becomes the gateway and sits in the middle of every conversation.
+
+7
+00:00:31.510 --> 00:00:34.518
+From there they can read, alter, or redirect traffic.
+
+8
+00:00:36.633 --> 00:00:43.311
+The defences: encrypt everything, limit MAC addresses per port, and turn on dynamic ARP inspection.
+
+9
+00:00:45.433 --> 00:00:47.929
+A switch is for performance, not security.
+
+10
+00:00:48.279 --> 00:00:52.695
+Encrypt anyway, and a sniffer captures ciphertext instead of your credentials.

@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.601
+Recovering a deleted file is never guaranteed.
+
+2
+00:00:05.733 --> 00:00:10.149
+The file system still lists two deleted entries, now orphans with no name.
+
+3
+00:00:10.499 --> 00:00:17.646
+But on this Linux file system, deletion zeroes the pointers to the data, so reading either one returns zero bytes.
+
+4
+00:00:17.996 --> 00:00:22.796
+Carving this image brought nothing back either, and we report that exactly as it is.
+
+5
+00:00:23.146 --> 00:00:30.143
+What a raw keyword search does find is the hidden ledger, at an exact byte offset, without trusting the file system at all.
+
+6
+00:00:32.267 --> 00:00:35.339
+Sometimes the honest finding is that the content is gone.
+
+7
+00:00:35.689 --> 00:00:40.275
+The fact of the deletion survives, and other artifacts will tell us what was removed.
