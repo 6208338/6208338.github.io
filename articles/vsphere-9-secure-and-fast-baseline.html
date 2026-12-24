@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="canonical" href="https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline">
+<link rel="canonical" href="https://6208338.github.io/articles/vsphere-9-secure-and-fast-baseline">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vSphere 9 Secure-and-Fast Baseline: 194 Controls to Harden ESX 9.0 Without Slowing It Down — Konstas Engineering Notes</title>
@@ -9,16 +9,16 @@
 <meta name="description" content="An original baseline of 194 controls for vSphere and ESX 9.0: every VCF 9.0 hardening control plus 12 new Secure-and-Fast controls, each rated for performance cost, mapped to NIST SP 800-53 and SP 800-125A, DISA STIG and PCI DSS 4.0.1, with a read-only audit script.">
 <meta name="author" content="Ioannis Konstas">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline">
+<meta property="og:url" content="https://6208338.github.io/articles/vsphere-9-secure-and-fast-baseline">
 <meta property="og:title" content="vSphere 9 Secure-and-Fast Baseline: 194 Controls">
 <meta property="og:description" content="Harden ESX 9.0 without slowing it down: performance-rated controls, NIST mappings and a read-only audit script.">
-<meta property="og:image" content="https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline-media/vsphere-9-secure-and-fast-baseline-poster.jpg">
-<meta property="og:video" content="https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline-media/vsphere-9-secure-and-fast-baseline.mp4">
+<meta property="og:image" content="https://6208338.github.io/articles/vsphere-9-secure-and-fast-baseline-media/vsphere-9-secure-and-fast-baseline-poster.jpg">
+<meta property="og:video" content="https://6208338.github.io/articles/vsphere-9-secure-and-fast-baseline-media/vsphere-9-secure-and-fast-baseline.mp4">
 <meta property="article:author" content="Ioannis Konstas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="vSphere 9 Secure-and-Fast Baseline">
 <meta name="twitter:description" content="Hardening ESX 9.0 without slowing it down.">
-<meta name="twitter:image" content="https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline-media/vsphere-9-secure-and-fast-baseline-poster.jpg">
+<meta name="twitter:image" content="https://6208338.github.io/articles/vsphere-9-secure-and-fast-baseline-media/vsphere-9-secure-and-fast-baseline-poster.jpg">
 <link rel="stylesheet" href="/style.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
@@ -103,7 +103,7 @@
       <a class="dl" href="/articles/vsphere-9-secure-and-fast-baseline-media/Invoke-SecureFast9Audit.ps1" download>Audit script (PowerCLI, read-only)</a>
       <a class="dl" href="/articles/vsphere-9-secure-and-fast-baseline-media/exceptions-template.csv" download>Exceptions template (CSV)</a>
     </p>
-    <p class="repo-line" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.92rem"><a href="https://github.com/ikonstas70/audit-scripts/actions/workflows/lint.yml" title="Automated checks on every change"><img src="https://github.com/ikonstas70/audit-scripts/actions/workflows/lint.yml/badge.svg" alt="checks passing" height="20" style="vertical-align:middle;display:block"></a><span>Source, change history and automated checks: <a href="https://github.com/ikonstas70/audit-scripts/tree/main/vsphere9-baseline">audit-scripts on GitHub</a></span></p>
+    <p class="repo-line" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.92rem"><a href="https://github.com/6208338/audit-scripts/actions/workflows/lint.yml" title="Automated checks on every change"><img src="https://github.com/6208338/audit-scripts/actions/workflows/lint.yml/badge.svg" alt="checks passing" height="20" style="vertical-align:middle;display:block"></a><span>Source, change history and automated checks: <a href="https://github.com/6208338/audit-scripts/tree/main/vsphere9-baseline">audit-scripts on GitHub</a></span></p>
 
     <div class="toc"><ol>
       <li><a href="#why">Why a Secure-and-Fast baseline</a></li>
@@ -2315,7 +2315,7 @@ Connect-CisServer vc01.example.com         # optional: appliance checks
   Audit VMware vSphere 9.0 (ESX, vCenter, vSAN, VMs) against the vSphere 9 Secure-and-Fast Baseline: hardening plus the performance conditions that keep it affordable.
   Read-only. It never changes vSphere: it reads configuration and writes a report folder (CSV, HTML, JSON).
 .DESCRIPTION
-  An independent audit tool written for the article at https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline.
+  An independent audit tool written for the article at https://6208338.github.io/articles/vsphere-9-secure-and-fast-baseline.
   Values come from the public VMware Cloud Foundation 9.0 Security Configuration Guide and the Performance Best Practices for vSphere 9.1 (Broadcom); the code, logic and wording are original.
   What it adds beyond a checklist:
    - Profiles: -Framework Baseline | STIG | PCI. This edition has the Baseline profile; DISA STIG and PCI DSS 4.0.1 IDs are carried on every result row.
@@ -2925,7 +2925,7 @@ $scores = $Results | Where-Object { $_.Status -in &#x27;Pass&#x27;, &#x27;Fail&#
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $pcli = (Get-Module -ListAvailable VCF.PowerCLI, VMware.PowerCLI | Sort-Object Version -Descending | Select-Object -First 1)
 $evidence = [ordered]@{
-  Tool = &#x27;Invoke-SecureFast9Audit.ps1&#x27;; Article = &#x27;https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline&#x27;; Profile = $Framework
+  Tool = &#x27;Invoke-SecureFast9Audit.ps1&#x27;; Article = &#x27;https://6208338.github.io/articles/vsphere-9-secure-and-fast-baseline&#x27;; Profile = $Framework
   RunBy = [Environment]::UserName; RunFrom = [Environment]::MachineName
   StartedUtc = $started.ToString(&#x27;o&#x27;); FinishedUtc = (Get-Date).ToUniversalTime().ToString(&#x27;o&#x27;)
   vCenter = $vc.Name; vCenterVersion = &quot;$($vc.Version) build $($vc.Build)&quot;
@@ -2991,13 +2991,13 @@ Write-Host &quot;Report written to $OutDir (results.csv, scores.csv, evidence.js
       <li><a href="/articles/storage-quorum-iscsi-isolation">Your Storage Is One Bad Expansion Away From Collapse</a></li>
     </ul>
 
-    <div class="follow">Follow me on <a href="https://github.com/ikonstas70">GitHub</a> and <a href="https://www.youtube.com/@ITSolutionsUSA">YouTube</a> for more audit references. Appreciated.</div>
+    <div class="follow">Follow me on <a href="https://github.com/6208338">GitHub</a> and <a href="https://www.youtube.com/@ITSolutionsUSA">YouTube</a> for more audit references. Appreciated.</div>
 
     <p><a href="/">&#8592; All articles</a></p>
     <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis Konstas; compiled and finalized with AI assistance.</p>
   </main>
   <footer class="site">
-    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Control IDs, settings, values, priorities and DISA STIG, PCI DSS and Secure Controls Framework IDs are taken from the VMware Cloud Foundation 9.0 Security Configuration Guide; performance facts from VMware&#8217;s Performance Best Practices for vSphere 9.1. Control numbers, wording, performance ratings, NIST mappings, commands and scripts are original. NIST publications are works of the US Government. Source: VMware vSphere Security Configuration &amp; Hardening Guide, published by Broadcom at <a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">github.com/vmware/vcf-security-and-compliance-guidelines</a>. Copyright &copy; CA, Inc. All rights reserved. Used under the guide&#8217;s license, provided &#8220;as is&#8221; without warranty of any kind. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Control IDs, settings, values, priorities and DISA STIG, PCI DSS and Secure Controls Framework IDs are taken from the VMware Cloud Foundation 9.0 Security Configuration Guide; performance facts from VMware&#8217;s Performance Best Practices for vSphere 9.1. Control numbers, wording, performance ratings, NIST mappings, commands and scripts are original. NIST publications are works of the US Government. Source: VMware vSphere Security Configuration &amp; Hardening Guide, published by Broadcom at <a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">github.com/vmware/vcf-security-and-compliance-guidelines</a>. Copyright &copy; CA, Inc. All rights reserved. Used under the guide&#8217;s license, provided &#8220;as is&#8221; without warranty of any kind. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/6208338">github.com/6208338</a></p>
   </footer>
 </div>
 <div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>

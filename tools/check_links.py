@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Site check for ikonstas70.github.io: every internal link, image, script, stylesheet and media source on every
+"""Site check for 6208338.github.io: every internal link, image, script, stylesheet and media source on every
 published page must resolve to a file in the repository, the way GitHub Pages serves it.
 Also checks that every page has a <title>, a meta description and exactly one <h1>.
 Usage: python3 tools/check_links.py   (exit 1 on any problem)"""

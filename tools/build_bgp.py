@@ -6,7 +6,7 @@ Chapter 1 is published in five short parts (bgp/ch01-*.html) with previous/next 
 import html, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = 'https://ikonstas70.github.io'
+SITE = 'https://6208338.github.io'
 TEMPLATE = (ROOT / 'bgp/index.html').read_text()
 SERIES = "Special Topics in BGP"
 CH = "Chapter 1: One Login, the Whole Internet"
@@ -172,8 +172,8 @@ def page(i, slug, title, desc, body):
     head = re.sub(r'(<meta property="og:type" content=")[^"]*(")', r'\1article\2', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>',
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":' + repr(full).replace("'", '"') +
-        ',"isPartOf":{"@type":"CreativeWorkSeries","name":"Special Topics in BGP","url":"https://ikonstas70.github.io/bgp/"},'
-        '"author":{"@type":"Person","name":"Ioannis Konstas","url":"https://ikonstas70.github.io/about"},"datePublished":"2026-11-03","url":"' + url + '"}</script>',
+        ',"isPartOf":{"@type":"CreativeWorkSeries","name":"Special Topics in BGP","url":"https://6208338.github.io/bgp/"},'
+        '"author":{"@type":"Person","name":"Ioannis Konstas","url":"https://6208338.github.io/about"},"datePublished":"2026-11-03","url":"' + url + '"}</script>',
         head, flags=re.S)
     start = rest.index('<main>'); end = rest.index('</main>') + len('</main>')
     pre, post = rest[:start], rest[end:]
@@ -185,7 +185,7 @@ def page(i, slug, title, desc, body):
                          for j, (s, t, _, _) in enumerate(PARTS, 1))
     pill = 'display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.88rem'
     from urllib.parse import quote
-    share = (f'<div style="margin:18px 0 6px"><a href="https://github.com/ikonstas70" style="{pill};background:hsl(43 45% 56% / .12)" rel="noopener">Follow on GitHub</a>'
+    share = (f'<div style="margin:18px 0 6px"><a href="https://github.com/6208338" style="{pill};background:hsl(43 45% 56% / .12)" rel="noopener">Follow on GitHub</a>'
              f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(url, safe="")}" style="{pill}" rel="noopener" target="_blank">Share on LinkedIn</a>'
              f'<a href="https://twitter.com/intent/tweet?url={quote(url, safe="")}&amp;text={quote(SERIES + ": " + title)}" style="{pill}" rel="noopener" target="_blank">Share on X</a></div>')
     main = f'''<main>

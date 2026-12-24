@@ -3,7 +3,7 @@
   Audit VMware vSphere 8 (ESXi, vCenter, VMs) against the vSphere Security Configuration & Hardening Guide baseline, DISA STIG or PCI DSS 4.0 values.
   Read-only. It never changes vSphere: it reads configuration and writes a report folder (CSV, HTML, JSON).
 .DESCRIPTION
-  An independent audit tool written for the article at https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide.
+  An independent audit tool written for the article at https://6208338.github.io/articles/vsphere-8-security-configuration-guide.
   Values come from the public VMware vSphere 8 Security Configuration & Hardening Guide (Broadcom, github.com/vmware/vcf-security-and-compliance-guidelines); the code, logic and wording are original.
   What it adds beyond a checklist:
    - Profiles: -Framework Baseline | STIG | PCI. With STIG or PCI, the stricter framework value is used wherever
@@ -577,7 +577,7 @@ $scores = $Results | Where-Object { $_.Status -in 'Pass', 'Fail' } | Group-Objec
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $pcli = (Get-Module -ListAvailable VCF.PowerCLI, VMware.PowerCLI | Sort-Object Version -Descending | Select-Object -First 1)
 $evidence = [ordered]@{
-  Tool = 'Invoke-Scg8Audit.ps1'; Article = 'https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide'; Profile = $Framework
+  Tool = 'Invoke-Scg8Audit.ps1'; Article = 'https://6208338.github.io/articles/vsphere-8-security-configuration-guide'; Profile = $Framework
   RunBy = [Environment]::UserName; RunFrom = [Environment]::MachineName
   StartedUtc = $started.ToString('o'); FinishedUtc = (Get-Date).ToUniversalTime().ToString('o')
   vCenter = $vc.Name; vCenterVersion = "$($vc.Version) build $($vc.Build)"

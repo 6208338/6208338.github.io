@@ -6,9 +6,9 @@ An automated, sub-second verification engine and web application designed for TT
 
 ## 🌐 Deployed Application & Live Prototype
 
-* **Live Interactive Application:** [https://ikonstas70.github.io/ttb-cola-inspector/](https://ikonstas70.github.io/ttb-cola-inspector/)
-* **Engineering Notes Hub:** [https://ikonstas70.github.io/](https://ikonstas70.github.io/)
-* **Source Repository:** `https://github.com/ikonstas70/ttb-cola-inspector` / `https://github.com/ikonstas70/ikonstas70.github.io`
+* **Live Interactive Application:** [https://6208338.github.io/ttb-cola-inspector/](https://6208338.github.io/ttb-cola-inspector/)
+* **Engineering Notes Hub:** [https://6208338.github.io/](https://6208338.github.io/)
+* **Source Repository:** `https://github.com/6208338/ttb-cola-inspector` / `https://github.com/6208338/6208338.github.io`
 
 ---
 

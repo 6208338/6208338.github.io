@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="canonical" href="https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide">
+<link rel="canonical" href="https://6208338.github.io/articles/vsphere-8-security-configuration-guide">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VMware vSphere 8 Security Configuration Guide: All 186 Controls, Explained for Auditors — Konstas Engineering Notes</title>
@@ -9,16 +9,16 @@
 <meta name="description" content="Every item in the vSphere 8 Security Configuration and Hardening Guide: ESXi, vCenter, VMs, VMware Tools, vSAN, system design and hardware. Priorities, DISA STIG and PCI DSS 4.0 mappings, changes since vSphere 7, auditor notes, a CSV work paper and a feature-aware, read-only audit script.">
 <meta name="author" content="Ioannis Konstas">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide">
+<meta property="og:url" content="https://6208338.github.io/articles/vsphere-8-security-configuration-guide">
 <meta property="og:title" content="VMware vSphere 8 Security Configuration Guide: All 186 Controls, Explained for Auditors">
 <meta property="og:description" content="Priorities, STIG and PCI DSS mappings, changes since vSphere 7, and a smarter read-only audit script.">
-<meta property="og:image" content="https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide-media/vsphere-8-security-configuration-guide-poster.jpg">
-<meta property="og:video" content="https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide-media/vsphere-8-security-configuration-guide.mp4">
+<meta property="og:image" content="https://6208338.github.io/articles/vsphere-8-security-configuration-guide-media/vsphere-8-security-configuration-guide-poster.jpg">
+<meta property="og:video" content="https://6208338.github.io/articles/vsphere-8-security-configuration-guide-media/vsphere-8-security-configuration-guide.mp4">
 <meta property="article:author" content="Ioannis Konstas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VMware vSphere 8 Security Configuration Guide: All 186 Controls">
 <meta name="twitter:description" content="Every vSphere 8 hardening item with priorities, STIG and PCI mappings and a read-only audit script.">
-<meta name="twitter:image" content="https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide-media/vsphere-8-security-configuration-guide-poster.jpg">
+<meta name="twitter:image" content="https://6208338.github.io/articles/vsphere-8-security-configuration-guide-media/vsphere-8-security-configuration-guide-poster.jpg">
 <link rel="stylesheet" href="/style.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
@@ -2054,7 +2054,7 @@ vm-8.pci-passthrough,*,GPU passthrough for VDI pool,Change board,2027-06-30</cod
   Audit VMware vSphere 8 (ESXi, vCenter, VMs) against the vSphere Security Configuration &amp; Hardening Guide baseline, DISA STIG or PCI DSS 4.0 values.
   Read-only. It never changes vSphere: it reads configuration and writes a report folder (CSV, HTML, JSON).
 .DESCRIPTION
-  An independent audit tool written for the article at https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide.
+  An independent audit tool written for the article at https://6208338.github.io/articles/vsphere-8-security-configuration-guide.
   Values come from the public VMware vSphere 8 Security Configuration &amp; Hardening Guide (Broadcom, github.com/vmware/vcf-security-and-compliance-guidelines); the code, logic and wording are original.
   What it adds beyond a checklist:
    - Profiles: -Framework Baseline | STIG | PCI. With STIG or PCI, the stricter framework value is used wherever
@@ -2628,7 +2628,7 @@ $scores = $Results | Where-Object { $_.Status -in &#x27;Pass&#x27;, &#x27;Fail&#
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $pcli = (Get-Module -ListAvailable VCF.PowerCLI, VMware.PowerCLI | Sort-Object Version -Descending | Select-Object -First 1)
 $evidence = [ordered]@{
-  Tool = &#x27;Invoke-Scg8Audit.ps1&#x27;; Article = &#x27;https://ikonstas70.github.io/articles/vsphere-8-security-configuration-guide&#x27;; Profile = $Framework
+  Tool = &#x27;Invoke-Scg8Audit.ps1&#x27;; Article = &#x27;https://6208338.github.io/articles/vsphere-8-security-configuration-guide&#x27;; Profile = $Framework
   RunBy = [Environment]::UserName; RunFrom = [Environment]::MachineName
   StartedUtc = $started.ToString(&#x27;o&#x27;); FinishedUtc = (Get-Date).ToUniversalTime().ToString(&#x27;o&#x27;)
   vCenter = $vc.Name; vCenterVersion = &quot;$($vc.Version) build $($vc.Build)&quot;
@@ -2702,13 +2702,13 @@ Write-Host &quot;Report written to $OutDir (results.csv, scores.csv, evidence.js
       <li><a href="/articles/storage-quorum-iscsi-isolation">Your Storage Is One Bad Expansion Away From Collapse</a></li>
     </ul>
 
-    <div class="follow">Follow me on <a href="https://github.com/ikonstas70">GitHub</a> and <a href="https://www.youtube.com/@ITSolutionsUSA">YouTube</a> for more audit references. Appreciated.</div>
+    <div class="follow">Follow me on <a href="https://github.com/6208338">GitHub</a> and <a href="https://www.youtube.com/@ITSolutionsUSA">YouTube</a> for more audit references. Appreciated.</div>
 
     <p><a href="/">&#8592; All articles</a></p>
     <p class="meta ai-note" style="margin-top:28px;font-style:italic;text-transform:none;letter-spacing:0">Research and direction by Ioannis Konstas; compiled and finalized with AI assistance.</p>
   </main>
   <footer class="site">
-    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Control IDs, priorities, setting names, values and framework mappings are taken from the VMware vSphere 8 Security Configuration and Hardening Guide for reference; titles, explanations, commands and scripts are original. Source: VMware vSphere Security Configuration &amp; Hardening Guide, published by Broadcom at <a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">github.com/vmware/vcf-security-and-compliance-guidelines</a>. Copyright &copy; CA, Inc. All rights reserved. Used under the guide&#8217;s license, provided &#8220;as is&#8221; without warranty of any kind. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples and lab scripts are released under the <a href="/license">MIT License</a>. Control IDs, priorities, setting names, values and framework mappings are taken from the VMware vSphere 8 Security Configuration and Hardening Guide for reference; titles, explanations, commands and scripts are original. Source: VMware vSphere Security Configuration &amp; Hardening Guide, published by Broadcom at <a href="https://github.com/vmware/vcf-security-and-compliance-guidelines">github.com/vmware/vcf-security-and-compliance-guidelines</a>. Copyright &copy; CA, Inc. All rights reserved. Used under the guide&#8217;s license, provided &#8220;as is&#8221; without warranty of any kind. Educational content only, not professional or regulatory advice. VMware, vSphere and ESXi are trademarks of Broadcom; this site is not affiliated with VMware or Broadcom. &middot; <a href="https://github.com/6208338">github.com/6208338</a></p>
   </footer>
 </div>
 <div class="viewcount" aria-label="page views"><span class="vc-eye">&#128065;</span><span class="vc-num" id="vc-num">&middot;</span>&nbsp;views</div>

@@ -3,7 +3,7 @@
   Audit VMware vSphere 9.0 (ESX, vCenter, vSAN, VMs) against the vSphere 9 Secure-and-Fast Baseline: hardening plus the performance conditions that keep it affordable.
   Read-only. It never changes vSphere: it reads configuration and writes a report folder (CSV, HTML, JSON).
 .DESCRIPTION
-  An independent audit tool written for the article at https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline.
+  An independent audit tool written for the article at https://6208338.github.io/articles/vsphere-9-secure-and-fast-baseline.
   Values come from the public VMware Cloud Foundation 9.0 Security Configuration Guide and the Performance Best Practices for vSphere 9.1 (Broadcom); the code, logic and wording are original.
   What it adds beyond a checklist:
    - Profiles: -Framework Baseline | STIG | PCI. This edition has the Baseline profile; DISA STIG and PCI DSS 4.0.1 IDs are carried on every result row.
@@ -613,7 +613,7 @@ $scores = $Results | Where-Object { $_.Status -in 'Pass', 'Fail' } | Group-Objec
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $pcli = (Get-Module -ListAvailable VCF.PowerCLI, VMware.PowerCLI | Sort-Object Version -Descending | Select-Object -First 1)
 $evidence = [ordered]@{
-  Tool = 'Invoke-SecureFast9Audit.ps1'; Article = 'https://ikonstas70.github.io/articles/vsphere-9-secure-and-fast-baseline'; Profile = $Framework
+  Tool = 'Invoke-SecureFast9Audit.ps1'; Article = 'https://6208338.github.io/articles/vsphere-9-secure-and-fast-baseline'; Profile = $Framework
   RunBy = [Environment]::UserName; RunFrom = [Environment]::MachineName
   StartedUtc = $started.ToString('o'); FinishedUtc = (Get-Date).ToUniversalTime().ToString('o')
   vCenter = $vc.Name; vCenterVersion = "$($vc.Version) build $($vc.Build)"

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="canonical" href="https://ikonstas70.github.io/audit/ad-vsphere-security/">
+<link rel="canonical" href="https://6208338.github.io/audit/ad-vsphere-security/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Active Directory &amp; VMware vSphere Security Best Practices — Konstas Engineering Notes</title>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="description" content="Infrastructure audit guide: identity, hypervisor, virtual machine and in-guest controls for ESXi 8.0 / 9.x and Windows Server 2025.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://ikonstas70.github.io/audit/ad-vsphere-security/">
+<meta property="og:url" content="https://6208338.github.io/audit/ad-vsphere-security/">
 <meta property="og:title" content="Active Directory &amp; VMware vSphere Security Best Practices">
 <meta property="og:description" content="Infrastructure audit guide: identity, hypervisor, virtual machine and in-guest controls for ESXi 8.0 / 9.x and Windows Server 2025.">
 <meta name="twitter:card" content="summary">
@@ -65,7 +65,7 @@
 <div><b>2</b><span>platforms: AD DS and vSphere</span></div><div><b>NIST</b><span>SP 800-53, DISA STIG, vendor baselines</span></div></div>
 <p class="lead">Infrastructure audit guide: identity, hypervisor, virtual machine and in-guest controls for ESXi 8.0 / 9.x and Windows Server 2025.</p>
 <p>This guide sets out the practices a mature organization should have in place for Microsoft Active Directory Domain Services (AD DS) and VMware vSphere, and how to verify each one. It is written for internal auditors, infrastructure leaders and administrators. Every control explains why it matters, states the expected practice, gives a read-only check and a remediation, and points to the current vendor or NIST source.</p>
-<div class="callout"><p><b>Why this guide exists.</b> Minimum internal control standards (MICS) do not cover Active Directory and vSphere hardening, so I wrote this control set myself. Each control is mapped to NIST SP 800-53, DISA STIG and vendor baselines.</p><p>All 33 read-only checks are on GitHub as <a href="https://github.com/ikonstas70/audit-scripts">audit-scripts</a>, with a runner that saves hashed evidence, and the matching work paper templates are in <a href="https://github.com/ikonstas70/audit-workpapers">audit-workpapers</a>.</p></div>
+<div class="callout"><p><b>Why this guide exists.</b> Minimum internal control standards (MICS) do not cover Active Directory and vSphere hardening, so I wrote this control set myself. Each control is mapped to NIST SP 800-53, DISA STIG and vendor baselines.</p><p>All 33 read-only checks are on GitHub as <a href="https://github.com/6208338/audit-scripts">audit-scripts</a>, with a runner that saves hashed evidence, and the matching work paper templates are in <a href="https://github.com/6208338/audit-workpapers">audit-workpapers</a>.</p></div>
 <h2>How to read the priorities</h2>
 <table><tr><th>Priority</th><th>Meaning</th></tr><tr><td><span class="pill HIGH">HIGH</span></td><td>Directly enables privilege escalation, credential theft, ransomware deployment or loss of audit evidence. Remediate on an agreed short timeline.</td></tr><tr><td><span class="pill MEDIUM">MEDIUM</span></td><td>Weakens defense in depth or monitoring. Plan remediation in the next maintenance cycle.</td></tr><tr><td><span class="pill INFO">INFO</span></td><td>Architecture or hygiene practice. Confirm design intent and document it.</td></tr></table>
 <h2>Guide sections</h2>
@@ -73,7 +73,7 @@
 <div style="margin:30px 0 8px"><a href="/audit/">&#8592; Audit &amp; Compliance</a></div>
   </main>
   <footer class="site">
-    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/6208338">github.com/6208338</a></p>
   </footer>
 </div>
 </body>

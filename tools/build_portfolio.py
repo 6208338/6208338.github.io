@@ -9,7 +9,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'tools' / 'portfolio'
-SITE = 'https://ikonstas70.github.io'
+SITE = 'https://6208338.github.io'
 SHARE = '/portfolio/share.jpg'   # 1200x630 social preview used by every page
 BANNER = '''    <img src="/portfolio/banner.jpg" width="1400" height="280" loading="eager" alt="Close-up of an integrated circuit beside source code" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;margin:0 0 22px">
 '''
@@ -63,7 +63,7 @@ HEAD = '''<!DOCTYPE html>
 FOOT = '''  </main>
 
   <footer class="site">
-    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/ikonstas70">github.com/ikonstas70</a></p>
+    <p>&copy; 2026 Ioannis Konstas. All rights reserved. Articles, videos, narration, images and diagrams are original works: no reuse, re-upload or redistribution without written permission. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/6208338">github.com/6208338</a></p>
   </footer>
 </div>
 </body>

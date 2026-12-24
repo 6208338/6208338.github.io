@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Konstas Engineering Notes"
+type: dataset
+authors:
+  - family-names: Konstas
+    given-names: Ioannis A.
+repository-code: "https://github.com/6208338/6208338.github.io"
+url: "https://6208338.github.io/"
